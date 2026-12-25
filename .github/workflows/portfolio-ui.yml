@@ -1,0 +1,20 @@
+name: Portfolio UI regression
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  viewport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pinned browser test package
+        run: npm install --prefix "$RUNNER_TEMP/portfolioqa" --no-audit --no-fund --ignore-scripts playwright@1.62.1
+      - name: Verify installed Chrome
+        run: google-chrome --version
+      - name: Run viewport and interaction tests
+        env:
+          NODE_PATH: ${{ runner.temp }}/portfolioqa/node_modules
+        run: CHROME_PATH="$(command -v google-chrome)" node .github/portfolio-ui-test.cjs
