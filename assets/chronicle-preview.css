@@ -1,0 +1,12 @@
+/* Approved temporary banner: full-bleed, never crops the newspaper. */
+body{overflow-x:clip}
+.chronicle-visual{position:relative;max-width:none;width:100dvw;margin-inline:calc((100% - 100dvw)/2);background:#101010;overflow:hidden}
+.chronicle-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center center;background:#101010;max-height:calc(100svh - 110px)}
+.chronicle-controls{display:flex;justify-content:center;align-items:center;gap:14px;min-height:44px;padding:8px 18px;background:var(--bg);color:var(--muted);font-size:.875rem;flex-wrap:wrap}
+.chronicle-button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:.875rem}
+.chronicle-button[hidden]{display:none}
+.chronicle-button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.chronicle-button:hover{border-color:var(--cyan)}
+.chronicle-icon{display:inline-grid;place-items:center;min-width:16px;color:var(--cyan)}
+@media(max-width:850px){.chronicle-video{max-height:none;object-fit:contain;object-position:center}.chronicle-controls{font-size:.8rem;gap:8px;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.chronicle-button{transition:none}}
