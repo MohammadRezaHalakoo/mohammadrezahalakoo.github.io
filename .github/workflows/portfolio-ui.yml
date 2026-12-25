@@ -19,6 +19,13 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/portfolioqa/node_modules
           PORTFOLIO_QA_DIR: portfolio-qa
         run: CHROME_PATH="$(command -v google-chrome)" node .github/portfolio-ui-test.cjs
+      - name: Run project lab browser tests and verify released recording
+        env:
+          NODE_PATH: ${{ runner.temp }}/portfolioqa/node_modules
+          PORTFOLIO_QA_DIR: portfolio-qa
+        run: |
+          CHROME_PATH="$(command -v google-chrome)" node .github/project-lab-test.cjs
+          sha256sum projects/invoice/walkthrough.gif projects/invoice/walkthrough-poster.png
       - name: Upload viewport screenshots
         uses: actions/upload-artifact@v4
         if: always()
