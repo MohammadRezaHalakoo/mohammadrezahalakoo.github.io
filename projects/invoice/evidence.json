@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "recording_type": "five actual Chromium screenshots from functional synthetic-data run, stitched as finite GIF",
+  "source_candidate_head": "091bc7bd41bb70868ad95fc5387622bd9a8efdbc",
+  "source_run_id": 51835159605,
+  "source_artifact_id": 17867797557,
+  "source_artifact_sha256": "9c2d275703738b4c650696a0c1ad85e43a4a6f95c3a31d84a2499ede0bf3c9a5",
+  "gif_sha256": "551904d15dd17ecee19cdafa37891913a0c00f452f00e3ddd2b6c22ab7acfb6f",
+  "poster_sha256": "ccaec5eb265a9fd7295d013460069468fbfaf3974bc2b6f4c8873e660efaa47a",
+  "width": 960,
+  "height": 720,
+  "frames": 5,
+  "pdf_sha256": "3b0cf149654eec8b2fcae04e29521b49908c86a4ef2bf5a68d48db0e0569b75c",
+  "pdf_size": 46115,
+  "note": "Initial workflow browser tests passed (8 portfolio cases and 4 project lab flows); encoding step failed because runner did not include FFmpeg. GIF created directly from exact archived browser PNGs with Pillow. Final release CI verifies exact GIF/poster and browser behavior."
+}

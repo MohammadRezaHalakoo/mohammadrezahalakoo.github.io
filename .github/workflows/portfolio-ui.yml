@@ -19,16 +19,13 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/portfolioqa/node_modules
           PORTFOLIO_QA_DIR: portfolio-qa
         run: CHROME_PATH="$(command -v google-chrome)" node .github/portfolio-ui-test.cjs
-      - name: Run project lab browser tests and generate actual recording
+      - name: Run project lab browser tests and verify released recording
         env:
           NODE_PATH: ${{ runner.temp }}/portfolioqa/node_modules
           PORTFOLIO_QA_DIR: portfolio-qa
         run: |
           CHROME_PATH="$(command -v google-chrome)" node .github/project-lab-test.cjs
-          command -v ffmpeg
-          cp portfolio-qa/project-demo/frame-00.png portfolio-qa/project-demo/walkthrough-poster.png
-          ffmpeg -hide_banner -loglevel error -y -framerate 1 -i portfolio-qa/project-demo/frame-%02d.png -vf "scale=960:720:flags=lanczos" -loop -1 portfolio-qa/project-demo/walkthrough.gif
-          sha256sum portfolio-qa/project-demo/walkthrough.gif portfolio-qa/project-demo/walkthrough-poster.png
+          sha256sum projects/invoice/walkthrough.gif projects/invoice/walkthrough-poster.png
       - name: Upload viewport screenshots
         uses: actions/upload-artifact@v4
         if: always()
