@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "projects": [
+    {
+      "id": "invoice",
+      "status": "live-v1",
+      "title": {
+        "en": "Invoice & Quotation Builder",
+        "fa": "سازنده فاکتور و پیش‌فاکتور"
+      },
+      "case": "invoice/",
+      "demo": "invoice/demo/",
+      "source": "https://github.com/MohammadRezaHalakoo/mohammadrezahalakoo.github.io/tree/main/projects/invoice",
+      "recording": "invoice/walkthrough.gif",
+      "privacy": "browser-local synthetic demo"
+    },
+    {
+      "id": "crm",
+      "status": "planned"
+    },
+    {
+      "id": "instagram-order",
+      "status": "planned"
+    },
+    {
+      "id": "installments",
+      "status": "planned"
+    },
+    {
+      "id": "appointments",
+      "status": "planned"
+    },
+    {
+      "id": "social-calendar",
+      "status": "planned"
+    }
+  ]
+}
