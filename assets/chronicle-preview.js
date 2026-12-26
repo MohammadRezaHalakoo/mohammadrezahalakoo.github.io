@@ -3,12 +3,11 @@
   const video = document.querySelector('#chronicle-video');
   const button = document.querySelector('#chronicle-toggle');
   if (!video || !button) return;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const en = document.querySelector('#chronicle-label-en');
   const fa = document.querySelector('#chronicle-label-fa');
   const icon = button.querySelector('.chronicle-icon');
-  let desired = !motion.matches, pending = false;
-  let userPaused = false;
+  // New document = play by default. Never persist a previous visit's pause.
+  let userPaused = false, autoPending = false, recoveryUsed = false;
   function sync() {
     const playing = !video.paused && !video.ended;
     button.setAttribute('aria-pressed', String(playing));
@@ -16,42 +15,59 @@
     fa.textContent = playing ? 'توقف بنر' : 'پخش بنر';
     icon.textContent = playing ? 'Ⅱ' : '▶';
   }
-  async function resume() {
-    if (!desired || pending || document.hidden || !video.paused) return;
-    pending = true;
-    try { await video.play(); if (!desired) video.pause(); }
-    catch (_) { /* Browser autoplay or power policy can require a tap. */ }
-    finally { pending = false; sync(); }
+  function requestPlay(manual = false) {
+    if (userPaused || (!manual && (document.hidden || autoPending || !video.paused))) return;
+    if (!manual) autoPending = true;
+    // Manual calls stay directly within the button's activation event.
+    video.play().then(() => { if (userPaused) video.pause(); })
+      .catch(() => { /* Respect browser autoplay/power policy; Play remains available. */ })
+      .finally(() => { if (!manual) autoPending = false; sync(); });
   }
-  function setDesired(value) {
-    desired = value;
-    video.autoplay = value && !motion.matches;
-    if (value) resume(); else video.pause();
-    sync();
+  function recover() {
+    if (!userPaused && !document.hidden) requestPlay();
   }
   video.muted = true;
   video.defaultMuted = true;
+  video.autoplay = true;
   video.loop = true;
   video.playsInline = true;
   video.controls = false;
   button.hidden = false;
   button.addEventListener('click', () => {
-    const shouldPlay = video.paused && !pending;
-    userPaused = !shouldPlay;
-    setDesired(shouldPlay);
+    if (video.paused || video.ended) {
+      userPaused = false;
+      recoveryUsed = false;
+      video.autoplay = true;
+      requestPlay(true);
+    } else {
+      userPaused = true;
+      video.autoplay = false;
+      video.pause();
+    }
+    sync();
   });
-  video.addEventListener('play', () => { if (!desired) video.pause(); sync(); });
-  video.addEventListener('pause', sync);
-  video.addEventListener('ended', () => { if (desired) { video.currentTime = 0; resume(); } });
+  video.addEventListener('play', () => { if (userPaused) video.pause(); sync(); });
+  video.addEventListener('playing', () => { recoveryUsed = false; sync(); });
+  video.addEventListener('pause', () => {
+    sync();
+    // Recover from a transient browser pause once, without an unbounded retry loop.
+    if (!userPaused && !document.hidden && !recoveryUsed) {
+      recoveryUsed = true;
+      setTimeout(recover, 350);
+    }
+  });
+  video.addEventListener('ended', () => {
+    if (!userPaused) { video.currentTime = 0; requestPlay(); }
+  });
   video.addEventListener('error', () => { video.controls = true; button.hidden = true; });
-  motion.addEventListener?.('change', () => {
-    if (motion.matches) setDesired(false);
-    else if (!userPaused) setDesired(true);
-  });
-  // Browsers may suspend hidden tabs; never deliberately stop the movie on tab blur.
-  // Resume only when intended, never after the user presses Pause.
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
-  window.addEventListener('pageshow', resume);
-  window.addEventListener('focus', resume);
-  setDesired(desired);
+  video.addEventListener('loadedmetadata', recover);
+  video.addEventListener('canplay', recover);
+  document.addEventListener('visibilitychange', recover);
+  window.addEventListener('pageshow', recover);
+  window.addEventListener('focus', recover);
+  // The owner requests default motion, including when reduced-motion is set.
+  // The keyboard-accessible Pause control remains immediately below the banner.
+  // No viewport/intersection stop, storage preference, or timer will set userPaused.
+  sync();
+  requestPlay();
 })();
