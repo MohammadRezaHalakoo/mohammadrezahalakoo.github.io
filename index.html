@@ -60,8 +60,11 @@ body[data-theme="light"] .top .social-icon.brand-learning[data-brand="memrise"]{
 .top .social-icon:hover,.top .social-icon:focus-visible,body[data-theme="light"] .top .social-icon:hover,body[data-theme="light"] .top .social-icon:focus-visible{border-color:var(--cyan)}
 .top .social-icon:focus-visible{outline-offset:1px}
 @media(min-width:1051px){.top .nav,html[dir=rtl] .top .nav{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"social brand controls" "links links links";row-gap:5px;padding-block:8px}.top .navlinks{justify-content:center;flex-wrap:wrap}.top .social-icon{width:37px}}
-@media(min-width:621px) and (max-width:1050px){.top .nav,html[dir=rtl] .top .nav{grid-template-columns:1fr auto;grid-template-areas:"social social" "brand controls" "links links";gap:6px}.top .social-header{justify-self:start}}
-@media(max-width:620px){.top .social-header{display:flex;width:100%;gap:4px 7px;justify-content:flex-start}.top .social-icon{width:34px;height:44px;min-height:44px}.top .social-icon img,.top .social-icon svg{width:18px;height:18px}.profile-cluster+.profile-cluster{padding-inline-start:5px}.cluster-label{font-size:.65rem}}
+@media(min-width:621px) and (max-width:1050px){.top .nav,html[dir=rtl] .top .nav{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"social social social" "brand links controls";gap:6px}.top .social-header{justify-self:start}.top .navlinks{gap:4px;justify-content:center;flex-wrap:wrap}html[dir=rtl] .top .nav{grid-template-areas:"social social social" "controls links brand"}}
+@media(min-width:1051px) and (max-width:1190px){.top .social-icon{width:34px}}
+@media(max-width:620px){.top .nav,html[dir=rtl] .top .nav{padding-block:6px;gap:4px}.top .social-header{display:flex;width:100%;gap:3px 6px;justify-content:flex-start}.top .social-icon{width:34px;height:44px;min-height:44px}.top .social-icon img,.top .social-icon svg{width:18px;height:18px}.profile-cluster+.profile-cluster{padding-inline-start:4px}.cluster-label{font-size:.65rem;line-height:1.15;white-space:nowrap}}
+@media(max-width:380px){.top .social-icon{width:32px}}
+@media(max-width:340px){.top .social-icon{width:28px}.top .social-header{gap:2px 4px}.profile-cluster+.profile-cluster{padding-inline-start:3px}}
 html[dir="rtl"] .cluster-label{direction:rtl;text-align:left;letter-spacing:normal}
 .proof-strip{gap:10px}
 .proof-link{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 8px;min-height:74px}
