@@ -55,6 +55,41 @@ assert.match(source,/rel="canonical" href="https:\/\/mohammadrezahalakoo\.github
    await page.close();
   }
   assert.equal(passed,8);
+  // V30 scoped pastel bento: exact computed palettes, keyboard controls, RTL/LTR, and narrow widths.
+  for(const w of [320,360,390,768,1280]){
+   const page=await browser.newPage({viewport:{width:w,height:900}});
+   await page.goto(pathToFileURL(path.join(root,'index.html')).href);
+   for(const lang of ['en','fa']){
+    await page.locator('#'+lang).click();
+    for(const theme of ['dark','light']){
+     if(theme==='light')await page.locator('#theme').click();
+     const m=await page.evaluate(()=>{
+      const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);
+      const luminance=s=>rgb(s).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+      const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+      const roots=[...document.querySelectorAll('#learning-apps .learning-app,#project-lab .grid>.card')];
+      return {scroll:document.documentElement.scrollWidth,dir:document.documentElement.dir,cards:roots.map(e=>{
+       const b=e.getBoundingClientRect(),c=getComputedStyle(e),text=[...e.querySelectorAll('strong,small,h3,p,.status,.arrow')];
+       const visible=text.filter(n=>n.getBoundingClientRect().height>0);
+       return {left:b.left,right:b.right,width:b.width,height:b.height,bg:c.backgroundColor,radius:c.borderRadius,contrast:Math.min(...visible.map(n=>contrast(getComputedStyle(n).color,c.backgroundColor)))};
+      })};
+     });
+     assert.equal(m.cards.length,9);assert.equal(m.scroll,w);assert.equal(m.dir,lang==='fa'?'rtl':'ltr');
+     assert.ok(m.cards.every(c=>c.left>=-1&&c.right<=w+1&&c.height>=44&&c.width>=44&&c.radius==='12px'&&c.contrast>=4.5),'bento bounds/contrast '+w+' '+lang+' '+theme+' '+JSON.stringify(m));
+     assert.equal(m.cards[0].bg,theme==='light'?'rgb(225, 238, 229)':'rgb(37, 61, 54)');
+     assert.equal(m.cards[1].bg,theme==='light'?'rgb(239, 235, 245)':'rgb(52, 52, 71)');
+     if(w>480)assert.ok(m.cards[2].width>100);
+     if(w>=768)assert.ok(m.cards[2].width>m.cards[4].width,'editorial featured tile must span two columns');
+     const read=page.locator('#learning-apps .learning-app[data-app="storygraph"]');
+     await read.focus();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');assert.ok(await read.evaluate(e=>document.activeElement===e&&getComputedStyle(e).outlineStyle!=='none'));
+     const projects=page.locator('#project-lab .card .arrow');assert.equal(await projects.count(),2);
+     assert.ok(await projects.evaluateAll(nodes=>nodes.every(e=>e.getBoundingClientRect().height>=44)));
+     if(theme==='light')await page.locator('#theme').click();
+     console.log('PASS V30 scoped bento',w,lang,theme,'min contrast',Math.min(...m.cards.map(c=>c.contrast)).toFixed(2));
+    }
+   }
+   await page.close();
+  }
   for(const w of [320,360,390,620,621,768,1050,1051,1363]){const edge=await browser.newPage({viewport:{width:w,height:900}});await edge.goto(pathToFileURL(path.join(root,'index.html')).href);for(const lang of ['en','fa']){await edge.locator('#'+lang).click();const bounds=await edge.locator('.social-header .social-icon').evaluateAll(nodes=>nodes.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}}));assert.equal(bounds.length,15);const groups=edge.locator('.profile-cluster');assert.equal(await groups.count(),3);assert.deepEqual(await groups.evaluateAll(nodes=>nodes.map(e=>e.querySelectorAll('.social-icon').length)),[6,5,4]);assert.ok(await groups.evaluateAll(nodes=>nodes.every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=document.documentElement.clientWidth+1&&r.height>0})));assert.equal(await edge.locator('.proof-link.proof-featured').count(),1);assert.equal(await edge.locator('#work a.case-directory[href="case-studies/"]').count(),1);assert.ok(await edge.locator('.social-header .social-icon').evaluateAll(nodes=>nodes.every(e=>{const r=e.getBoundingClientRect();return r.height>=44&&r.width>=(document.documentElement.clientWidth<=340?28:30)})));assert.deepEqual(await edge.locator('.cluster-label').allTextContents(),['Research & workپژوهش و حرفه','Creative & contactخلاقیت و ارتباط','Learning & readingیادگیری و مطالعه']);const headerHeight=await edge.locator('.top').evaluate(e=>e.getBoundingClientRect().height);if(w===320)assert.ok(headerHeight<=290,'compact narrow sticky header '+lang+' '+headerHeight);if(w===360||w===390)assert.ok(headerHeight<=245,'compact phone sticky header '+lang+' '+headerHeight);if(w===768)assert.ok(headerHeight<=170,'compact tablet header '+lang+' '+headerHeight);console.log('PASS grouped profiles',w,lang,'header',Math.round(headerHeight));assert.ok(bounds.every(x=>x.left>=-1&&x.right<=w+1&&x.width>=24),'edge social bounds '+w+' '+lang);assert.equal(await edge.evaluate(()=>document.documentElement.scrollWidth),w,'edge overflow '+w+' '+lang);assert.equal(await edge.locator('#learning-apps .learning-app').count(),7);assert.equal(await edge.locator('.brand-learning').count(),4);assert.ok(await edge.locator('#learning-apps .learning-app').evaluateAll(nodes=>nodes.every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=-1&&r.right<=document.documentElement.clientWidth+1})),'learning edge '+w+' '+lang);await edge.waitForFunction(()=>parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)>=document.querySelector('.top').getBoundingClientRect().height,null,{timeout:3000});}await edge.close();console.log('PASS fifteen-icon responsive edge',w);}
   for(const viewport of [{width:390,height:844},{width:1348,height:936}]){
    const page=await browser.newPage({...((viewport.width<500)?devices['Pixel 7']:{}),viewport,reducedMotion:'no-preference'});
