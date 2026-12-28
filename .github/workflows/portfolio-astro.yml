@@ -45,6 +45,11 @@ jobs:
         env:
           PORTFOLIO_EDITORIAL_QA_DIR: ${{ runner.temp }}/portfolio-editorial-qa
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/editorial-acceptance.mjs
+      - name: Verify public research chart and reduced motion
+        working-directory: portfolio-src
+        env:
+          PORTFOLIO_RESEARCH_QA_DIR: ${{ runner.temp }}/portfolio-editorial-qa
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/research-motion-acceptance.mjs
       - name: Verify Persian variable typography in Chromium
         working-directory: portfolio-src
         env:
