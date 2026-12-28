@@ -11,7 +11,8 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 for(const [page,expected] of Object.entries(baseline))test('static page parity '+page,()=>{
  const html=readFileSync(join(root,page),'utf8');
  const hrefs=[...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]);
- if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set([...expected.hrefs,'https://huggingface.co/MohammadReza-Halakoo/persian-whisper-large-v3-10-percent-17-0-one-epoch/blob/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb/README.md'])].sort());assert.equal(hrefs.length,expected.hrefs.length+2);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
+ if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set([...expected.hrefs,'projects/erp-learning-lab/','https://huggingface.co/MohammadReza-Halakoo/persian-whisper-large-v3-10-percent-17-0-one-epoch/blob/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb/README.md'])].sort());assert.equal(hrefs.length,expected.hrefs.length+3);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
+ else if(page==='projects/index.html'){assert.deepEqual(hrefs.filter(h=>h!=='erp-learning-lab/'),expected.hrefs);assert.equal(hrefs.filter(h=>h==='erp-learning-lab/').length,1);}
  else assert.deepEqual(hrefs,expected.hrefs);
  assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1],expected.targetCanonical);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
@@ -34,3 +35,14 @@ test('home uses two scoped React islands, real tabs, local search and unavailabl
 });
 
 test('public WER chart is source-pinned, single-value, and reduced-motion safe',()=>{const html=readFileSync(join(root,'index.html'),'utf8'),css=readFileSync(join(src,'src/styles/editorial.css'),'utf8');assert.equal((html.match(/<figure class="research-metric"/g)||[]).length,1);assert.match(html,/38\.95/);assert.match(html,/38\.9451%/);assert.match(html,/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb\/README\.md/);assert.match(html,/No matched baseline or independently reproduced evaluation is claimed/);assert.doesNotMatch(html,/34\.6%|26\.8%/);assert.match(css,/stroke-dasharray:38\.94514767932489 100/);assert.match(html,/data-research-component="React-TSX"/);assert.match(html,/Replay chart/);assert.match(css,/2600ms/);assert.match(css,/prefers-reduced-motion:reduce/);});
+
+test('independent learning demo contains only fictional process and no private source pointers',()=>{
+ const html=readFileSync(join(root,'projects/erp-learning-lab/index.html'),'utf8'),source=readFileSync(join(src,'src/components/GenericErpLab.tsx'),'utf8');
+ assert.match(html,/INDEPENDENT EDUCATIONAL PROTOTYPE/);
+ assert.match(html,/MohammadReza Halakoo/);
+ assert.match(html,/Synthetic data only/);
+ assert.match(html,/Request.*Review.*Fulfillment/s);
+ assert.match(source,/localStorage.getItem\('independent-erp-demo-v1'\)/);
+ assert.doesNotMatch(html+source,/\bTRUST\b|\bORCA\b|chatgpt\.com\/(?:c\/|library)|chatgpt\.site|libfile_[\w]+|SCM_|MSD_|\bSQL\b|password|api[_-]?key/i);
+ assert.equal((html.match(/<h1\b/g)||[]).length,1);
+});
