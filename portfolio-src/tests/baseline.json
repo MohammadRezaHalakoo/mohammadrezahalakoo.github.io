@@ -1,0 +1,253 @@
+{
+  "index.html": {
+    "sha256": "53c2bc604685ce313f0d2e565f7fd65603e0eb26cbe1809de252c5ce59b95e17",
+    "hrefs": [
+      "#main",
+      "https://www.linkedin.com/in/mohammadreza-halakoo/",
+      "https://github.com/MohammadRezaHalakoo",
+      "https://huggingface.co/MohammadReza-Halakoo",
+      "https://www.kaggle.com/asheghsadwarrior",
+      "https://quera.org/profile/gdqvcw",
+      "https://x.com/MRH_Sad_Warrior",
+      "https://www.facebook.com/mohammadrezahalakoo.2026",
+      "https://www.youtube.com/@theSoulVoyager",
+      "https://www.tiktok.com/@thesoulvoyager_",
+      "https://open.spotify.com/user/p4nhwdhfwbqvnrj2e68d5mkux",
+      "mailto:halakoo.mohammadreza@gmail.com",
+      "https://ankiweb.net/decks",
+      "https://community-courses.memrise.com/user/Ashegh_Sad_Warrior/",
+      "https://app.thestorygraph.com/profile/mohammadrezahalakoo",
+      "library/",
+      "#main",
+      "#work",
+      "projects/",
+      "#research",
+      "#method",
+      "#about",
+      "#work",
+      "#about",
+      "https://huggingface.co/MohammadReza-Halakoo",
+      "https://mohammadrezahalakoo.github.io/ashegh-ai-tool-atlas-/",
+      "https://mohammadrezahalakoo.github.io/trust-intelligence-academy-pages/",
+      "https://www.linkedin.com/pulse/open-asr-leaderboard-what-should-persian-whisper-actually-halakoo-ngr8e/",
+      "mailto:halakoo.mohammadreza@gmail.com",
+      "https://mohammadrezahalakoo.github.io/ashegh-ai-tool-atlas-/",
+      "https://mohammadrezahalakoo.github.io/trust-intelligence-academy-pages/",
+      "ashegh-flow-academy/",
+      "https://ashegh-flow-academy.tansnipe2.chatgpt.site/",
+      "#research",
+      "case-studies/whisper/",
+      "#method",
+      "case-studies/text-to-sql/",
+      "case-studies/rag/",
+      "case-studies/ashegh-flow/",
+      "case-studies/",
+      "projects/invoice/",
+      "projects/",
+      "https://www.linkedin.com/pulse/open-asr-leaderboard-what-should-persian-whisper-actually-halakoo-ngr8e/",
+      "research/",
+      "credentials/",
+      "cv/mohammadreza-halakoo-resume-en-2026-12-26.pdf",
+      "cv/mohammadreza-halakoo-resume-en-2026-12-26.docx",
+      "cv/mohammadreza-halakoo-public-resume.pdf",
+      "https://www.linkedin.com/in/mohammadreza-halakoo",
+      "https://github.com/MohammadRezaHalakoo",
+      "https://huggingface.co/MohammadReza-Halakoo",
+      "https://www.kaggle.com/asheghsadwarrior",
+      "https://x.com/MRH_Sad_Warrior",
+      "https://www.facebook.com/mohammadrezahalakoo.2026",
+      "https://www.youtube.com/@theSoulVoyager",
+      "https://www.tiktok.com/@thesoulvoyager_",
+      "https://open.spotify.com/user/p4nhwdhfwbqvnrj2e68d5mkux",
+      "library/",
+      "https://app.thestorygraph.com/profile/mohammadrezahalakoo",
+      "https://www.navaar.ir/applications/",
+      "https://ankiweb.net/decks",
+      "https://community-courses.memrise.com/user/Ashegh_Sad_Warrior/",
+      "https://quera.org/profile/gdqvcw",
+      "https://maktabkhooneh.org/",
+      "https://www.chess.com/member/ashegh_sad_warrior"
+    ],
+    "canonical": "https://mohammadrezahalakoo.github.io/",
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/"
+  },
+  "case-studies/index.html": {
+    "sha256": "6e9ffe798384798a4f3f3f7ee9be073f44d2b9c7b750930427b494a0ce3aa5a5",
+    "hrefs": [
+      "#main",
+      "../",
+      "../research/",
+      "../case-studies/",
+      "whisper/",
+      "text-to-sql/",
+      "rag/",
+      "ashegh-flow/"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/case-studies/"
+  },
+  "case-studies/whisper/index.html": {
+    "sha256": "8110eaf63dd5814ee850c92f9585f9d0052544214688c0a842bf4c146e51a39f",
+    "hrefs": [
+      "#main",
+      "../../",
+      "../../research/",
+      "../../case-studies/",
+      "../",
+      "https://www.linkedin.com/pulse/open-asr-leaderboard-what-should-persian-whisper-actually-halakoo-ngr8e/",
+      "https://huggingface.co/MohammadReza-Halakoo/persian-whisper-large-v3-10-percent-17-0-one-epoch",
+      "https://github.com/MohammadRezaHalakoo/persian-whisper-finetune"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/case-studies/whisper/"
+  },
+  "case-studies/rag/index.html": {
+    "sha256": "98ef548473b4de974f9090883b3d43ac93aa3f69c1b4915a40685340db2f4038",
+    "hrefs": [
+      "#main",
+      "../../",
+      "../../research/",
+      "../../case-studies/",
+      "../"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/case-studies/rag/"
+  },
+  "case-studies/ashegh-flow/index.html": {
+    "sha256": "3fcf1b13800531e53a62b93ab5a0557569797ba90d19271d7c43ceb94688e971",
+    "hrefs": [
+      "#main",
+      "../../",
+      "../../research/",
+      "../../case-studies/",
+      "../"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/case-studies/ashegh-flow/"
+  },
+  "case-studies/text-to-sql/index.html": {
+    "sha256": "924a3184d3025be90e290d636c8594d75b5bff620dc51c0a2b09735753cc5e17",
+    "hrefs": [
+      "#main",
+      "../../",
+      "../../research/",
+      "../../case-studies/",
+      "../"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/case-studies/text-to-sql/"
+  },
+  "credentials/index.html": {
+    "sha256": "2c2f7bfd31ae7e494d7d41b8269cb1e6910e80519ade5ef56a157b9743ff5c83",
+    "hrefs": [
+      "#main",
+      "../",
+      "../research/",
+      "../case-studies/",
+      "https://quera.org/certificate/PeSyZ81E/",
+      "https://quera.org/certificate/44KjaAdp/",
+      "https://www.linkedin.com/in/mohammadreza-halakoo/"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/credentials/"
+  },
+  "library/index.html": {
+    "sha256": "c25d0b835f37ba2af9126787e348ecc26a235c3925667011dcad413e49716b50",
+    "hrefs": [
+      "../",
+      "https://librivox.org/les-miserables-vol-1-by-victor-hugo/",
+      "https://www.lse.ac.uk/lse-player/the-art-of-thinking-clearly-better-thinking-better-decisions",
+      "https://librivox.org/the-magic-skin-by-honore-de-balzac/",
+      "https://taaghche.com/audiobook/95191/%D9%82%D9%88%D8%A7%D9%86%DB%8C%D9%86-%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA-%D8%A7%D9%86%D8%B3%D8%A7%D9%86",
+      "https://taaghche.com/audiobook/73237/%D9%82%D9%88%DB%8C-%D8%B3%DB%8C%D8%A7%D9%87",
+      "https://taaghche.com/audiobook/252911/%D8%A7%D8%B3%D8%B1%D8%A7%D8%B1-%D8%B0%D9%87%D9%86-%D8%AB%D8%B1%D9%88%D8%AA%D9%85%D9%86%D8%AF",
+      "https://www.insearchofexcellence.com/podcast-episodes/robert-greene",
+      "https://play.google.com/store/audiobooks/details/The_Master_Key_to_Riches_A_Publication_of_The_Napo?hl=en&amp;id=AQAAAEBii2HLEM",
+      "https://librivox.org/around-the-world-in-80-days-by-jules-verne/",
+      "https://taaghche.com/audiobook/103641/%D8%A7%D8%B1%D8%A8%D8%A7%D8%A8-%D8%AD%D9%84%D9%82%D9%87-%D9%87%D8%A7-%D8%AC%D9%84%D8%AF-%D8%AF%D9%88%D9%85-%D8%AF%D9%88-%D8%A8%D8%B1%D8%AC",
+      "https://taaghche.com/audiobook/145033/%D8%A7%D8%B2%D8%AF%D9%88%D8%A7%D8%AC-%D8%A8%D8%AF%D9%88%D9%86-%D8%B4%DA%A9%D8%B3%D8%AA",
+      "https://taaghche.com/audiobook/228372/%D8%B3%DB%8C%D9%84%DB%8C-%D9%88%D8%A7%D9%82%D8%B9%DB%8C%D8%AA",
+      "https://taaghche.com/audiobook/81268/%D9%87%D9%86%D8%B1-%D8%AF%D8%B1%D9%85%D8%A7%D9%86",
+      "https://taaghche.com/audiobook/87335/%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%DA%98%DB%8C-%D8%A7%D9%82%DB%8C%D8%A7%D9%86%D9%88%D8%B3-%D8%A2%D8%A8%DB%8C-%D9%86%D8%B3%D8%AE%D9%87-%DB%B2%DB%B0%DB%B1%DB%B5",
+      "https://taaghche.com/audiobook/252009/%DA%86%D8%B1%D8%A7-%D9%85%D9%84%D8%AA-%D9%87%D8%A7-%D8%B4%DA%A9%D8%B3%D8%AA-%D9%85%DB%8C-%D8%AE%D9%88%D8%B1%D9%86%D8%AF%D8%9F",
+      "https://taaghche.com/audiobook/98045/%D8%A8%D8%A7-%DA%86%D8%B1%D8%A7-%D8%B4%D8%B1%D9%88%D8%B9-%DA%A9%D9%86%DB%8C%D8%AF",
+      "https://taaghche.com/audiobook/252003/%D8%AA%D9%81%DA%A9%D8%B1-%D8%B3%D8%B1%DB%8C%D8%B9-%D9%88-%DA%A9%D9%86%D8%AF",
+      "https://taaghche.com/audiobook/84128/%D8%AF%DB%8C%D8%AF-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%DB%8C",
+      "https://taaghche.com/audiobook/67810/%D8%AF%D9%84%D8%B3%D9%88%D8%B2%DB%8C",
+      "https://novaramedia.com/2011/09/13/capitalist-realism-in-discussion-with-mark-fisher/",
+      "https://taaghche.com/audiobook/102539/%D9%88%D8%B3%D9%88%D8%B3%D9%87-%D9%87%D8%A7%DB%8C-%DA%A9%D9%85%D8%A7%D9%84-%DA%AF%D8%B1%D8%A7%DB%8C%DB%8C",
+      "https://taaghche.com/audiobook/219367/%D8%BA%D9%84%D8%A8%D9%87-%D8%A8%D8%B1-%DA%A9%D9%85%D8%A7%D9%84-%DA%AF%D8%B1%D8%A7%DB%8C%DB%8C",
+      "https://taaghche.com/audiobook/89915/%D9%87%DB%8C%DA%86-%DA%A9%D8%B3-%DA%A9%D8%A7%D9%85%D9%84-%D9%86%DB%8C%D8%B3%D8%AA",
+      "https://taaghche.com/audiobook/122179/%D9%87%D9%86%D8%B1-%D8%AF%D8%B1-%D9%84%D8%AD%D8%B8%D9%87-%D8%B2%D9%86%D8%AF%DA%AF%DB%8C-%DA%A9%D8%B1%D8%AF%D9%86",
+      "https://taaghche.com/audiobook/252970/%DA%86%DA%AF%D9%88%D9%86%D9%87-%DA%A9%D9%85%D8%A7%D9%84-%DA%AF%D8%B1%D8%A7-%D9%86%D8%A8%D8%A7%D8%B4%DB%8C%D9%85%D8%9F",
+      "https://taaghche.com/audiobook/92813/%D9%85%D9%88%D9%87%D8%A8%D8%AA-%DA%A9%D8%A7%D9%85%D9%84-%D9%86%D8%A8%D9%88%D8%AF%D9%86",
+      "https://taaghche.com/audiobook/194316/%D9%85%D9%87%D8%A7%D8%B1-%DA%A9%D9%85%D8%A7%D9%84-%DA%AF%D8%B1%D8%A7%DB%8C%DB%8C",
+      "https://librivox.org/the-art-of-controversy-or-the-art-of-being-right-by-arthur-schopenhauer/",
+      "https://taaghche.com/audiobook/134287/%D9%82%D9%88%D8%A7%D9%86%DB%8C%D9%86-%D9%86%D9%81%D9%88%D8%B0",
+      "https://taaghche.com/audiobook/16671/%D8%AC%D9%86%DA%AF-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%A7%D9%88%D9%84",
+      "https://www.blanchard.com/resources/podcasts/robert-greene-on-mastery",
+      "https://www.insearchofexcellence.com/podcast-episodes/robert-greene",
+      "https://taaghche.com/audiobook/251060/%DB%B3%DB%B3-%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%DA%98%DB%8C-%D8%AC%D9%86%DA%AF",
+      "https://taaghche.com/audiobook/161101/%D9%87%D9%86%D8%B1-%D8%AC%D9%86%DA%AF",
+      "https://librivox.org/the-art-of-war-version-4-by-sun-tzu/",
+      "https://taaghche.com/audiobook/145031/%D9%86%D8%AC%D8%A7%D8%AA-%D8%A7%D8%B2-%D9%87%D8%B2%D8%A7%D8%B1%D8%AA%D9%88",
+      "https://play.google.com/store/audiobooks/details/Think_and_Grow_Rich_An_official_production_of_the_?hl=en_US&amp;id=AQAAAEAcfB88EM"
+    ],
+    "canonical": "https://mohammadrezahalakoo.github.io/library/",
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/library/"
+  },
+  "projects/index.html": {
+    "sha256": "7cf3665ad42cb3cc6e3f3f6168b0ca71e4d1ce47ca1cefed360635ebf3dd0c6c",
+    "hrefs": [
+      "#main",
+      "./../",
+      "./",
+      "invoice/",
+      "invoice/demo/"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/projects/"
+  },
+  "projects/invoice/index.html": {
+    "sha256": "5a89078cefd120f233d6f707675818edc6eaf890e0a617632895821b27f46ba6",
+    "hrefs": [
+      "#main",
+      "../../",
+      "../",
+      "demo/",
+      "https://github.com/MohammadRezaHalakoo/mohammadrezahalakoo.github.io/tree/main/projects/invoice",
+      "evidence.json",
+      "https://github.com/MohammadRezaHalakoo/mohammadrezahalakoo.github.io/blob/main/.github/project-lab-test.cjs"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/projects/invoice/"
+  },
+  "projects/invoice/demo/index.html": {
+    "sha256": "9538b4a773f209b1f49de75d18ee5f77c82280a8d746451a352d91aaf68b8620",
+    "hrefs": [
+      "#main",
+      "../../../",
+      "../../",
+      "../"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/projects/invoice/demo/"
+  },
+  "research/index.html": {
+    "sha256": "5ca80f945368ded74f08f932e587b91a44a3431cf58acb98e9b848cc65d5874c",
+    "hrefs": [
+      "#main",
+      "../",
+      "../research/",
+      "../case-studies/",
+      "https://www.linkedin.com/pulse/when-ai-agents-fail-model-harness-mohammadreza-halakoo-jszje/",
+      "https://www.linkedin.com/feed/update/urn:li:activity:7541555778726420480/",
+      "https://www.linkedin.com/pulse/open-asr-leaderboard-what-should-persian-whisper-actually-halakoo-ngr8e/",
+      "https://www.linkedin.com/pulse/proact-agentic-lookahead-interactive-environments-halakoo-2tive/",
+      "https://www.linkedin.com/pulse/dacomp-can-llm-data-agents-really-handle-end-to-end-halakoo-nrqje/",
+      "https://www.linkedin.com/pulse/qwen3-vl-how-far-can-unified-visionlanguage-model-go-halakoo-gu5re/"
+    ],
+    "canonical": null,
+    "targetCanonical": "https://mohammadrezahalakoo.github.io/research/"
+  }
+}
