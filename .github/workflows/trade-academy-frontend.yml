@@ -26,10 +26,11 @@ jobs:
         run: |
           npm run build
           node tests/parity.mjs
+          node tests/bilingual-structure.mjs
       - name: Verify generated public assets reproducible
         run: |
-          git diff --exit-code -- ashegh-flow-academy/index.html ashegh-flow-academy/frontend-assets
-          test -z "$(git status --porcelain --untracked-files=all -- ashegh-flow-academy/frontend-assets)"
+          git diff --exit-code -- ashegh-flow-academy/index.html ashegh-flow-academy/index.en.html ashegh-flow-academy/app.en.js ashegh-flow-academy/studio.en.js ashegh-flow-academy/frontend-assets ashegh-flow-academy/frontend-assets-en
+          test -z "$(git status --porcelain --untracked-files=all -- ashegh-flow-academy/frontend-assets ashegh-flow-academy/frontend-assets-en)"
       - name: Archive frozen public-only baseline
         run: |
           git fetch --depth 1 origin 4adb706769e76f7e31994952e2a7eab951652df6
@@ -41,9 +42,12 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/af-browser"
           "$RUNNER_TEMP/af-browser/bin/pip" install 'playwright==1.62.0'
           AF_BASELINE_ROOT="$RUNNER_TEMP/af-baseline/ashegh-flow-academy" AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_BROWSER_EVIDENCE_OUT="$RUNNER_TEMP/af-browser-evidence.json" "$RUNNER_TEMP/af-browser/bin/python" tests/browser_qa.py
+          AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_BILINGUAL_EVIDENCE_OUT="$RUNNER_TEMP/af-bilingual-evidence.json" "$RUNNER_TEMP/af-browser/bin/python" tests/bilingual_browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: trade-academy-browser-evidence
-          path: ${{ runner.temp }}/af-browser-evidence.json
+          path: |
+            ${{ runner.temp }}/af-browser-evidence.json
+            ${{ runner.temp }}/af-bilingual-evidence.json
           if-no-files-found: ignore

@@ -1,0 +1,42 @@
+{
+  "320": {
+    "FA_EN_FA": "PASS",
+    "routes": 10,
+    "mastery_replay_research_shared_storage": "PASS",
+    "no_persian_in_EN_main": "PASS",
+    "overflow": "PASS",
+    "js_errors": []
+  },
+  "360": {
+    "FA_EN_FA": "PASS",
+    "routes": 10,
+    "mastery_replay_research_shared_storage": "PASS",
+    "no_persian_in_EN_main": "PASS",
+    "overflow": "PASS",
+    "js_errors": []
+  },
+  "390": {
+    "FA_EN_FA": "PASS",
+    "routes": 10,
+    "mastery_replay_research_shared_storage": "PASS",
+    "no_persian_in_EN_main": "PASS",
+    "overflow": "PASS",
+    "js_errors": []
+  },
+  "768": {
+    "FA_EN_FA": "PASS",
+    "routes": 10,
+    "mastery_replay_research_shared_storage": "PASS",
+    "no_persian_in_EN_main": "PASS",
+    "overflow": "PASS",
+    "js_errors": []
+  },
+  "1280": {
+    "FA_EN_FA": "PASS",
+    "routes": 10,
+    "mastery_replay_research_shared_storage": "PASS",
+    "no_persian_in_EN_main": "PASS",
+    "overflow": "PASS",
+    "js_errors": []
+  }
+}
