@@ -1,0 +1,35 @@
+{
+  "base_sha": "39e454cadc798f913c94ea4a7810dc2e5fe29cc1",
+  "changed_prior": {
+    "index.html": {
+      "before": "ebce3cb7a2ee77b9b3bdc595991b4ce26f97a93326fe0659952a49137d882dd3",
+      "after": "5da82e9e8ff3928bd0745db29f254862f3efc69f65de84c9b56d06012a95332e"
+    },
+    "public-edition.css": {
+      "before": "c271dac57ec02d759a55d33cec291e56d5ecf541c1e59d7a727b53616c1b8e24",
+      "after": "4437dae9dc9017a72a5fe59cad4d59fbfb62b6fdc048ef7d7ceeea46934df65a"
+    }
+  },
+  "preserved_existing_pins": 54,
+  "new_pins": {
+    "index.en.html": "8acdd59636bd663c67ac73fd16d76fb0e2cf13b885e53441bbd3662f03f07319",
+    "english.css": "810fc29b88e3ffe3f3dfe907e19d6c335c74d08770a01fdd41fd4cacec2fa08c",
+    "historical-manifest.en.js": "d35e5a196a6d1fec058d10de31bf4ddd0c211213439fed9c5a58b0a39c1933ad",
+    "study-plus.en.js": "8981ffdb6e3d0815d7cacf8091e65041ff1e695c6797e34032d24d57aee90e2f",
+    "lesson-enrichment.en.js": "d06ff93ba28581cd6b219a63d0962b5506e385a3d5bec81eb47dcd671eeda170",
+    "app.en.js": "6197f0a5a70cbb05556cce9128d13d0a91a2c3df4493614380849815017c6cbd",
+    "curriculum.en.js": "7765c279a41406013c25e3dd37d6156d79f2e5d4903463b6b1127b267a665367",
+    "studio.en.js": "6d87bf6dfb75ea9577c145ca621fa82575392388ab681763c94d0a9371e662ce",
+    "historical-charts.en.js": "43bc4f92eae01dd2bba1a234cce6523a6a401842ac16a501714dc210a1188854",
+    "frontend-assets-en/loader.js": "eed665fe227e458ef0c086d2bfd49b24d54fc0ffb2824a77f9717f7bcc43207a",
+    "frontend-assets-en/main.css": "325cef7ccdb2c5ea37338e011f41c2e57465af10418c64a0487035c3fa04fb8d",
+    "frontend-assets-en/chunks/ui-87QR9A-B.js": "1ee38b0061e4323e2fab77f49ee59fcf6ab3a30c71f3b2df728bd32041b32a6e",
+    "frontend-assets-en/chunks/jsx-runtime-lYcfFNjY.js": "71fc8c2d9843f6dd5bf4e35f7344c74c9650c9a8c2635505566fd44b64db69ed",
+    "frontend-assets-en/chunks/mountPrompt-DYqo6xB6.js": "781e4e0139b7aeb8f427b5c38d036656bbf4237153bee8f0616b30ea7cca3c47",
+    "frontend-assets-en/chunks/mountTwoSided-DsnWdJ6t.js": "dd5a786518328a6d056bce771c20e06e19bd33332ab23eaf9a3b22802af78233",
+    "frontend-assets-en/chunks/viewBridge-Bk_FXP3x.js": "4e39f17d6e346513c5b969a52fc7730815031bb68a03df488b3eb3514b57bec3",
+    "frontend-assets-en/chunks/mountRisk-D-Grl7Ge.js": "26b66e3668ff54addc3f1959dfebac7f7292ae34fa8457f824ff20abba2364ff",
+    "frontend-assets-en/chunks/workspaceBridge-D77xXx_9.js": "0748b6de9dc188a57b37b4cfcc06aa435872254a114796a52ba314442ab1467a"
+  },
+  "total": 74
+}
