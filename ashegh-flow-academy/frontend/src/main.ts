@@ -16,3 +16,19 @@ for(const id of ['risk-lab','prompt-lab']){
  new MutationObserver(activate).observe(panel,{attributes:true,attributeFilter:['hidden']});
  void activate();
 }
+declare global {
+ interface Window { AFViews?:typeof import('./viewBridge').views; AFViewRefresh?:()=>void }
+}
+// Legacy boot remains available during the first paint. React takes ownership of
+// the three explicitly bounded content roots, never the existing imperative workspace.
+let viewPending=false;
+async function activateViews(){
+ if(viewPending||window.AFViews)return;
+ viewPending=true;
+ try{window.AFViews=(await import('./viewBridge')).views;window.AFViewRefresh?.()}catch(e){console.error(e)}finally{viewPending=false}
+}
+for(const id of ['dashboard','deck-view','gallery-view']){
+ const panel=document.getElementById(id);
+ if(panel)new MutationObserver(()=>{if(!panel.hidden)void activateViews()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+}
+if('requestIdleCallback' in window)window.requestIdleCallback(()=>void activateViews(),{timeout:1000});else setTimeout(()=>void activateViews(),300);

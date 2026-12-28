@@ -31,9 +31,11 @@ function openView(view,{focus=true}={}){
 }
 function buildDashboard(){
  const c=getNext();$('#resume-title').textContent=c.title;$('#resume-description').textContent=c.summary;$('#resume-position').textContent='فصل '+fa(c.id)+' از '+fa(C.length);$('#resume-art').innerHTML=art(c,true);
+ if(window.AFViews){window.AFViews.dashboard($('#course-library'),{groups:moduleGroups.map(([title,a,b])=>({title,tiles:C.slice(a-1,b).map(c=>{const p=state.progress[c.id];return {chapter:c,points:sequences[c.diagram],palette:palettes[c.id-1],done:Object.values(p?.done||{}).filter(x=>x.pass).length,master:!!p?.master,unlocked:unlocked(c.id)}})}))});return}
  $('#course-library').innerHTML=moduleGroups.map(([t,a,b],idx)=>'<section class="course-module"><div class="module-caption"><span class="module-index">'+fa(idx+1)+'</span><h3>'+t+'</h3><span>'+fa(b-a+1)+' فصل</span></div><div class="chapter-grid">'+C.slice(a-1,b).map(c=>{const p=state.progress[c.id], n=Object.values(p?.done||{}).filter(x=>x.pass).length;return '<button class="course-tile" data-open-ch="'+c.id+'"><div class="course-art">'+art(c)+'</div><div class="course-info"><span class="course-meta">فصل '+fa(c.id)+' <i>·</i> '+(p?.master?'تسلط ثبت شد':unlocked(c.id)?'قابل مطالعه':'نمای کلی')+'</span><strong>'+esc(c.title)+'</strong><span class="english-title" dir="ltr">'+esc(c.en)+'</span><div class="course-foot"><span>'+fa(n)+' از ۳ درس</span><span class="meter"><i style="width:'+100*n/3+'%"></i></span></div></div></button>'}).join('')+'</div></section>').join('');
 }
 function buildGallery(){
+ if(window.AFViews){window.AFViews.gallery($('#gallery-content'),C.map(c=>({chapter:c,points:sequences[c.diagram],palette:palettes[c.id-1]})));return}
  $('#gallery-content').innerHTML='<div class="gallery-grid">'+C.map(c=>'<article class="gallery-card"><div class="course-art">'+art(c)+'</div><div class="course-info"><span class="course-meta">فصل '+fa(c.id)+' · نمونه شماتیک</span><h2>'+esc(c.title)+'</h2><p>'+esc(c.summary)+'</p><button data-open-ch="'+c.id+'">مشاهده درس و نمودار مرحله‌ای</button></div></article>').join('')+'</div>';
 }
 function deckItems(){const d=C.filter(c=>unlocked(c.id)).flatMap(c=>c.sub.map((s,i)=>({c,s,i,key:c.id+':'+i})));return deckMode==='due'?d.filter(d=>state.reviews[d.key]?.due<=Date.now()):d}
@@ -69,3 +71,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#app-rail').clas
 openView('dashboard',{focus:false});
 
 document.addEventListener('click',e=>{if($('#app-rail').classList.contains('mobile-open')&&!e.target.closest('#app-rail')&&!e.target.closest('#mobile-nav')){$('#app-rail').classList.remove('mobile-open');$('#mobile-nav').setAttribute('aria-expanded','false')}});
+
+window.AFViewRefresh=()=>{if(activeView==="dashboard")buildDashboard();else if(activeView==="gallery")buildGallery();else if(activeView==="deck")buildDeck()};
