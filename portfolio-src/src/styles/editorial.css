@@ -148,3 +148,13 @@ html[lang=fa] .editorial-header .profile-search-group{font-family:"Portfolio Est
 
 /* Full tab touch target even when label content is compact. */
 .editorial-tab-shell .ant-tabs-tab-btn{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+/* Prevent Ant color interpolation from briefly failing WCAG contrast during
+   active-tab/locale/theme changes. Preserve exact approved settled palette. */
+.editorial-tab-shell .ant-tabs-tab,
+.editorial-tab-shell .ant-tabs-tab-btn,
+.editorial-tab-shell .editorial-tab-label,
+.editorial-tab-shell .editorial-tab-label span{transition:none!important}
+.editorial-tab-shell .ant-tabs-tab .ant-tabs-tab-btn,
+.editorial-tab-shell .ant-tabs-tab .editorial-tab-label{color:var(--ed-muted)!important}
+.editorial-tab-shell .ant-tabs-tab-active .ant-tabs-tab-btn,
+.editorial-tab-shell .ant-tabs-tab-active .editorial-tab-label{color:var(--ed-accent)!important}
