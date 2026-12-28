@@ -1,0 +1,106 @@
+{
+  "baseline": {
+    "widths": {
+      "320": {
+        "initial": {
+          "lcp": 2012,
+          "cls": 0.022868117283950613,
+          "decoded_resource_total": 417468,
+          "lazy_chunk_loaded": false
+        },
+        "pass": true
+      },
+      "360": {
+        "initial": {
+          "lcp": 1268,
+          "cls": 0.02670463648834019,
+          "decoded_resource_total": 417468,
+          "lazy_chunk_loaded": false
+        },
+        "pass": true
+      },
+      "390": {
+        "initial": {
+          "lcp": 564,
+          "cls": 0.08996563241927825,
+          "decoded_resource_total": 417468,
+          "lazy_chunk_loaded": false
+        },
+        "pass": true
+      },
+      "768": {
+        "initial": {
+          "lcp": 776,
+          "cls": 0.010126209098910108,
+          "decoded_resource_total": 417468,
+          "lazy_chunk_loaded": false
+        },
+        "pass": true
+      },
+      "1280": {
+        "initial": {
+          "lcp": 1488,
+          "cls": 0.17396978335910374,
+          "decoded_resource_total": 417468,
+          "lazy_chunk_loaded": false
+        },
+        "prompt_axe": [],
+        "risk_axe": [],
+        "pass": true
+      }
+    },
+    "errors": []
+  },
+  "candidate": {
+    "widths": {
+      "320": {
+        "initial": {
+          "lcp": 884,
+          "cls": 0.022868117283950613,
+          "decoded_resource_total": 408893,
+          "lazy_chunk_loaded": false
+        },
+        "pass": true
+      },
+      "360": {
+        "initial": {
+          "lcp": 952,
+          "cls": 0.02670463648834019,
+          "decoded_resource_total": 408893,
+          "lazy_chunk_loaded": false
+        },
+        "pass": true
+      },
+      "390": {
+        "initial": {
+          "lcp": 3196,
+          "cls": 0.08996563241927825,
+          "decoded_resource_total": 408893,
+          "lazy_chunk_loaded": false
+        },
+        "pass": true
+      },
+      "768": {
+        "initial": {
+          "lcp": 2032,
+          "cls": 0.02526209417900431,
+          "decoded_resource_total": 408893,
+          "lazy_chunk_loaded": false
+        },
+        "pass": true
+      },
+      "1280": {
+        "initial": {
+          "lcp": 2920,
+          "cls": 0.15032609134250216,
+          "decoded_resource_total": 408893,
+          "lazy_chunk_loaded": false
+        },
+        "prompt_axe": [],
+        "risk_axe": [],
+        "pass": true
+      }
+    },
+    "errors": []
+  }
+}
