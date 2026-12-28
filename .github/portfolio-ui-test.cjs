@@ -6,6 +6,16 @@ const { pathToFileURL } = require('node:url');
 const { createHash } = require('node:crypto');
 const root = path.resolve(process.env.PORTFOLIO_ROOT || '.');
 const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+// Host and standalone Trade sitemaps preserve public-only discovery.
+const tradeCanonical='https://mohammadrezahalakoo.github.io/ashegh-flow-academy/';
+const sitemapUrls=(file)=>[...fs.readFileSync(path.join(root,file),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const hostSitemap=sitemapUrls('sitemap.xml');
+assert.deepEqual(hostSitemap,["https://mohammadrezahalakoo.github.io/","https://mohammadrezahalakoo.github.io/case-studies/","https://mohammadrezahalakoo.github.io/case-studies/ashegh-flow/","https://mohammadrezahalakoo.github.io/case-studies/rag/","https://mohammadrezahalakoo.github.io/case-studies/text-to-sql/","https://mohammadrezahalakoo.github.io/case-studies/whisper/","https://mohammadrezahalakoo.github.io/credentials/","https://mohammadrezahalakoo.github.io/library/","https://mohammadrezahalakoo.github.io/projects/","https://mohammadrezahalakoo.github.io/projects/invoice/","https://mohammadrezahalakoo.github.io/projects/invoice/demo/","https://mohammadrezahalakoo.github.io/research/","https://mohammadrezahalakoo.github.io/trust-intelligence-academy-pages/","https://mohammadrezahalakoo.github.io/ashegh-flow-academy/"]);
+assert.equal(new Set(hostSitemap).size,hostSitemap.length);
+assert.deepEqual(sitemapUrls('ashegh-flow-academy/sitemap.xml'),[tradeCanonical]);
+assert.match(fs.readFileSync(path.join(root,'ashegh-flow-academy/index.html'),'utf8'),/<link rel="canonical" href="https:\/\/mohammadrezahalakoo\.github\.io\/ashegh-flow-academy\/"/);
+assert.ok(!hostSitemap.some(url=>url.includes('chatgpt.site')));
+console.log('SITEMAP PASS: 14 host URLs, 1 Trade canonical URL, 0 private URLs.');
 for (const [file, hash] of [
  ['assets/intelligence-chronicle.mp4','f4d488b2da24fd4cae00655708e2ce29a8214138f8a26a538d3505903d72a0ad'],
  ['assets/intelligence-chronicle-poster.webp','1da70717572134d6de12868b681c23813881db5b6be340cc8b93f26f530291b9'],
