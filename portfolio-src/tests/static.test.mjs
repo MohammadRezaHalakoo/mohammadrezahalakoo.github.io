@@ -11,7 +11,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 for(const [page,expected] of Object.entries(baseline))test('static page parity '+page,()=>{
  const html=readFileSync(join(root,page),'utf8');
  const hrefs=[...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]);
- if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set(expected.hrefs)].sort());assert.equal(hrefs.length,expected.hrefs.length+1);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
+ if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set([...expected.hrefs,'https://huggingface.co/MohammadReza-Halakoo/persian-whisper-large-v3-10-percent-17-0-one-epoch/blob/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb/README.md'])].sort());assert.equal(hrefs.length,expected.hrefs.length+2);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
  else assert.deepEqual(hrefs,expected.hrefs);
  assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1],expected.targetCanonical);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
@@ -32,3 +32,5 @@ test('home uses two scoped React islands, real tabs, local search and unavailabl
  assert.match(html,/data-voice-unavailable="true"/);
  assert.doesNotMatch(html,/tinyasr|voice\.worker|\.wasm|en-fa\.tzf|silero_vad/i);
 });
+
+test('public WER chart is source-pinned, single-value, and reduced-motion safe',()=>{const html=readFileSync(join(root,'index.html'),'utf8'),css=readFileSync(join(src,'src/styles/editorial.css'),'utf8');assert.equal((html.match(/<figure class="research-metric"/g)||[]).length,1);assert.match(html,/38\.95/);assert.match(html,/38\.9451%/);assert.match(html,/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb\/README\.md/);assert.match(html,/No matched baseline or independently reproduced evaluation is claimed/);assert.doesNotMatch(html,/34\.6%|26\.8%/);assert.match(css,/width:38\.94514767932489%/);assert.match(css,/prefers-reduced-motion:reduce/);});

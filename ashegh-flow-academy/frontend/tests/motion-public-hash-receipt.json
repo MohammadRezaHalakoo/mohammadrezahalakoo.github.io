@@ -1,5 +1,5 @@
 {
-  "base_sha": "89468aefbb650d485610b9a48ce7fdd56690fa08",
+  "base_sha": "d5c77d4b80da3cbafe7a0addf2f9d507fb688d98",
   "preserved_prior_pins": 70,
   "changed_prior": {
     "index.html": {
@@ -8,7 +8,7 @@
     },
     "frontend-assets/loader.js": {
       "before": "5ec420fb19522fecd0b8a422d3b8583a5a4a69df6917300aa8a3c178f1540915",
-      "after": "53688a56b464f854aa64b86b36476e9b34f6cf6713eef58804c158e1a74588fd"
+      "after": "94b05688351093c3ed608cc9eaff7394bec5c35f95a34050b9c53e10d63b202b"
     },
     "index.en.html": {
       "before": "8acdd59636bd663c67ac73fd16d76fb0e2cf13b885e53441bbd3662f03f07319",
@@ -16,23 +16,17 @@
     },
     "frontend-assets-en/loader.js": {
       "before": "eed665fe227e458ef0c086d2bfd49b24d54fc0ffb2824a77f9717f7bcc43207a",
-      "after": "334855b45850793cff3edf65091b9c2c7fd46efe8250b5aaef1d227ececcb58d"
+      "after": "5ccd15175c6de77a58a0f9dda4817c8936ad26c8b03be5d10eb4638daee670ef"
     }
   },
   "new_pins": {
     "motion-bridge.js": "cfeaebe6b959677890c9f82db57947e1fab39884a68d2c5bad930ef20004e6d2",
     "motion-lab.css": "7784b3a95c3a3297bbacff91d6e976c514a3c7044db2d7cbb44203343582f568",
     "frontend-assets/chunks/mountMotion-_VCIzQYs.js": "197868ce753076bc0e66a519034a9377b0b9a58044dd164d14e67fad74ddfed9",
-    "frontend-assets/chunks/mountRisk-COmXnx4S.js": "9b27f3258471ec64343295575865090120558c5b7de4edd9abb1980b71ced9b1",
-    "frontend-assets/chunks/mountPrompt-Bf7YJ99s.js": "7fb07ffe0f346cbd364108d9a96d33689256bb52d3b2bef8f505c2f50c2e6b97",
-    "frontend-assets/chunks/ui--yeggRAu.js": "64f1dfde60c55b35d641e9a67cb0a451eae782abf9b13a6090e466d175f96174",
-    "frontend-assets/chunks/mountTwoSided-D1lsl3Ss.js": "975d96395358da611ff125dd1f6f37d04ac7209f4c402e9185a4ce2f60ff53e6",
-    "frontend-assets-en/chunks/mountPrompt-yypyobHm.js": "3747ebac7ac1922af4eb63c826264ced32d904e363c542f3f9f932c090f01269",
-    "frontend-assets-en/chunks/mountMotion-ErEqpaqD.js": "73607f50b93b0dc4de683b4cf719247fd834a034e1cc90b034e25625e5b91639",
-    "frontend-assets-en/chunks/ui--yeggRAu.js": "64f1dfde60c55b35d641e9a67cb0a451eae782abf9b13a6090e466d175f96174",
-    "frontend-assets-en/chunks/mountTwoSided-CcXhfrFc.js": "5c3230a69fce9f881b2ac1946cfff024b3f30fd63fe6bb01da835e531907de31",
-    "frontend-assets-en/chunks/mountRisk-BpBCA6Sf.js": "343d028860d7dc22210dd326614d7d38b226320117527f760d3e11c0c1c055ce"
+    "frontend-assets-en/chunks/mountMotion-ErEqpaqD.js": "73607f50b93b0dc4de683b4cf719247fd834a034e1cc90b034e25625e5b91639"
   },
-  "total": 86,
-  "cache_note": "prior hashed bundles retained; only loaders and page indexes replaced; versioned loaders serve current build."
+  "total": 78,
+  "cache_note": "all previous hashed bundles preserved; only index and loaders replaced. Unpublished local symlink-specific lab bundles removed to match exact hosted build. No test gate weakened.",
+  "pr34_portfolio_test_blob": "b91268c750007df6faa0d374e1970f4ce8b05be3",
+  "pr34_non_trade_test_bytes_preserved": true
 }

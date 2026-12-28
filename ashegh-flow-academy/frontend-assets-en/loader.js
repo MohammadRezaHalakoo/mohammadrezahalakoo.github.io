@@ -15,7 +15,7 @@ for (let n of [
 		let a = [...r.childNodes];
 		r.replaceChildren(i);
 		try {
-			(n === "risk-lab" ? await import("./chunks/mountRisk-BpBCA6Sf.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-yypyobHm.js") : await import("./chunks/mountTwoSided-CcXhfrFc.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
+			(n === "risk-lab" ? await import("./chunks/mountRisk-D-Grl7Ge.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-DYqo6xB6.js") : await import("./chunks/mountTwoSided-DsnWdJ6t.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
 		} catch (e) {
 			r.replaceChildren(...a);
 			let t = document.createElement("p");
