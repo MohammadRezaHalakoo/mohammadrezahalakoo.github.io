@@ -1,0 +1,182 @@
+{
+  "scope": "Public-only Trade Academy primary frontend migration; no deployment at time of verification",
+  "tested_head": "35b1493784a71b376f63381e27c25f35c8038dfa",
+  "baseline": "4adb706769e76f7e31994952e2a7eab951652df6",
+  "portfolio_parent": "a1446013a62cadff51d3e50209887bb11e426733",
+  "hosted": {
+    "trade": {
+      "run": 52366540673,
+      "job": 161971541127,
+      "conclusion": "success",
+      "artifact": {
+        "id": 18081135190,
+        "digest": "sha256:70c65437d183630b038b446fd09de6870a3a5c657bc2d2009a1f07818a51483d"
+      },
+      "steps": [
+        "exact npm install and audit",
+        "strict TypeScript and Vite client+SSR build",
+        "risk/prompt parity",
+        "generated-byte reproducibility",
+        "frozen public-only baseline",
+        "paired Chromium 5 widths and full core journey",
+        "artifact upload"
+      ]
+    },
+    "portfolio": {
+      "run": 52366540661,
+      "job": 161971541066,
+      "conclusion": "success",
+      "public_trade_hash_pins": {
+        "prior": 47,
+        "unchanged": 42,
+        "changed_intentional": 5,
+        "new_generated": 9,
+        "total": 56
+      }
+    }
+  },
+  "hosted_lab": {
+    "sample_count_per_width_per_version": 1,
+    "field_metrics": "UNKNOWN",
+    "inp": "UNKNOWN",
+    "initial_react_chunk": false,
+    "rows": [
+      {
+        "width": 320,
+        "baseline": {
+          "lcp_ms": 164,
+          "cls": 0.0871055524209105,
+          "decoded_bytes": 435899
+        },
+        "candidate": {
+          "lcp_ms": 136,
+          "cls": 0.01897442443094136,
+          "decoded_bytes": 425325
+        }
+      },
+      {
+        "width": 360,
+        "baseline": {
+          "lcp_ms": 148,
+          "cls": 0.01902438861025377,
+          "decoded_bytes": 435439
+        },
+        "candidate": {
+          "lcp_ms": 128,
+          "cls": 0.0873349220893347,
+          "decoded_bytes": 425325
+        }
+      },
+      {
+        "width": 390,
+        "baseline": {
+          "lcp_ms": 156,
+          "cls": 0.0440333483202754,
+          "decoded_bytes": 435439
+        },
+        "candidate": {
+          "lcp_ms": 120,
+          "cls": 0.06213963363603989,
+          "decoded_bytes": 425325
+        }
+      },
+      {
+        "width": 768,
+        "baseline": {
+          "lcp_ms": 160,
+          "cls": 0.08304032409416795,
+          "decoded_bytes": 435439
+        },
+        "candidate": {
+          "lcp_ms": 120,
+          "cls": 0.03339529531973379,
+          "decoded_bytes": 425325
+        }
+      },
+      {
+        "width": 1280,
+        "baseline": {
+          "lcp_ms": 124,
+          "cls": 0.29724131944444443,
+          "decoded_bytes": 435439
+        },
+        "candidate": {
+          "lcp_ms": 132,
+          "cls": 0.021441902499728733,
+          "decoded_bytes": 425325
+        }
+      }
+    ]
+  },
+  "local_accessibility": {
+    "engine": "axe-core 4.14.1",
+    "chromium": "158.0.1",
+    "scope": "Whole document; WCAG 2A/AA and 2.1A/AA tags, all ten primary views at 390 and 1280 widths in baseline and candidate",
+    "scans": 40,
+    "violations": 0,
+    "results": {
+      "baseline": {
+        "390": {
+          "dashboard": [],
+          "gallery": [],
+          "deck": [],
+          "risk": [],
+          "prompt": [],
+          "twosided": [],
+          "learn": [],
+          "practice": [],
+          "research": [],
+          "sources": []
+        },
+        "1280": {
+          "dashboard": [],
+          "gallery": [],
+          "deck": [],
+          "risk": [],
+          "prompt": [],
+          "twosided": [],
+          "learn": [],
+          "practice": [],
+          "research": [],
+          "sources": []
+        }
+      },
+      "candidate": {
+        "390": {
+          "dashboard": [],
+          "gallery": [],
+          "deck": [],
+          "risk": [],
+          "prompt": [],
+          "twosided": [],
+          "learn": [],
+          "practice": [],
+          "research": [],
+          "sources": []
+        },
+        "1280": {
+          "dashboard": [],
+          "gallery": [],
+          "deck": [],
+          "risk": [],
+          "prompt": [],
+          "twosided": [],
+          "learn": [],
+          "practice": [],
+          "research": [],
+          "sources": []
+        }
+      }
+    },
+    "limitations": "Automated local scan, not manual assistive technology or independent accessibility certification"
+  },
+  "remaining": {
+    "private_v8": "UNCHANGED",
+    "new_database": false,
+    "legacy_domain_adapters": "RETAINED",
+    "field_web_vitals": "UNKNOWN",
+    "independent_security_certification": "NOT_RUN",
+    "production": "NOT_DEPLOYED at test",
+    "decision": "Scoped public infrastructure candidate meets build, behavior, immutable content, advisory and paired browser gates. No claim every specialized domain adapter is TypeScript, field speed increase, or security certification. Release coordination remains with repository owner/root."
+  }
+}

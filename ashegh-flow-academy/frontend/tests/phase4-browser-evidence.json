@@ -1,0 +1,118 @@
+{
+  "baseline": {
+    "widths": {
+      "320": {
+        "initial": {
+          "navigationBytes": 17971,
+          "lcp": 3048,
+          "cls": 0.022868117283950613,
+          "decoded_resource_total": 435439,
+          "initial_react_chunk": false
+        },
+        "pass": true
+      },
+      "360": {
+        "initial": {
+          "navigationBytes": 17971,
+          "lcp": 928,
+          "cls": 0.02670463648834019,
+          "decoded_resource_total": 435439,
+          "initial_react_chunk": false
+        },
+        "pass": true
+      },
+      "390": {
+        "initial": {
+          "navigationBytes": 17971,
+          "lcp": 748,
+          "cls": 0.09912871953149732,
+          "decoded_resource_total": 435439,
+          "initial_react_chunk": false
+        },
+        "pass": true
+      },
+      "768": {
+        "initial": {
+          "navigationBytes": 17971,
+          "lcp": 1092,
+          "cls": 0.010126209098910108,
+          "decoded_resource_total": 435439,
+          "initial_react_chunk": false
+        },
+        "pass": true
+      },
+      "1280": {
+        "initial": {
+          "navigationBytes": 17971,
+          "lcp": 584,
+          "cls": 0.1850934812757704,
+          "decoded_resource_total": 435439,
+          "initial_react_chunk": false
+        },
+        "prompt_axe": [],
+        "core_journey": "PASS",
+        "risk_axe": [],
+        "pass": true
+      }
+    },
+    "errors": []
+  },
+  "candidate": {
+    "widths": {
+      "320": {
+        "initial": {
+          "navigationBytes": 58679,
+          "lcp": 884,
+          "cls": 0.022868117283950613,
+          "decoded_resource_total": 425325,
+          "initial_react_chunk": false
+        },
+        "pass": true
+      },
+      "360": {
+        "initial": {
+          "navigationBytes": 58679,
+          "lcp": 1444,
+          "cls": 0.04526126543209876,
+          "decoded_resource_total": 425325,
+          "initial_react_chunk": false
+        },
+        "pass": true
+      },
+      "390": {
+        "initial": {
+          "navigationBytes": 58679,
+          "lcp": 1692,
+          "cls": 0.08334330227128839,
+          "decoded_resource_total": 425325,
+          "initial_react_chunk": false
+        },
+        "pass": true
+      },
+      "768": {
+        "initial": {
+          "navigationBytes": 58679,
+          "lcp": 1340,
+          "cls": 0.01955454249754855,
+          "decoded_resource_total": 425325,
+          "initial_react_chunk": false
+        },
+        "pass": true
+      },
+      "1280": {
+        "initial": {
+          "navigationBytes": 58679,
+          "lcp": 768,
+          "cls": 0.021302001953125003,
+          "decoded_resource_total": 425325,
+          "initial_react_chunk": false
+        },
+        "prompt_axe": [],
+        "core_journey": "PASS",
+        "risk_axe": [],
+        "pass": true
+      }
+    },
+    "errors": []
+  }
+}

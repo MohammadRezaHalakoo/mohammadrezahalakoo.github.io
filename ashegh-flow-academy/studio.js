@@ -1,7 +1,7 @@
 /* V3 focused application shell. Independent UI over the V2 curriculum and local state. */
 "use strict";
-const views={dashboard:'میز کار',learn:'درس‌ها',practice:'تمرین و Replay',research:'دفتر پژوهش',deck:'فلش‌کارت‌ها',gallery:'گالری مفاهیم',risk:'آزمایشگاه ریسک',prompt:'کتابخانه پرامپت',sources:'روش و منابع'};
-const panels={dashboard:'dashboard',learn:'learning',practice:'learning',research:'learning',deck:'deck-view',gallery:'gallery-view',risk:'risk-lab',prompt:'prompt-lab',sources:'sources-view'};
+const views={dashboard:'میز کار',learn:'درس‌ها',practice:'تمرین و Replay',research:'دفتر پژوهش',deck:'فلش‌کارت‌ها',gallery:'گالری مفاهیم',risk:'آزمایشگاه ریسک',prompt:'کتابخانه پرامپت',sources:'روش و منابع',twosided:'بازار دوطرفه'};
+const panels={dashboard:'dashboard',learn:'learning',practice:'learning',research:'learning',deck:'deck-view',gallery:'gallery-view',risk:'risk-lab',prompt:'prompt-lab',sources:'sources-view',twosided:'two-sided-lab'};
 let activeView='dashboard', deckSelection=0, deckMode='all';
 const originalMode=setMode, originalChapter=selectChap, originalMetrics=metrics, originalRender=render;
 const moduleGroups=[['مبانی و ساختار',1,4],['ابزارهای تحلیل و شواهد',5,9],['پژوهش و تسلط',10,12]];
@@ -31,20 +31,20 @@ function openView(view,{focus=true}={}){
 }
 function buildDashboard(){
  const c=getNext();$('#resume-title').textContent=c.title;$('#resume-description').textContent=c.summary;$('#resume-position').textContent='فصل '+fa(c.id)+' از '+fa(C.length);$('#resume-art').innerHTML=art(c,true);
- $('#course-library').innerHTML=moduleGroups.map(([t,a,b],idx)=>'<section class="course-module"><div class="module-caption"><span class="module-index">'+fa(idx+1)+'</span><h3>'+t+'</h3><span>'+fa(b-a+1)+' فصل</span></div><div class="chapter-grid">'+C.slice(a-1,b).map(c=>{const p=state.progress[c.id], n=Object.values(p?.done||{}).filter(x=>x.pass).length;return '<button class="course-tile" data-open-ch="'+c.id+'"><div class="course-art">'+art(c)+'</div><div class="course-info"><span class="course-meta">فصل '+fa(c.id)+' <i>·</i> '+(p?.master?'تسلط ثبت شد':unlocked(c.id)?'قابل مطالعه':'نمای کلی')+'</span><strong>'+esc(c.title)+'</strong><span class="english-title" dir="ltr">'+esc(c.en)+'</span><div class="course-foot"><span>'+fa(n)+' از ۳ درس</span><span class="meter"><i style="width:'+100*n/3+'%"></i></span></div></div></button>'}).join('')+'</div></section>').join('');
+ // The dashboard tiles were rendered by React at build time. Update only the
+ // learner's mutable local progress, without rebuilding or hydrating static SVGs.
+ for(const tile of $('#course-library').querySelectorAll('[data-open-ch]')){const id=Number(tile.dataset.openCh),p=state.progress[id],n=Object.values(p?.done||{}).filter(x=>x.pass).length;
+  const meta=tile.querySelector('.course-meta'),sep=document.createElement('i');sep.textContent='·';
+  meta.replaceChildren(document.createTextNode('فصل '+fa(id)+' '),sep,document.createTextNode(' '+(p?.master?'تسلط ثبت شد':unlocked(id)?'قابل مطالعه':'نمای کلی')));
+  tile.querySelector('.course-foot>span:first-child').textContent=fa(n)+' از ۳ درس';tile.querySelector('.meter>i').style.width=100*n/3+'%';
+ }
 }
 function buildGallery(){
- $('#gallery-content').innerHTML='<div class="gallery-grid">'+C.map(c=>'<article class="gallery-card"><div class="course-art">'+art(c)+'</div><div class="course-info"><span class="course-meta">فصل '+fa(c.id)+' · نمونه شماتیک</span><h2>'+esc(c.title)+'</h2><p>'+esc(c.summary)+'</p><button data-open-ch="'+c.id+'">مشاهده درس و نمودار مرحله‌ای</button></div></article>').join('')+'</div>';
+ if(window.AFViews){window.AFViews.gallery($('#gallery-content'),C.map(c=>({chapter:c,points:sequences[c.diagram],palette:palettes[c.id-1]})));return}
+ const p=document.createElement('p');p.setAttribute('role','status');p.textContent='در حال آماده‌سازی گالری…';$('#gallery-content').replaceChildren(p);
 }
 function deckItems(){const d=C.filter(c=>unlocked(c.id)).flatMap(c=>c.sub.map((s,i)=>({c,s,i,key:c.id+':'+i})));return deckMode==='due'?d.filter(d=>state.reviews[d.key]?.due<=Date.now()):d}
-function buildDeck(){
- const ds=deckItems();deckSelection=Math.min(deckSelection,Math.max(0,ds.length-1));const d=ds[deckSelection];
- $('#deck-content').innerHTML='<div class="deck-toolbar"><div class="segmented"><button data-deck-mode="all" aria-pressed="'+(deckMode==='all')+'">همه کارت‌های باز</button><button data-deck-mode="due" aria-pressed="'+(deckMode==='due')+'">موعددار</button></div><span>'+fa(ds.length)+' کارت در دسترس</span></div>'+
- (!d?'<div class="empty-state"><h2>فعلاً کارت موعددار نداری.</h2><p>پس از مطالعه، کارت‌ها برای مرور زمان‌بندی می‌شوند.</p><button data-deck-mode="all">مرور کارت‌های باز</button></div>':'<div class="deck-layout"><aside class="deck-index"><h2>کارت‌ها</h2>'+ds.map((x,j)=>'<button data-deck-index="'+j+'" aria-pressed="'+(j===deckSelection)+'"><span>'+fa(j+1)+'</span>'+esc(x.s.title)+'</button>').join('')+'</aside><div><div class="deck-card"><div class="deck-top"><span>فصل '+fa(d.c.id)+' · '+esc(d.c.title)+'</span><span>'+fa(deckSelection+1)+' / '+fa(ds.length)+'</span></div><div class="deck-question"><small>پرسش</small><h2>'+esc(d.s.cardQ)+'</h2><button id="deckFlip" class="primary">نمایش پاسخ</button><div id="deckAnswer" class="deck-answer" hidden><small>پاسخ</small><p>'+esc(d.s.cardA)+'</p></div></div><div class="deck-footer"><button id="deckPrev" '+(deckSelection===0?'disabled':'')+'>کارت قبلی</button><button id="deckNext" '+(deckSelection===ds.length-1?'disabled':'')+'>کارت بعدی</button></div></div><div class="deck-rate"><button id="deckFail" disabled>نیاز به مرور</button><button id="deckPass" class="primary" disabled>درست یادم بود</button></div><p class="notice">زمان مرور بر اساس ارزیابی خودت تنظیم می‌شود؛ امتیاز فلش‌کارت جای آزمون فصل را نمی‌گیرد.</p></div></div>');
- if(!d)return;
- $('#deckFlip').onclick=()=>{$('#deckAnswer').hidden=!$('#deckAnswer').hidden;$('#deckFlip').textContent=$('#deckAnswer').hidden?'نمایش پاسخ':'پنهان کردن پاسخ';$('#deckPass').disabled=$('#deckFail').disabled=$('#deckAnswer').hidden};
- $('#deckPrev').onclick=()=>{deckSelection--;buildDeck()};$('#deckNext').onclick=()=>{deckSelection++;buildDeck()};$('#deckPass').onclick=()=>{scheduleCard(d.c,d.i,true);tip('مرور بعدی ذخیره شد.');if(deckMode==='all')deckSelection=Math.min(deckSelection+1,ds.length-1);buildDeck()};$('#deckFail').onclick=()=>{scheduleCard(d.c,d.i,false);tip('مرور برای فردا ثبت شد.');if(deckMode==='all')deckSelection=Math.min(deckSelection+1,ds.length-1);buildDeck()};
-}
+function buildDeck(){const p=document.createElement('p');p.setAttribute('role','status');p.textContent='در حال آماده‌سازی کارت‌ها…';$('#deck-content').replaceChildren(p)}
 function enhanceLesson(){
  const el=$('#workspace');if(state.mode!=='learn')return;
  if($('#lessonQuiz')){
@@ -61,7 +61,7 @@ metrics=function(){originalMetrics();if(activeView==='dashboard'&&$('#course-lib
 render=function(){originalRender();enhanceLesson();if(['learn','practice','research'].includes(activeView))openView(state.mode,{focus:false})};
 setMode=function(mode){originalMode(mode);openView(mode)};
 selectChap=function(id){originalChapter(id);stage='overview';render();openView(state.mode)};
-$('#main').addEventListener('click',e=>{const ch=e.target.closest('[data-open-ch]');if(ch){state.mode='learn';selectChap(Number(ch.dataset.openCh));return}const dm=e.target.closest('[data-deck-mode]');if(dm){deckMode=dm.dataset.deckMode;deckSelection=0;buildDeck();return}const di=e.target.closest('[data-deck-index]');if(di){deckSelection=Number(di.dataset.deckIndex);buildDeck()}});
+$('#main').addEventListener('click',e=>{const route=e.target.closest('[data-open-view]');if(route){openView(route.dataset.openView);return}const ch=e.target.closest('[data-open-ch]');if(ch){state.mode='learn';selectChap(Number(ch.dataset.openCh));return}const dm=e.target.closest('[data-deck-mode]');if(dm){deckMode=dm.dataset.deckMode;deckSelection=0;buildDeck();return}const di=e.target.closest('[data-deck-index]');if(di){deckSelection=Number(di.dataset.deckIndex);buildDeck()}});
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)openView(b.dataset.view)});
 $('#review').onclick=()=>{deckMode='due';deckSelection=0;openView('deck')};
 $('#mobile-nav').onclick=()=>{const open=$('#app-rail').classList.toggle('mobile-open');$('#mobile-nav').setAttribute('aria-expanded',String(open))};
@@ -69,3 +69,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#app-rail').clas
 openView('dashboard',{focus:false});
 
 document.addEventListener('click',e=>{if($('#app-rail').classList.contains('mobile-open')&&!e.target.closest('#app-rail')&&!e.target.closest('#mobile-nav')){$('#app-rail').classList.remove('mobile-open');$('#mobile-nav').setAttribute('aria-expanded','false')}});
+
+window.AFViewRefresh=()=>{if(activeView==="dashboard")buildDashboard();else if(activeView==="gallery")buildGallery();else if(activeView==="deck")buildDeck()};
+
+const twoSideLessonBase=enhanceLesson;enhanceLesson=function(){twoSideLessonBase();if(state.mode!=='learn'||current().id!==1)return;const dest=$('#workspace')?.querySelector('.lesson-reading');if(!dest||dest.querySelector('.twosided-lesson-link'))return;const a=document.createElement('button');a.className='twosided-lesson-link';a.type='button';a.textContent='تمرین مرتبط: بازار دوطرفه Long / Short';a.onclick=()=>openView('twosided');dest.append(a)};

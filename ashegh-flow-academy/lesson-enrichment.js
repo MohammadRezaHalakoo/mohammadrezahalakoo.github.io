@@ -304,13 +304,13 @@ window.AF_LESSON_EXT = Object.freeze({
  const fig=node('figure','historical-media');const img=node('img','historical-image');const cap=node('figcaption','');fig.append(img,cap);
  const controls=node('div','historical-controls');const play=node('button','primary','پخش GIF تاریخی');play.type='button';const still=node('button','','توقف / تصویر ثابت');still.type='button';controls.append(play,still);
  const source=node('p','enrichment-source');const link=node('a','','مشاهده منشأ مجاز داده');link.target='_blank';link.rel='noopener noreferrer';
- let selected=0;function stop(){const r=entries[selected]?.record;if(r)img.src=r.still;play.setAttribute('aria-pressed','false');still.setAttribute('aria-pressed','true')}
- function load(){selected=Number(select.value);const r=entries[selected]?.record;if(!r)return;img.alt=entries[selected].label+'، '+r.instrument+' M1';cap.textContent=r.caption;source.textContent=r.start+' تا '+r.end+' UTC · '+r.license;link.href=r.sourceUrl;stop()}
+ let selected=0,archiveReady=false;function stop(){if(!archiveReady)return;const r=entries[selected]?.record;if(r)img.src=r.still;play.setAttribute('aria-pressed','false');still.setAttribute('aria-pressed','true')}
+ function load(){archiveReady=true;selected=Number(select.value);const r=entries[selected]?.record;if(!r)return;img.alt=entries[selected].label+'، '+r.instrument+' M1';cap.textContent=r.caption;source.textContent=r.start+' تا '+r.end+' UTC · '+r.license;link.href=r.sourceUrl;stop()}
  play.onclick=()=>{const r=entries[selected]?.record;if(r){img.src=r.gif;play.setAttribute('aria-pressed','true');still.setAttribute('aria-pressed','false')}};still.onclick=stop;select.onchange=load;
  img.addEventListener('error',()=>{cap.textContent='فایل نمونه قابل بارگذاری نیست؛ پخش متوقف شد.';play.disabled=true});img.addEventListener('load',()=>{play.disabled=false});
- if(entries.length){head.append(label,select);g.append(head,fig,controls,source,link);gallery.append(g);let volumeIndex=entries.findIndex(e=>e.record.gif.includes('quote-activity-profile'));if(volumeIndex>=0)select.value=String(volumeIndex);load()}
+ if(entries.length){head.append(label,select);g.append(head,fig,controls,source,link);gallery.append(g);let volumeIndex=entries.findIndex(e=>e.record.gif.includes('quote-activity-profile'));if(volumeIndex>=0)select.value=String(volumeIndex);}
  else {g.append(head,node('p','','داده تاریخی تأییدشده هنوز وارد نشده است.'));gallery.append(g)}
- const priorOpen=openView;openView=function(view,opts){if(view!=='gallery')stop();priorOpen(view,opts)};
+ const priorOpen=openView;openView=function(view,opts){if(view!=='gallery')stop();priorOpen(view,opts);if(view==='gallery'&&!archiveReady&&entries.length)load()};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  const dash=$('#dashboard');const quick=node('button','primary','دیدن آرشیو چارت‌های تاریخی');quick.type='button';quick.onclick=()=>{openView('gallery',{focus:false});g.scrollIntoView({block:'start'})};dash?.querySelector('#historicalCoverage')?.append(quick);
 })();

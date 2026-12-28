@@ -1,0 +1,67 @@
+{
+  "scope": "Public-only Trade Academy infrastructure migration; immutable curriculum, historical images/GIFs, font, existing CSS and all other original pins preserved",
+  "baseline_commit": "4adb706769e76f7e31994952e2a7eab951652df6",
+  "tested_candidate": "215492cbe891a88deed15a28bcb4703d46090178",
+  "existing_pins": 47,
+  "existing_changed": 5,
+  "existing_preserved": 42,
+  "new_generated_asset_pins": 9,
+  "changes": {
+    "index.html": {
+      "old": "f165d128a728079bb6318a4b25d1baf0111d7f7dbf9108ec1c45b334271b7ac2",
+      "new": "ebce3cb7a2ee77b9b3bdc595991b4ce26f97a93326fe0659952a49137d882dd3"
+    },
+    "app.js": {
+      "old": "f1c4f57ee5e222c276c900ca770984964dfaab3776ebc8769e8e50b36b9dbddf",
+      "new": "7dbff0cf99a6cd47956c360f0842256a9f5b1e084c77cb82a6849069adb451a9"
+    },
+    "studio.js": {
+      "old": "8c02e205baad11d30306ebc884de5158baef4e1bf3abadc7d0aa5f7dfb7fb45f",
+      "new": "ea62beee883a8ec25873fae6641d94c02acbfc4677b409e3033b4c8b1d3f4033"
+    },
+    "study-plus.js": {
+      "old": "b8e18ed56d92b17fa035a0242e5be7e522f2524584172ce6d9d9aaf72e95c30a",
+      "new": "e089ec036f76f8284aef6a62e8345e44fdc62a0e346c8a2ff8b5601cccb9d747"
+    },
+    "lesson-enrichment.js": {
+      "old": "a63912a78d4e2ed67e3495583489b7825b618e7bd94a3f926d4b9b17a8e01f6d",
+      "new": "a035b2b126ec79eb2680bea422853a41d32c9236baca8e12933016f5993c4505"
+    },
+    "frontend-assets/chunks/jsx-runtime-lYcfFNjY.js": {
+      "old": null,
+      "new": "71fc8c2d9843f6dd5bf4e35f7344c74c9650c9a8c2635505566fd44b64db69ed"
+    },
+    "frontend-assets/chunks/mountPrompt-B_iNJ1to.js": {
+      "old": null,
+      "new": "8b2f45545992a97f32bcc1c389f8535d8363ecccbd3e730389557ad30d886a7e"
+    },
+    "frontend-assets/chunks/mountRisk-Cghhlgha.js": {
+      "old": null,
+      "new": "f37e22a6b19ad8f115505951681f4df8ef969df0c8cf87729983fb3eb9dc2e55"
+    },
+    "frontend-assets/chunks/mountTwoSided-D1iW5YiD.js": {
+      "old": null,
+      "new": "323aa613e96c6fb7ecab64e26c4979c626c9b24e80638d17a798d372edc58376"
+    },
+    "frontend-assets/chunks/ui-87QR9A-B.js": {
+      "old": null,
+      "new": "1ee38b0061e4323e2fab77f49ee59fcf6ab3a30c71f3b2df728bd32041b32a6e"
+    },
+    "frontend-assets/chunks/viewBridge-CrsTD-vO.js": {
+      "old": null,
+      "new": "c3f640bff2ada2b0c4010d58013f8aa3865efd8e42fb8a6d6ca7af11fd08adbe"
+    },
+    "frontend-assets/chunks/workspaceBridge-C3LdxhjS.js": {
+      "old": null,
+      "new": "064fdc355c943e558f8694dfbf0b4e681256efbffff36cecc437b71c4ed77b86"
+    },
+    "frontend-assets/loader.js": {
+      "old": null,
+      "new": "5ec420fb19522fecd0b8a422d3b8583a5a4a69df6917300aa8a3c178f1540915"
+    },
+    "frontend-assets/main.css": {
+      "old": null,
+      "new": "325cef7ccdb2c5ea37338e011f41c2e57465af10418c64a0487035c3fa04fb8d"
+    }
+  }
+}
