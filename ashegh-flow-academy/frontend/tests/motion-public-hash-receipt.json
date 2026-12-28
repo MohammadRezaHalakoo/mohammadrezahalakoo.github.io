@@ -1,0 +1,32 @@
+{
+  "base_sha": "d5c77d4b80da3cbafe7a0addf2f9d507fb688d98",
+  "preserved_prior_pins": 70,
+  "changed_prior": {
+    "index.html": {
+      "before": "5da82e9e8ff3928bd0745db29f254862f3efc69f65de84c9b56d06012a95332e",
+      "after": "19d3b649463a5919908c594ba66194864978e8ef061d63a0472934d1d73e114e"
+    },
+    "frontend-assets/loader.js": {
+      "before": "5ec420fb19522fecd0b8a422d3b8583a5a4a69df6917300aa8a3c178f1540915",
+      "after": "8f104fd55ab72d02c060a4c7f080b15eb575771ee8e08532b8eb5c331712b699"
+    },
+    "index.en.html": {
+      "before": "8acdd59636bd663c67ac73fd16d76fb0e2cf13b885e53441bbd3662f03f07319",
+      "after": "c5e4a5b6836a351b4bd4f16df6364aeed8feb853a09d3a2c83781ac4f057cde8"
+    },
+    "frontend-assets-en/loader.js": {
+      "before": "eed665fe227e458ef0c086d2bfd49b24d54fc0ffb2824a77f9717f7bcc43207a",
+      "after": "1736b61e891173affd01d9dad385cb99fa960c1d736e78a7b6c66764f237b3da"
+    }
+  },
+  "new_pins": {
+    "motion-bridge.js": "d54cd2e59c0fc49e788e9006849537e5cc857b07da11c84f5c21d3e51adf7b98",
+    "motion-lab.css": "1d9c47c2c19356f5052259452b8156202af490c164202cc010df9f2390cb301e",
+    "frontend-assets/chunks/mountMotion-_VCIzQYs.js": "197868ce753076bc0e66a519034a9377b0b9a58044dd164d14e67fad74ddfed9",
+    "frontend-assets-en/chunks/mountMotion-ErEqpaqD.js": "73607f50b93b0dc4de683b4cf719247fd834a034e1cc90b034e25625e5b91639"
+  },
+  "total": 78,
+  "cache_note": "all previous hashed bundles preserved; only index and loaders replaced. Unpublished local symlink-specific lab bundles removed to match exact hosted build. No test gate weakened.",
+  "pr34_portfolio_test_blob": "b91268c750007df6faa0d374e1970f4ce8b05be3",
+  "pr34_non_trade_test_bytes_preserved": true
+}

@@ -1,0 +1,16 @@
+{
+  "image_sha256": "8df382c88626019b39bb7e3e9cecf531c4ed25cc366b3a81421453f6374ef646",
+  "anchors": [
+    {
+      "pixel_y": 309,
+      "price": 4712.76,
+      "observed": true
+    },
+    {
+      "pixel_y": 289,
+      "price": 4714.58,
+      "observed": true
+    }
+  ],
+  "note": "Approximate manually visually observed y centers in 1280x900 screenshot of source-qualified historic educational UI; no image recognition, trading inference or signal."
+}

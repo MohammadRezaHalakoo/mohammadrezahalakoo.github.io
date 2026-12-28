@@ -39,3 +39,11 @@ const learning=document.getElementById('learning');
 let workspacePending=false;
 async function activateWorkspace(){if(!learning||learning.hidden||workspacePending||window.AFWorkspace)return;workspacePending=true;try{window.AFWorkspace=(await import('./workspaceBridge')).renderWorkspace;window.AFWorkspaceRefresh?.()}catch(e){const el=document.getElementById('workspace');if(el)el.textContent='درس بارگذاری نشد؛ صفحه را دوباره باز کنید.';console.error(e)}finally{workspacePending=false}}
 if(learning){new MutationObserver(activateWorkspace).observe(learning,{attributes:true,attributeFilter:['hidden']});void activateWorkspace()}
+
+// Motion study is requested explicitly; no initial data/React chunk or autoplay.
+declare global { interface Window { AFMotionMount?:(host:HTMLElement,chapter:number,sub:number,lang:'fa'|'en',stillCurrent:()=>boolean)=>Promise<()=>void> } }
+window.AFMotionMount=async(host,chapter,sub,lang,stillCurrent)=>{
+ const module=await import('./mountMotion');
+ if(!stillCurrent()||!host.isConnected||host.closest('[hidden]'))return()=>{};
+ return module.mount(host,chapter,sub,lang);
+};

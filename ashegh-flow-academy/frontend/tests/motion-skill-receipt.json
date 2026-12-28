@@ -1,0 +1,35 @@
+{
+  "version": "Ashegh Flow 5.38.11 local toolkit",
+  "source": "same prior Academy public CC-BY source",
+  "executions": {
+    "data": {
+      "exit": 0,
+      "result": {
+        "order_transmission": false,
+        "result": {
+          "feed_authenticated": false,
+          "first": "2026-04-01T00:02:00+00:00",
+          "last": "2026-04-02T20:00:00+00:00",
+          "rows": 2577,
+          "source_claim": "verified",
+          "timestamp_claim": "UTC_bar_close",
+          "validated_format": true
+        },
+        "status": "OBSERVATION_ONLY",
+        "tool": "af-data"
+      }
+    },
+    "structure": {
+      "exit": 0,
+      "result": {
+        "order_transmission": false,
+        "result": {
+          "event_count": 80,
+          "note": "Historical research observations only; selected lesson event independently verified from its exact raw source."
+        },
+        "status": "OBSERVATION_ONLY",
+        "tool": "af-structure"
+      }
+    }
+  }
+}
