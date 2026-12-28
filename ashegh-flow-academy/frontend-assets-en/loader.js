@@ -75,7 +75,7 @@ async function o() {
 i && (new MutationObserver(o).observe(i, {
 	attributes: !0,
 	attributeFilter: ["hidden"]
-}), o()), window.AFMotionMount = async (e, t, n, r) => {
-	let i = await import("./chunks/mountMotion-ErEqpaqD.js");
-	return !e.isConnected || e.closest("[hidden]") ? () => {} : i.mount(e, t, n, r);
+}), o()), window.AFMotionMount = async (e, t, n, r, i) => {
+	let a = await import("./chunks/mountMotion-ErEqpaqD.js");
+	return !i() || !e.isConnected || e.closest("[hidden]") ? () => {} : a.mount(e, t, n, r);
 };

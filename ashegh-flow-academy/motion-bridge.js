@@ -9,12 +9,12 @@
   stop();const call=epoch;
   host.textContent=label('در حال آماده‌سازی استودیوی حرکت…','Preparing motion study…');
   if(typeof window.AFMotionMount!=='function'){host.textContent=label('استودیو هنوز آماده نیست؛ دوباره این تب را باز کن.','Studio not ready; reopen this tab.');return}
-  window.AFMotionMount(host,chapter,sub,locale()).then(unmount=>{if(call!==epoch||!host.isConnected){unmount?.();return}cleanup=unmount;host.dataset.reactMounted='true'}).catch(()=>{if(call===epoch&&host.isConnected)host.textContent=label('خطا در بارگذاری؛ بدون نمودار جایگزین.','Unable to load; no substitute chart is generated.')});
+  window.AFMotionMount(host,chapter,sub,locale(),()=>call===epoch).then(unmount=>{if(call!==epoch||!host.isConnected){unmount?.();return}cleanup=unmount;host.dataset.reactMounted='true'}).catch(()=>{if(call===epoch&&host.isConnected)host.textContent=label('خطا در بارگذاری؛ بدون نمودار جایگزین.','Unable to load; no substitute chart is generated.')});
  }
  const priorEnhance=enhanceLesson;
  enhanceLesson=function(){
   stop();priorEnhance();if(state.mode!=='learn')return;
-  const w=document.querySelector('#workspace'),c=current();if(!w||!c||w.querySelector('#motionLabPanel'))return;
+  const w=document.querySelector('#workspace'),c=current();if(!w||w.dataset.reactMounted!=='true'||!c||w.querySelector('#motionLabPanel'))return;
   if(w.querySelector('#preForm')||w.querySelector('#finalForm')||stage==='exam')return;
   const bar=w.querySelector('.lesson-tabs'),panel=document.createElement('section'),host=document.createElement('div');
   panel.className='motion-panel';panel.id='motionLabPanel';panel.dir=locale()==='fa'?'rtl':'ltr';host.id='motionLabHost';panel.append(host);

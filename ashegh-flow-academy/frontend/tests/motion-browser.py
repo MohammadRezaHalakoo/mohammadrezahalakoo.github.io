@@ -55,7 +55,7 @@ with sync_playwright() as p:
    assert not any('mountMotion' in x['name'] for x in page.evaluate("performance.getEntriesByType('resource').map(e=>({name:e.name}))"))
    kinds={}
    for c in (range(1,13) if width in (390,1280) else [3]):
-    go(page,c);page.locator('#motionPreviewLesson').select_option('0');page.locator('#motionPreviewOpen').click();lab(page,c,0)
+    go(page,c);page.locator('#motionPreviewOpen').click();lab(page,c,0)
     for i in (range(3) if width in (390,1280) else [2]):
      kinds[f'{c}:{i}']=check_sub(page,c,i,lang,width)
     page.locator('#motionPreviewOpen').click();assert page.locator('#motionLabPanel').is_hidden()

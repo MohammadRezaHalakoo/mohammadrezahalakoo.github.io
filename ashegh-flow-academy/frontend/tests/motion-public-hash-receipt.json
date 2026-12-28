@@ -8,7 +8,7 @@
     },
     "frontend-assets/loader.js": {
       "before": "5ec420fb19522fecd0b8a422d3b8583a5a4a69df6917300aa8a3c178f1540915",
-      "after": "94b05688351093c3ed608cc9eaff7394bec5c35f95a34050b9c53e10d63b202b"
+      "after": "8f104fd55ab72d02c060a4c7f080b15eb575771ee8e08532b8eb5c331712b699"
     },
     "index.en.html": {
       "before": "8acdd59636bd663c67ac73fd16d76fb0e2cf13b885e53441bbd3662f03f07319",
@@ -16,11 +16,11 @@
     },
     "frontend-assets-en/loader.js": {
       "before": "eed665fe227e458ef0c086d2bfd49b24d54fc0ffb2824a77f9717f7bcc43207a",
-      "after": "5ccd15175c6de77a58a0f9dda4817c8936ad26c8b03be5d10eb4638daee670ef"
+      "after": "1736b61e891173affd01d9dad385cb99fa960c1d736e78a7b6c66764f237b3da"
     }
   },
   "new_pins": {
-    "motion-bridge.js": "cfeaebe6b959677890c9f82db57947e1fab39884a68d2c5bad930ef20004e6d2",
+    "motion-bridge.js": "d54cd2e59c0fc49e788e9006849537e5cc857b07da11c84f5c21d3e51adf7b98",
     "motion-lab.css": "7784b3a95c3a3297bbacff91d6e976c514a3c7044db2d7cbb44203343582f568",
     "frontend-assets/chunks/mountMotion-_VCIzQYs.js": "197868ce753076bc0e66a519034a9377b0b9a58044dd164d14e67fad74ddfed9",
     "frontend-assets-en/chunks/mountMotion-ErEqpaqD.js": "73607f50b93b0dc4de683b4cf719247fd834a034e1cc90b034e25625e5b91639"
