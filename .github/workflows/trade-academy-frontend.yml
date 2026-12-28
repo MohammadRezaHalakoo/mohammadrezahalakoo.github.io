@@ -1,0 +1,49 @@
+name: Trade Academy React frontend acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ashegh-flow-academy/**'
+      - '.github/workflows/trade-academy-frontend.yml'
+permissions:
+  contents: read
+jobs:
+  public-only-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Exact install and advisory gate
+        working-directory: ashegh-flow-academy/frontend
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --audit-level=high
+      - name: Typecheck, React static and lazy build, parity
+        working-directory: ashegh-flow-academy/frontend
+        run: |
+          npm run build
+          node tests/parity.mjs
+      - name: Verify generated public assets reproducible
+        run: |
+          git diff --exit-code -- ashegh-flow-academy/index.html ashegh-flow-academy/frontend-assets
+          test -z "$(git status --porcelain --untracked-files=all -- ashegh-flow-academy/frontend-assets)"
+      - name: Archive frozen public-only baseline
+        run: |
+          git fetch --depth 1 origin 4adb706769e76f7e31994952e2a7eab951652df6
+          mkdir -p "$RUNNER_TEMP/af-baseline"
+          git archive FETCH_HEAD ashegh-flow-academy | tar -x -C "$RUNNER_TEMP/af-baseline"
+      - name: Real paired Chromium behavior checks
+        working-directory: ashegh-flow-academy/frontend
+        run: |
+          python3 -m venv "$RUNNER_TEMP/af-browser"
+          "$RUNNER_TEMP/af-browser/bin/pip" install 'playwright==1.62.0'
+          AF_BASELINE_ROOT="$RUNNER_TEMP/af-baseline/ashegh-flow-academy" AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_BROWSER_EVIDENCE_OUT="$RUNNER_TEMP/af-browser-evidence.json" "$RUNNER_TEMP/af-browser/bin/python" tests/browser_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trade-academy-browser-evidence
+          path: ${{ runner.temp }}/af-browser-evidence.json
+          if-no-files-found: ignore

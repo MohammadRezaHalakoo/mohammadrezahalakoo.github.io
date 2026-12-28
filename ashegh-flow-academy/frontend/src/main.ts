@@ -1,6 +1,6 @@
 import "./ui.css";
 const loaded=new Set<string>(),pending=new Set<string>();
-for(const id of ['risk-lab','prompt-lab']){
+for(const id of ['risk-lab','prompt-lab','two-sided-lab']){
  const panel=document.getElementById(id);
  if(!panel)continue;
  async function activate(){
@@ -9,7 +9,7 @@ for(const id of ['risk-lab','prompt-lab']){
   const placeholder=document.createElement('p');placeholder.setAttribute('role','status');placeholder.textContent='در حال آماده‌سازی ابزار یادگیری…';
   // Preserve the static content until opening; remove inactive legacy form controls while the island loads.
   const snapshot=[...panel.childNodes];panel.replaceChildren(placeholder);
-  try{const module=await import('./labs');module.mountLab(panel,id);panel.dataset.reactMounted='true';loaded.add(id)}
+  try{const module=id==='risk-lab'?await import('./mountRisk'):id==='prompt-lab'?await import('./mountPrompt'):await import('./mountTwoSided');module.mount(panel);panel.dataset.reactMounted='true';loaded.add(id)}
   catch(e){panel.replaceChildren(...snapshot);const msg=document.createElement('p');msg.setAttribute('role','alert');msg.textContent='ابزار بارگذاری نشد؛ صفحه را دوباره باز کنید.';panel.prepend(msg);console.error(e)}
   finally{pending.delete(id)}
  }
@@ -17,18 +17,25 @@ for(const id of ['risk-lab','prompt-lab']){
  void activate();
 }
 declare global {
- interface Window { AFViews?:typeof import('./viewBridge').views; AFViewRefresh?:()=>void }
+ interface Window { AFViews?:typeof import('./viewBridge').views; AFViewRefresh?:()=>void; AFWorkspace?:typeof import("./workspaceBridge").renderWorkspace; AFWorkspaceRefresh?:()=>void }
 }
-// Legacy boot remains available during the first paint. React takes ownership of
-// the three explicitly bounded content roots, never the existing imperative workspace.
+// React is loaded only upon navigation into a dynamic view. Dashboard and
+// shell are React-generated static HTML, with typed local-progress updates.
 let viewPending=false;
 async function activateViews(){
  if(viewPending||window.AFViews)return;
  viewPending=true;
- try{window.AFViews=(await import('./viewBridge')).views;window.AFViewRefresh?.()}catch(e){console.error(e)}finally{viewPending=false}
+ try{window.AFViews=(await import('./viewBridge')).views;window.AFViewRefresh?.()}catch(e){
+  for(const id of ['deck-content','gallery-content']){const el=document.getElementById(id);if(el){const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='نمای یادگیری بارگذاری نشد؛ صفحه را دوباره باز کنید.';el.replaceChildren(p)}}
+  console.error(e)
+ }finally{viewPending=false}
 }
-for(const id of ['dashboard','deck-view','gallery-view']){
+for(const id of ['deck-view','gallery-view']){
  const panel=document.getElementById(id);
- if(panel)new MutationObserver(()=>{if(!panel.hidden)void activateViews()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+ if(panel){new MutationObserver(()=>{if(!panel.hidden)void activateViews()}).observe(panel,{attributes:true,attributeFilter:['hidden']});if(!panel.hidden)void activateViews()}
 }
-if('requestIdleCallback' in window)window.requestIdleCallback(()=>void activateViews(),{timeout:1000});else setTimeout(()=>void activateViews(),300);
+
+const learning=document.getElementById('learning');
+let workspacePending=false;
+async function activateWorkspace(){if(!learning||learning.hidden||workspacePending||window.AFWorkspace)return;workspacePending=true;try{window.AFWorkspace=(await import('./workspaceBridge')).renderWorkspace;window.AFWorkspaceRefresh?.()}catch(e){const el=document.getElementById('workspace');if(el)el.textContent='درس بارگذاری نشد؛ صفحه را دوباره باز کنید.';console.error(e)}finally{workspacePending=false}}
+if(learning){new MutationObserver(activateWorkspace).observe(learning,{attributes:true,attributeFilter:['hidden']});void activateWorkspace()}

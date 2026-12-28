@@ -1,0 +1,9 @@
+---
+interface Props { head: string }
+const {head} = Astro.props;
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><Fragment set:html={head}/></head>
+<body><slot/></body>
+</html>

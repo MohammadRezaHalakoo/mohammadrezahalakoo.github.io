@@ -1,0 +1,15 @@
+---
+import PortfolioPage from '../layouts/PortfolioPage.astro';
+export function getStaticPaths(){
+  const heads=import.meta.glob<string>('../content/pages/**/head.html',{query:'?raw',import:'default',eager:true});
+  const bodies=import.meta.glob<string>('../content/pages/**/body.html',{query:'?raw',import:'default',eager:true});
+  return Object.entries(heads).map(([file,head])=>{
+    const slug=file.replace('../content/pages/','').replace('/head.html','');
+    const body=bodies[file.replace('head.html','body.html')];
+    if(body===undefined)throw new Error('Missing preserved page: '+slug);
+    return {params:{slug},props:{head,body}};
+  });
+}
+const {head,body}=Astro.props;
+---
+<PortfolioPage head={head}><Fragment set:html={body}/></PortfolioPage>

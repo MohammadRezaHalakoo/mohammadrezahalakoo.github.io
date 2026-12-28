@@ -1,0 +1,56 @@
+name: Portfolio Astro static build
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'portfolio-src/**'
+      - 'portfolio-astro-assets/**'
+      - 'index.html'
+      - 'case-studies/**'
+      - 'credentials/**'
+      - 'library/**'
+      - 'projects/**'
+      - 'research/**'
+      - '.github/workflows/portfolio-astro.yml'
+permissions:
+  contents: read
+jobs:
+  reproducible:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install exact frontend dependencies
+        working-directory: portfolio-src
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build-time dependency advisory audit
+        working-directory: portfolio-src
+        run: npm audit --audit-level=high
+      - name: Typecheck, build, validate and verify deployed source
+        working-directory: portfolio-src
+        run: |
+          npm run check
+          npm run build
+          npm run verify
+          npm test
+      - name: Archive frozen baseline
+        run: |
+          git fetch --depth 1 origin 4adb706769e76f7e31994952e2a7eab951652df6
+          mkdir -p "$RUNNER_TEMP/portfolio-baseline"
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/portfolio-baseline"
+      - name: Paired mobile and desktop browser performance
+        working-directory: portfolio-src
+        env:
+          PORTFOLIO_PERF_FILE: ${{ runner.temp }}/portfolio-perf.json
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/performance.mjs "$RUNNER_TEMP/portfolio-baseline" ..
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-astro-perf-lab
+          path: ${{ runner.temp }}/portfolio-perf.json
+          if-no-files-found: ignore

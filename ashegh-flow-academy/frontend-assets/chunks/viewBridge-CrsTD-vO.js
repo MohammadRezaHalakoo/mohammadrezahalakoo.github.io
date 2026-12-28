@@ -88,61 +88,7 @@ function l({ chapter: e, points: t, palette: [n, r, i] }) {
 	});
 }
 var u = (e) => e.toLocaleString("fa-IR");
-function d({ groups: e }) {
-	return /* @__PURE__ */ c.jsx(c.Fragment, { children: e.map(({ title: e, tiles: t }, n) => /* @__PURE__ */ c.jsxs("section", {
-		className: "course-module",
-		children: [/* @__PURE__ */ c.jsxs("div", {
-			className: "module-caption",
-			children: [
-				/* @__PURE__ */ c.jsx("span", {
-					className: "module-index",
-					children: u(n + 1)
-				}),
-				/* @__PURE__ */ c.jsx("h3", { children: e }),
-				/* @__PURE__ */ c.jsxs("span", { children: [u(t.length), " فصل"] })
-			]
-		}), /* @__PURE__ */ c.jsx("div", {
-			className: "chapter-grid",
-			children: t.map((e) => /* @__PURE__ */ c.jsxs("button", {
-				className: "course-tile",
-				"data-open-ch": e.chapter.id,
-				children: [/* @__PURE__ */ c.jsx("div", {
-					className: "course-art",
-					children: /* @__PURE__ */ c.jsx(l, { ...e })
-				}), /* @__PURE__ */ c.jsxs("div", {
-					className: "course-info",
-					children: [
-						/* @__PURE__ */ c.jsxs("span", {
-							className: "course-meta",
-							children: [
-								"فصل ",
-								u(e.chapter.id),
-								" ",
-								/* @__PURE__ */ c.jsx("i", { children: "·" }),
-								" ",
-								e.master ? "تسلط ثبت شد" : e.unlocked ? "قابل مطالعه" : "نمای کلی"
-							]
-						}),
-						/* @__PURE__ */ c.jsx("strong", { children: e.chapter.title }),
-						/* @__PURE__ */ c.jsx("span", {
-							className: "english-title",
-							dir: "ltr",
-							children: e.chapter.en
-						}),
-						/* @__PURE__ */ c.jsxs("div", {
-							className: "course-foot",
-							children: [/* @__PURE__ */ c.jsxs("span", { children: [u(e.done), " از ۳ درس"] }), /* @__PURE__ */ c.jsx("span", {
-								className: "meter",
-								children: /* @__PURE__ */ c.jsx("i", { style: { width: 100 * e.done / 3 + "%" } })
-							})]
-						})
-					]
-				})]
-			}, e.chapter.id))
-		})]
-	}, e)) });
-}
-function f({ items: e }) {
+function d({ items: e }) {
 	return /* @__PURE__ */ c.jsx("div", {
 		className: "gallery-grid",
 		children: e.map((e) => /* @__PURE__ */ c.jsxs("article", {
@@ -172,7 +118,7 @@ function f({ items: e }) {
 		}, e.chapter.id))
 	});
 }
-function p(e) {
+function f(e) {
 	let { cards: t, mode: n, scope: r, selected: i, query: a, done: o, total: l, pct: d } = e, f = t[i], [p, m] = s.useState(!1), [h, g] = s.useState(a);
 	return /* @__PURE__ */ c.jsxs(c.Fragment, { children: [/* @__PURE__ */ c.jsxs("div", {
 		className: "study-deck-toolbar",
@@ -465,14 +411,13 @@ function p(e) {
 	})] });
 }
 // src/viewBridge.tsx
-var m = /* @__PURE__ */ new WeakMap(), h = 0;
-function g(e) {
-	let t = m.get(e);
-	return t || (t = o.createRoot(e), m.set(e, t), e.dataset.reactMounted = "true"), t;
+var p = /* @__PURE__ */ new WeakMap(), m = 0;
+function h(e) {
+	let t = p.get(e);
+	return t || (t = o.createRoot(e), p.set(e, t), e.dataset.reactMounted = "true"), t;
 }
-var _ = {
-	dashboard: (e, t) => a.flushSync(() => g(e).render(/* @__PURE__ */ c.jsx(d, { ...t }))),
-	gallery: (e, t) => a.flushSync(() => g(e).render(/* @__PURE__ */ c.jsx(f, { items: t }))),
-	deck: (e, t) => a.flushSync(() => g(e).render(/* @__PURE__ */ c.jsx(p, { ...t }, ++h)))
+var g = {
+	gallery: (e, t) => a.flushSync(() => h(e).render(/* @__PURE__ */ c.jsx(d, { items: t }))),
+	deck: (e, t) => a.flushSync(() => h(e).render(/* @__PURE__ */ c.jsx(f, { ...t }, ++m)))
 };
-export { _ as views };
+export { g as views };

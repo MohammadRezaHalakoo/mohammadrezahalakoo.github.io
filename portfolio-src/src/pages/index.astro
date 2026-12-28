@@ -1,0 +1,17 @@
+---
+import PortfolioPage from '../layouts/PortfolioPage.astro';
+import PortfolioHeader from '../components/PortfolioHeader.astro';
+import head from '../content/home/head.html?raw';
+import skip from '../content/home/skip.html?raw';
+import draft from '../content/home/draft.html?raw';
+import hero from '../content/home/hero.html?raw';
+import work from '../content/home/work.html?raw';
+import projectLab from '../content/home/project-lab.html?raw';
+import research from '../content/home/research.html?raw';
+import method from '../content/home/method.html?raw';
+import about from '../content/home/about.html?raw';
+import learning from '../content/home/learning-apps.html?raw';
+import footer from '../content/home/footer.html?raw';
+import tail from '../content/home/tail.html?raw';
+---
+<PortfolioPage head={head}><Fragment set:html={skip}/><PortfolioHeader/><Fragment set:html={draft}/><main id="main" class="wrap" tabindex="-1"><Fragment set:html={hero}/><Fragment set:html={work}/><Fragment set:html={projectLab}/><Fragment set:html={research}/><Fragment set:html={method}/><Fragment set:html={about}/><Fragment set:html={learning}/><Fragment set:html={footer}/></main><Fragment set:html={tail}/></PortfolioPage>

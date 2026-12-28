@@ -1,6 +1,10 @@
 // src/main.ts
 var e = /* @__PURE__ */ new Set(), t = /* @__PURE__ */ new Set();
-for (let n of ["risk-lab", "prompt-lab"]) {
+for (let n of [
+	"risk-lab",
+	"prompt-lab",
+	"two-sided-lab"
+]) {
 	let r = document.getElementById(n);
 	if (!r) continue;
 	async function i() {
@@ -11,7 +15,7 @@ for (let n of ["risk-lab", "prompt-lab"]) {
 		let a = [...r.childNodes];
 		r.replaceChildren(i);
 		try {
-			(await import("./chunks/labs-CRLhK0EX.js")).mountLab(r, n), r.dataset.reactMounted = "true", e.add(n);
+			(n === "risk-lab" ? await import("./chunks/mountRisk-Cghhlgha.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-B_iNJ1to.js") : await import("./chunks/mountTwoSided-D1iW5YiD.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
 		} catch (e) {
 			r.replaceChildren(...a);
 			let t = document.createElement("p");
@@ -30,25 +34,45 @@ async function r() {
 	if (!(n || window.AFViews)) {
 		n = !0;
 		try {
-			window.AFViews = (await import("./chunks/viewBridge-DNdQP_WE.js")).views, window.AFViewRefresh?.();
+			window.AFViews = (await import("./chunks/viewBridge-CrsTD-vO.js")).views, window.AFViewRefresh?.();
 		} catch (e) {
+			for (let e of ["deck-content", "gallery-content"]) {
+				let t = document.getElementById(e);
+				if (t) {
+					let e = document.createElement("p");
+					e.setAttribute("role", "alert"), e.textContent = "نمای یادگیری بارگذاری نشد؛ صفحه را دوباره باز کنید.", t.replaceChildren(e);
+				}
+			}
 			console.error(e);
 		} finally {
 			n = !1;
 		}
 	}
 }
-for (let e of [
-	"dashboard",
-	"deck-view",
-	"gallery-view"
-]) {
+for (let e of ["deck-view", "gallery-view"]) {
 	let t = document.getElementById(e);
-	t && new MutationObserver(() => {
+	t && (new MutationObserver(() => {
 		t.hidden || r();
 	}).observe(t, {
 		attributes: !0,
 		attributeFilter: ["hidden"]
-	});
+	}), t.hidden || r());
 }
-"requestIdleCallback" in window ? window.requestIdleCallback(() => void r(), { timeout: 1e3 }) : setTimeout(() => void r(), 300);
+var i = document.getElementById("learning"), a = !1;
+async function o() {
+	if (!(!i || i.hidden || a || window.AFWorkspace)) {
+		a = !0;
+		try {
+			window.AFWorkspace = (await import("./chunks/workspaceBridge-C3LdxhjS.js")).renderWorkspace, window.AFWorkspaceRefresh?.();
+		} catch (e) {
+			let t = document.getElementById("workspace");
+			t && (t.textContent = "درس بارگذاری نشد؛ صفحه را دوباره باز کنید."), console.error(e);
+		} finally {
+			a = !1;
+		}
+	}
+}
+i && (new MutationObserver(o).observe(i, {
+	attributes: !0,
+	attributeFilter: ["hidden"]
+}), o());

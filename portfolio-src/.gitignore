@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.npm-cache/
+
+.config/
+.qa/
+
+.browsers/
+.audit-after*.json
