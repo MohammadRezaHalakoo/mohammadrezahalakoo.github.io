@@ -40,6 +40,11 @@ jobs:
           npm run build
           npm run verify
           npm test
+      - name: Verify approved editorial interaction and public voice boundary
+        working-directory: portfolio-src
+        env:
+          PORTFOLIO_EDITORIAL_QA_DIR: ${{ runner.temp }}/portfolio-editorial-qa
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/editorial-acceptance.mjs
       - name: Verify Persian variable typography in Chromium
         working-directory: portfolio-src
         env:
@@ -66,4 +71,10 @@ jobs:
         with:
           name: portfolio-persian-type-qa
           path: ${{ runner.temp }}/portfolio-type-qa/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-editorial-qa
+          path: ${{ runner.temp }}/portfolio-editorial-qa/
           if-no-files-found: ignore
