@@ -1,0 +1,60 @@
+/* V6 Persian reading system: unmodified official Vazirmatn v33.003, SIL OFL 1.1.
+   One self-hosted variable WOFF2, no network/third-party service dependencies. */
+@font-face{
+  font-family:AcademyVazirmatn;
+  src:url('assets/Vazirmatn-Variable.woff2') format('woff2');
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap
+}
+:root{
+ --font-academy:AcademyVazirmatn,"Vazirmatn","Tahoma",Arial,sans-serif;
+ font-family:var(--font-academy);font-size:16px;line-height:1.75;
+ font-weight:400;font-kerning:normal;font-synthesis:none;
+}
+body{font-family:var(--font-academy);line-height:1.75}
+button,input,textarea,select{font-family:var(--font-academy);line-height:1.6}
+button{font-weight:550}
+button.primary{font-weight:650}
+input,textarea,select{font-weight:400}
+h1,h2,h3,h4{letter-spacing:normal;font-weight:700;line-height:1.5}
+.welcome h1,.hero h2,.workspace h2,.study-card .deck-question h2{font-weight:750;letter-spacing:normal;line-height:1.5}
+.section-title h2,.module-caption h3,.reader-heading h3,.historical-heading h3{font-weight:650;line-height:1.55}
+strong,b{font-weight:650}
+.brand b,.brand small,.eyebrow,.welcome .eyebrow,.chapter-heading .eyebrow{font-family:Arial,sans-serif} /* English monogram/labels preserve Latin hierarchy. */
+.app-rail nav button,.course-info strong,.chapter.current,.subnav button.on,.study-mode-buttons button,.reading-toggle button,.lesson-tabs button,.study-jump-list button strong,.deck-index button[aria-pressed=true]{font-weight:650}
+.metrics strong{font-family:var(--font-academy);font-variant-numeric:tabular-nums;font-weight:700;line-height:1.5}
+.metrics small,.section-title>span,.edition,.breadcrumbs,.private-badge{line-height:1.65}
+.course-info strong,.gallery-card h2{font-weight:650;line-height:1.65}
+.course-info .course-meta,.module-index,.chapter .number,.deck-position,.deck-top>span:last-child,.historical-coverage-number{font-variant-numeric:tabular-nums}
+.chapter .number{font-family:var(--font-academy)}
+.english-title,.chapter-heading .eyebrow,.study-caption{line-height:1.65}
+.workspace .chapter-heading p,.continuous-reader .reader-copy p,.lesson-reading .mini p,.lesson-exercise p,.lesson-exercise li,.reader-copy li,.historical-empty p,.method p,.deck-answer p{font-size:16px;font-weight:400;line-height:1.95}
+.workspace .lesson-reading .mini h4,.reader-copy h4{font-size:16px;font-weight:650;line-height:1.6}
+.workspace .lesson-reading .mini p{font-size:17px;line-height:1.9}
+.workspace .callout,.notice,.historical-source,.historical-metadata,.historical-play-state,.historical-media figcaption,.historical-evidence{line-height:1.8}
+.workspace .callout p,.notice p,.historical-source p{font-size:14px}
+.form-label,.quiz label,.study-chapter-index label,.panel-head label,.risklab label,.promptlab label,.self-explain label,.compass-label,.compass-count,.study-index-header strong{font-size:14px;font-weight:550;line-height:1.65}
+.quiz legend,.reader-kicker,.study-state,.historical-status,.question-chip{font-weight:550}
+.course-meta,.course-foot,.chapter small,.historical-metadata dt,.deck-top,.study-caption,.reader-kicker,.study-state,.compass-label,.compass-count,.rail-bottom small,.edition{font-size:13px;line-height:1.55}
+.course-info .english-title{font:400 12px/1.55 Arial,sans-serif}
+.historical-media figcaption,.notice,.study-caption,.reader-kicker{overflow-wrap:anywhere}
+.chartbox svg text{font-family:var(--font-academy)}
+/* Modern medium/semibold weights at compact controls; preserve large touch targets. */
+.study-view .lesson-tabs button,.study-view .subnav button{line-height:1.6}
+.study-view .reading-tools strong,.study-view .study-deck-toolbar strong,.study-index-header strong{font-weight:650}
+.study-view .reader-copy{line-height:1.95}
+@media(max-width:768px){
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;line-height:1.6}
+  .study-chapter-index input,.panel-head input,.deck-search input{font-size:16px}
+  .workspace .lesson-reading .mini p,.continuous-reader .reader-copy p{font-size:16px;line-height:1.85}
+  .reader-copy h4,.workspace .lesson-reading .mini h4{font-size:16px}
+  .topbar .breadcrumbs b,.top-actions button,.course-meta,.chapter small{font-size:12px}
+  .study-view .study-jump-list button strong,.study-view .lesson-tabs button,.study-view .subnav button{font-size:13px;line-height:1.55}
+  .historical-metadata dd,.historical-controls button,.study-mode-buttons button{font-size:14px;line-height:1.55}
+  .compass-actions button{font-size:13px}
+}
+@media(max-width:380px){
+  .study-view .lesson-tabs button,.study-view .subnav button,.study-mode-buttons button{font-size:12px;line-height:1.55}
+  .historical-controls button{font-size:13px}
+}
