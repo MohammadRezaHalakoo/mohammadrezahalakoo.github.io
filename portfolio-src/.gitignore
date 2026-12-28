@@ -7,3 +7,4 @@ dist/
 .qa/
 
 .browsers/
+.audit-after*.json

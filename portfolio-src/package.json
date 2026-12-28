@@ -24,5 +24,15 @@
     "@types/react-dom": "19.3.0",
     "playwright": "1.62.1",
     "axe-core": "4.14.1"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "8.1.0",
+      "css-select": {
+        ".": "7.0.0",
+        "domutils": "4.1.2",
+        "css-what": "8.1.0"
+      }
+    }
   }
 }

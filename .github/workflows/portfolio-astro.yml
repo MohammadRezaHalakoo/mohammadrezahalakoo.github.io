@@ -28,6 +28,9 @@ jobs:
       - name: Install exact frontend dependencies
         working-directory: portfolio-src
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build-time dependency advisory audit
+        working-directory: portfolio-src
+        run: npm audit --audit-level=high
       - name: Typecheck, build, validate and verify deployed source
         working-directory: portfolio-src
         run: |
