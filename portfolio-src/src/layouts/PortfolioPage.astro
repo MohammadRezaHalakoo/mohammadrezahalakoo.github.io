@@ -1,9 +1,11 @@
 ---
 interface Props { head: string }
 const {head} = Astro.props;
+const depth = Astro.url.pathname.split('/').filter(Boolean).length;
+const persianType = '../'.repeat(depth)+'assets/portfolio-persian-type-20261228.css';
 ---
 <!doctype html>
 <html lang="en" dir="ltr">
-<head><Fragment set:html={head}/></head>
+<head><Fragment set:html={head}/><link rel="stylesheet" href={persianType}/></head>
 <body><slot/></body>
 </html>

@@ -5,6 +5,8 @@ on:
     paths:
       - 'portfolio-src/**'
       - 'portfolio-astro-assets/**'
+      - 'assets/portfolio-persian-type-*.css'
+      - 'assets/fonts/Estedad-*'
       - 'index.html'
       - 'case-studies/**'
       - 'credentials/**'
@@ -38,6 +40,11 @@ jobs:
           npm run build
           npm run verify
           npm test
+      - name: Verify Persian variable typography in Chromium
+        working-directory: portfolio-src
+        env:
+          PORTFOLIO_TYPE_QA_DIR: ${{ runner.temp }}/portfolio-type-qa
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/typography-check.cjs
       - name: Archive frozen baseline
         run: |
           git fetch --depth 1 origin 4adb706769e76f7e31994952e2a7eab951652df6
@@ -53,4 +60,10 @@ jobs:
         with:
           name: portfolio-astro-perf-lab
           path: ${{ runner.temp }}/portfolio-perf.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-persian-type-qa
+          path: ${{ runner.temp }}/portfolio-type-qa/
           if-no-files-found: ignore
