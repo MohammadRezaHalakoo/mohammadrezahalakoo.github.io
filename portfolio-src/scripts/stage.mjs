@@ -18,7 +18,8 @@ function writeOrVerify(path,bytes){
  }
  count++;
 }
-for(const page of Object.keys(baseline)){
+const pages=[...Object.keys(baseline),"projects/erp-learning-lab/index.html"];
+for(const page of pages){
  let html=readFileSync(join(dist,page),'utf8');
  // Root-only assets use a relative URL so existing file-based QA stays valid.
  const depth=page.split('/').length-1;
@@ -38,4 +39,4 @@ while(pending.length){
  }
 }
 for(const asset of [...referenced].sort())writeOrVerify(asset,readFileSync(join(dist,asset)));
-console.log(`${verify?'VERIFIED':'STAGED'} ${Object.keys(baseline).length} pages + ${referenced.size} referenced assets = ${count} files`);
+console.log(`${verify?'VERIFIED':'STAGED'} ${pages.length} pages + ${referenced.size} referenced assets = ${count} files`);
