@@ -25,6 +25,17 @@ for(const page of Object.keys(baseline)){
  html=html.replace(assetPattern,(_,asset)=>{referenced.add(asset);return '../'.repeat(depth)+asset});
  writeOrVerify(page,Buffer.from(html));
 }
-// Only reachable build assets are deployed. Unused renderer output is deliberately omitted.
+// Follow relative static-module chunk imports from hydrated islands; do not stage unrelated outputs.
+const chunkPattern=/["']\.\/([A-Za-z0-9._-]+\.js)["']/g;
+const pending=[...referenced];
+while(pending.length){
+ const asset=pending.pop();
+ if(!asset.endsWith('.js'))continue;
+ const contents=readFileSync(join(dist,asset),'utf8');
+ for(const match of contents.matchAll(chunkPattern)){
+  const child='portfolio-astro-assets/'+match[1];
+  if(!referenced.has(child)){referenced.add(child);pending.push(child);}
+ }
+}
 for(const asset of [...referenced].sort())writeOrVerify(asset,readFileSync(join(dist,asset)));
 console.log(`${verify?'VERIFIED':'STAGED'} ${Object.keys(baseline).length} pages + ${referenced.size} referenced assets = ${count} files`);

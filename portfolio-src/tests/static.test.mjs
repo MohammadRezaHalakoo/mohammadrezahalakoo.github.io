@@ -10,7 +10,9 @@ const preserved=JSON.parse(readFileSync(join(src,'tests/preserved-files.json'),'
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 for(const [page,expected] of Object.entries(baseline))test('static page parity '+page,()=>{
  const html=readFileSync(join(root,page),'utf8');
- assert.deepEqual([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]),expected.hrefs);
+ const hrefs=[...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]);
+ if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set(expected.hrefs)].sort());assert.equal(hrefs.length,expected.hrefs.length+1);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
+ else assert.deepEqual(hrefs,expected.hrefs);
  assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1],expected.targetCanonical);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.ok(html.includes('lang="en" dir="ltr"'));
@@ -19,11 +21,14 @@ for(const [page,expected] of Object.entries(baseline))test('static page parity '
 test('all original media and non-page assets byte identical',()=>{
  for(const [path,digest] of Object.entries(preserved))assert.equal(sha(readFileSync(join(root,path))),digest,path);
 });
-test('home uses build-time React, not a downloaded React hydration runtime',()=>{
+test('home uses two scoped React islands, real tabs, local search and unavailable voice only',()=>{
  const html=readFileSync(join(root,'index.html'),'utf8');
- assert.doesNotMatch(html,/<astro-island\b|renderer-url=/);
- assert.match(html,/<div class="controls gap-2">/);
- assert.match(html,/<script type="module">/);
- assert.match(html,/<button id="en"/);assert.match(html,/<button id="fa"/);
- assert.match(html,/<button id="theme"/);
+ assert.equal((html.match(/<astro-island\b/g)||[]).length,2);
+ assert.match(html,/data-editorial-antd="6\.7\.5"/);
+ assert.equal((html.match(/role="tab"/g)||[]).length,6);
+ assert.match(html,/id="locale-toggle"/);
+ assert.match(html,/id="theme"/);
+ assert.match(html,/role="combobox"/);
+ assert.match(html,/data-voice-unavailable="true"/);
+ assert.doesNotMatch(html,/tinyasr|voice\.worker|\.wasm|en-fa\.tzf|silero_vad/i);
 });

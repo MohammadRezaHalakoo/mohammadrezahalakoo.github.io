@@ -33,7 +33,7 @@ try{
    await page.addInitScript(()=>{window.lab={lcp:null,cls:0};try{new PerformanceObserver(list=>{for(const entry of list.getEntries())window.lab.lcp=entry.startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch{}try{new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)window.lab.cls+=entry.value}).observe({type:'layout-shift',buffered:true})}catch{}});
    await page.goto(origin+'/',{waitUntil:'load'});await page.waitForTimeout(1000);
    const before=await page.evaluate(()=>({...window.lab,nav:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd??null,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,jsBytes:performance.getEntriesByType('resource').filter(r=>r.initiatorType==='script').reduce((n,r)=>n+r.transferSize,0)}));
-   await page.locator('#fa').focus();const start=performance.now();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.documentElement.lang==='fa');const interactionMs=performance.now()-start;
+   await page.locator(await page.locator('#locale-toggle').count()?'#locale-toggle':'#fa').focus();const start=performance.now();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.documentElement.lang==='fa');const interactionMs=performance.now()-start;
    await page.locator('#theme').click();await page.waitForFunction(()=>document.body.dataset.theme==='light');assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),0);
    assert.equal(before.overflow,0);assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);

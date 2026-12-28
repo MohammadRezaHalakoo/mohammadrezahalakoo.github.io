@@ -9,16 +9,19 @@ export function initControls(): void {
   const en=document.getElementById('en');
   const fa=document.getElementById('fa');
   const themeButton=document.getElementById('theme');
-  if(!en||!fa||!themeButton)return;
+  const localeButton=document.getElementById('locale-toggle');
+  if((!localeButton&&(!en||!fa))||!themeButton)return;
   const setLocale=(locale:Locale)=>{
     root.lang=locale;
     root.dir=locale==='fa'?'rtl':'ltr';
-    en.setAttribute('aria-pressed',String(locale==='en'));
-    fa.setAttribute('aria-pressed',String(locale==='fa'));
+    en?.setAttribute('aria-pressed',String(locale==='en'));
+    fa?.setAttribute('aria-pressed',String(locale==='fa'));
+    if(localeButton){const label=locale==='fa'?'EN — تغییر زبان به انگلیسی':'فا — Switch to Persian';localeButton.setAttribute('aria-label',label);localeButton.setAttribute('title',label);const text=localeButton.querySelector('span');if(text)text.textContent=locale==='fa'?'EN':'فا';}
     document.title=titles[locale];
   };
-  en.addEventListener('click',()=>setLocale('en'));
-  fa.addEventListener('click',()=>setLocale('fa'));
+  en?.addEventListener('click',()=>setLocale('en'));
+  fa?.addEventListener('click',()=>setLocale('fa'));
+  localeButton?.addEventListener('click',()=>setLocale(root.lang==='fa'?'en':'fa'));
   themeButton.addEventListener('click',()=>{
     const theme:Theme=document.body.dataset.theme==='light'?'dark':'light';
     document.body.dataset.theme=theme;

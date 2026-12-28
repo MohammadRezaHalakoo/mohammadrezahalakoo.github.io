@@ -17,9 +17,9 @@ try{
    const page=await browser.newPage({viewport:{width:w,height:900},reducedMotion:'reduce'});
    const errors=[],fontRequests=[],fontWarnings=[];
    page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.url().includes('Estedad-Variable-8.5.woff2'))fontRequests.push(r.status())});page.on('console',m=>{if(/failed to decode downloaded font|OTS parsing error|downloadable font/i.test(m.text()))fontWarnings.push(m.text())});
-   await page.goto(origin+route,{waitUntil:'load'});await page.locator('#en').click();
+   await page.goto(origin+route,{waitUntil:'load'});if(await page.locator('#en').count())await page.locator('#en').click();
    for(const lang of ['en','fa']){
-    await page.locator('#'+lang).focus();await page.keyboard.press('Enter');await page.waitForFunction(l=>document.documentElement.lang===l,lang);
+    if(await page.evaluate(()=>document.documentElement.lang)!==lang){const toggle=await page.locator('#locale-toggle').count()?'#locale-toggle':'#'+lang;await page.locator(toggle).focus();await page.keyboard.press('Enter');}await page.waitForFunction(l=>document.documentElement.lang===l,lang);
     if(!baseline&&lang==='fa')await page.evaluate(async()=>{await document.fonts.load('400 16px "Portfolio Estedad"','فارسی پژوهش');await document.fonts.load('780 36px "Portfolio Estedad"','محمدرضا هلاکو');await document.fonts.ready;});
     const metric=await page.evaluate(()=>{let s=e=>{if(!e)return null;let c=getComputedStyle(e),b=e.getBoundingClientRect();return {family:c.fontFamily,size:c.fontSize,weight:c.fontWeight,lineHeight:c.lineHeight,rect:{w:b.width,h:b.height}}};return {lang:document.documentElement.lang,dir:document.documentElement.dir,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,body:s(document.body),h1:s(document.querySelector('h1')),visibleHeading:s(document.querySelector('html[lang=fa] h1 [lang=fa]')||document.querySelector('h1')),control:s(document.querySelector('#theme')),fontFaces:[...document.fonts].map(f=>({family:f.family,status:f.status,weight:f.weight})),fontRequests:performance.getEntriesByType('resource').filter(r=>r.name.includes('Estedad-Variable-8.5.woff2')).map(r=>r.name)}});
     const platform=lang==='fa'?await platformFonts(page):[];
