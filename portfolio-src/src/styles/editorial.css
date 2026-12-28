@@ -145,3 +145,6 @@ html[lang=fa] .editorial-header .profile-search-group{font-family:"Portfolio Est
 @media(max-width:440px){.editorial-header .profile-search kbd{display:none}.editorial-header .profile-search .ant-input{font-size:13px}}
 @media(max-width:360px){.editorial-header .editorial-masthead .mark b{flex-basis:30px;width:30px;height:30px}.editorial-header .mark strong{font-size:12px}.editorial-header .mark small{font-size:9px}}
 .editorial-header .voice-mic[data-voice-unavailable=true]{color:var(--muted);border-style:dashed}
+
+/* Full tab touch target even when label content is compact. */
+.editorial-tab-shell .ant-tabs-tab-btn{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
