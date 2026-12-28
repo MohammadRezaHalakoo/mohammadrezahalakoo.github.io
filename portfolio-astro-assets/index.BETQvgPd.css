@@ -1,0 +1,2 @@
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer theme{:root,:host{--spacing:.25rem}}@layer utilities{.static{position:static}.gap-2{gap:calc(var(--spacing) * 2)}}

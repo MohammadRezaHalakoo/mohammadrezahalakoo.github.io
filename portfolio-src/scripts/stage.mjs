@@ -1,0 +1,30 @@
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const src=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const root=resolve(src,'..');
+const dist=join(src,'dist');
+const baseline=JSON.parse(readFileSync(join(src,'tests/baseline.json'),'utf8'));
+const verify=process.argv.includes('--verify');
+const assetPattern=/\/(portfolio-astro-assets\/[\w.-]+)/g;
+const referenced=new Set();
+let count=0;
+function writeOrVerify(path,bytes){
+ const target=join(root,path);
+ if(verify){
+  if(!existsSync(target)||!readFileSync(target).equals(bytes))throw new Error('Generated mismatch '+path);
+ }else{
+  mkdirSync(dirname(target),{recursive:true});writeFileSync(target,bytes);
+ }
+ count++;
+}
+for(const page of Object.keys(baseline)){
+ let html=readFileSync(join(dist,page),'utf8');
+ // Root-only assets use a relative URL so existing file-based QA stays valid.
+ const depth=page.split('/').length-1;
+ html=html.replace(assetPattern,(_,asset)=>{referenced.add(asset);return '../'.repeat(depth)+asset});
+ writeOrVerify(page,Buffer.from(html));
+}
+// Only reachable build assets are deployed. Unused renderer output is deliberately omitted.
+for(const asset of [...referenced].sort())writeOrVerify(asset,readFileSync(join(dist,asset)));
+console.log(`${verify?'VERIFIED':'STAGED'} ${Object.keys(baseline).length} pages + ${referenced.size} referenced assets = ${count} files`);
