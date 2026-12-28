@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "instrument": "XAUUSD OTC quote midpoint",
+    "timeframe": "M1",
+    "timestampSemantics": "UTC bar close",
+    "volumeKind": "quote tick count (not executed volume)",
+    "spreadKind": "last ask minus bid within closed minute",
+    "sourceUrl": "https://huggingface.co/datasets/CarlosSilva1/xauusd-ticks/tree/d14fc64dc3b0452732e60662d94b500a6bb3d534",
+    "sourceSha256": "6bfe6e2d128220386f6c4b118a843af410dcdfa1e6b30aa8c58146c87a52b1b4",
+    "derivedCsvSha256": "bef695963f3008902de1f54703c1bc331cf2c990f66cb3b7d44bc547f6f4a0d7",
+    "license": "CC BY 4.0 \u2014 Silva, C. (2026), XAU/USD Tick Data; derived educational observations",
+    "sourceRows": 832670,
+    "sourceClosedBars": 2577,
+    "seriesRows": 180,
+    "noLiveData": true,
+    "noSignal": true
+  },
+  "events": {
+    "structure": {
+      "pivotIndex": 9,
+      "knownIndex": 11,
+      "breakIndex": 15,
+      "level": 4712.76,
+      "direction": "high",
+      "kind": "confirmed_high_closed_break_observation"
+    },
+    "sweep": {
+      "pivotIndex": 6,
+      "knownIndex": 8,
+      "breakIndex": 15,
+      "level": 4704.88,
+      "direction": "low",
+      "kind": "confirmed_low_wick_cross_close_return"
+    },
+    "fvg": {
+      "firstIndex": 13,
+      "knownIndex": 15,
+      "low": 4706.2315,
+      "high": 4708.9365,
+      "kind": "three_bar_wick_gap_observation"
+    }
+  },
+  "bytes": 17440
+}
