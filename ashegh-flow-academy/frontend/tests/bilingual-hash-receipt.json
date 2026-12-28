@@ -3,7 +3,7 @@
   "changed_prior": {
     "index.html": {
       "before": "ebce3cb7a2ee77b9b3bdc595991b4ce26f97a93326fe0659952a49137d882dd3",
-      "after": "3e6f7911b5199eccec91e5669cb73cebae65c47a343892405bb217aa36de1a9f"
+      "after": "5da82e9e8ff3928bd0745db29f254862f3efc69f65de84c9b56d06012a95332e"
     },
     "public-edition.css": {
       "before": "c271dac57ec02d759a55d33cec291e56d5ecf541c1e59d7a727b53616c1b8e24",
@@ -12,7 +12,7 @@
   },
   "preserved_existing_pins": 54,
   "new_pins": {
-    "index.en.html": "14dc373e0cc2e5a987684426cd1d23d57cdbdae006cc02da84834cc165645af8",
+    "index.en.html": "8acdd59636bd663c67ac73fd16d76fb0e2cf13b885e53441bbd3662f03f07319",
     "english.css": "810fc29b88e3ffe3f3dfe907e19d6c335c74d08770a01fdd41fd4cacec2fa08c",
     "historical-manifest.en.js": "d35e5a196a6d1fec058d10de31bf4ddd0c211213439fed9c5a58b0a39c1933ad",
     "study-plus.en.js": "8981ffdb6e3d0815d7cacf8091e65041ff1e695c6797e34032d24d57aee90e2f",
