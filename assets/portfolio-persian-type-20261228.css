@@ -1,0 +1,66 @@
+/* Owner-approved Persian editorial typography; English remains unchanged. */
+/* Estedad 8.5, Amin Abedi, SIL OFL-1.1. Exact upstream WOFF2, self-hosted. */
+@font-face {
+  font-family: "Portfolio Estedad";
+  src: url("fonts/Estedad-Variable-8.5.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+html[lang=fa] body {
+  font-family: "Portfolio Estedad", Tahoma, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.82;
+  font-weight: 440;
+}
+html[lang=fa] :is(button,input,select,textarea) {
+  font-family: inherit;
+}
+html[lang=fa] :is(h1,h2,h3,h4,h5,h6),
+html[lang=fa] :is(.feature-hero h1,.hero h1,.sec-head h2,.card h3,.paper h3) {
+  font-family: "Portfolio Estedad", Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
+  font-weight: 710;
+  line-height: 1.47;
+}
+html[lang=fa] :is(h1,.feature-hero h1,.hero h1) {
+  font-weight: 780;
+  line-height: 1.36;
+}
+html[lang=fa] :is(h2,.sec-head h2) {
+  font-weight: 740;
+  line-height: 1.42;
+}
+html[lang=fa] .role {
+  font-family: inherit;
+  font-weight: 620;
+  letter-spacing: normal;
+  line-height: 1.56;
+}
+html[lang=fa] :is(.lead,.case-note,.paper p,.card p,.sec-head p,.book p) {
+  font-weight: 430;
+  line-height: 1.82;
+  letter-spacing: normal;
+}
+html[lang=fa] :is(.eyebrow,.draft,.caption,.status,.tag,.cluster-label,.learning-app small,.paper .status,.book .author) {
+  font-family: "Portfolio Estedad", Tahoma, Arial, sans-serif;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+html[lang=fa] :is(.eyebrow,.cluster-label,.tag,.status) {
+  font-weight: 590;
+}
+html[lang=fa] :is(.mark,.cta,.arrow,.pill,.chronicle-profile,.learning-app strong,.navlinks) {
+  font-family: "Portfolio Estedad", Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
+}
+html[lang=fa] :is(.cta,.arrow,.learning-app strong) {
+  font-weight: 670;
+}
+html[lang=fa] :is(.pill,.navlinks,.mark) {
+  font-weight: 590;
+}
+/* Do not artificially embolden the self-hosted variable face. */
+html[lang=fa] :is(h1,h2,h3,h4,.role,.cta,.pill) {
+  font-synthesis: none;
+}
