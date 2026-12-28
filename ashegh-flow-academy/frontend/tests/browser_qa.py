@@ -1,6 +1,6 @@
 from pathlib import Path
 import http.server, threading, functools, json, statistics, time
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 import os,tempfile
 base_root=Path(os.environ["AF_BASELINE_ROOT"]).resolve()
 candidate_root=Path(os.environ.get("AF_CANDIDATE_ROOT","..")).resolve()
@@ -61,7 +61,7 @@ with sync_playwright() as p:
    if variant=='candidate':assert page.locator('#risk-lab').get_attribute('data-react-mounted')=='true'
    assert page.locator('#risk-e').inner_text() in ['‎−۰٫۴۶','‎−۰٫۴۶','-۰٫۴۶','−۰٫۴۶'],page.locator('#risk-e').inner_text()
    page.locator('#risk-k').fill('100');page.locator('#risk-form button[type=submit]').click();assert page.locator('#risk-e').inner_text()=='۳٫۵'
-   page.locator('#risk-form button[type=reset]').click();assert '۰٫۴۶' in page.locator('#risk-e').inner_text()
+   page.locator('#risk-form button[type=reset]').click();expect(page.locator('#risk-e')).to_contain_text('۰٫۴۶')
    page.locator('#risk-note').fill('این مثال فرضی فقط برای آزمون محلی است');page.locator('#risk-save').click()
    assert page.evaluate("localStorage.getItem('af-academy-public-risk-note-v1')")=='این مثال فرضی فقط برای آزمون محلی است'
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(variant,width,'overflow risk')
@@ -106,7 +106,7 @@ with sync_playwright() as p:
     assert page.evaluate("Object.values(JSON.parse(localStorage.getItem('af-academy-public-v1')).progress[1].done).filter(x=>x.pass).length")==3
     page.locator('#goPractice').click();page.locator('#chartGraph svg').wait_for();label=page.locator('#frameLabel').inner_text();page.locator('#next').click();assert page.locator('#frameLabel').inner_text()!=label
     payload=bytes('time,open,high,low,close,volume'+chr(10)+'1,2,4,1,3,9'+chr(10)+'2,3,5,2,4,10'+chr(10)+'3,4,6,3,5,20','utf-8')
-    page.locator('#csv').set_input_files({'name':'test.csv','mimeType':'text/csv','buffer':payload});page.locator('#csvMsg').wait_for();page.wait_for_timeout(100);assert 'کندل' in page.locator('#csvMsg').inner_text()
+    page.locator('#csv').set_input_files({'name':'test.csv','mimeType':'text/csv','buffer':payload});expect(page.locator('#csvMsg')).to_contain_text('کندل')
     page.locator('#evidence').fill('این مشاهده آزمایشی فقط برای بررسی ثبت تمرین است');page.locator('#errorTag').select_option('عجله در تأیید');page.locator('#submitReplay').click();assert page.locator('#replayFeedback').is_visible()
     go_mode('learn');page.locator('[data-stage=exam]').click();page.locator('#finalForm').wait_for()
     answers=page.evaluate("window.CURRICULUM[0].exam.map(q=>q.a??q.correct)")
@@ -122,7 +122,7 @@ with sync_playwright() as p:
    page.reload(wait_until='networkidle');go(page,'risk');page.locator('#risk-note').wait_for();assert page.locator('#risk-note').input_value()=='این مثال فرضی فقط برای آزمون محلی است'
    if width==1280 and AXE.exists():
     page.add_script_tag(path=str(AXE));r['risk_axe']=page.evaluate("async()=>{const r=await axe.run(document.querySelector('#risk-lab'));return r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length}))}")
-   r['pass']=True;ctx.close()
+   r['pass']=True;ctx.close();print(f'{variant} {width}px PASS',flush=True);Path(os.environ.get('AF_BROWSER_EVIDENCE_OUT','qa-browser-result.json')).write_text(json.dumps(results,ensure_ascii=False,indent=2))
   assert not result['errors'],result['errors']
  browser.close()
 server.shutdown()
