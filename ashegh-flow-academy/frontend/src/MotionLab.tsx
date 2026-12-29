@@ -1,3 +1,4 @@
+import {BosReplayStage,detailedReplayLabel} from './BosReplayStage';
 import {useEffect,useState,useMemo,type CSSProperties} from 'react';
 import {motionManifest,tr,type Lang,type MotionLesson,type Pair} from './motionManifest';
 import {validatedSeries,visibleBars,knowledge,cumulativeAverage,profile,openingRange,meta,type Series,type Bar} from './motionCore';
@@ -81,7 +82,7 @@ function narrative(lesson:MotionLesson,s:Series|null,step:number,lang:Lang){
  if(lesson.kind==='session')return t(step<15?'sessionWait':'sessionKnown',lang);
  return tr(lesson.frames[Math.min(2,Math.floor((step-1)/12))],lang);
 }
-export function MotionLab({chapter,sub,lang}:{chapter:number;sub:number;lang:Lang}){
+function LegacyMotionLab({chapter,sub,lang}:{chapter:number;sub:number;lang:Lang}){
  const lesson=motionManifest[chapter+':'+sub];const s=useMemo(()=>lesson?.series?validatedSeries(lesson.series):null,[lesson]);const fail=!!lesson?.series&&!s;
  const max=s?s.bars.length:lesson?.frames.length||1;
  const [step,setStep]=useState(1),[playing,setPlaying]=useState(false),[reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -107,3 +108,6 @@ export function MotionLab({chapter,sub,lang}:{chapter:number;sub:number;lang:Lan
   {s&&<details className="motion-provenance"><summary>{t('source',lang)}</summary><p dir="ltr">{meta.instrument} · {meta.timeframe} · {meta.timestampSemantics} · {s.start} – {s.end}</p><p>{meta.license}</p><p>{meta.volumeKind}; {meta.spreadKind}</p><p>SHA-256 <code>{meta.sourceSha256}</code></p><a href={meta.sourceUrl} target="_blank" rel="noopener noreferrer">{t('source',lang)}</a></details>}
  </section>
 }
+
+// The only vNext preview: keep the complete previously released detailed player as optional evidence.
+export function MotionLab(props:{chapter:number;sub:number;lang:Lang}){if(props.chapter===3&&props.sub===2)return <><BosReplayStage lang={props.lang}/><details className="bos-original"><summary>{detailedReplayLabel(props.lang)}</summary><LegacyMotionLab {...props}/></details></>;return <LegacyMotionLab {...props}/>;}
