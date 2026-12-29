@@ -22,9 +22,10 @@ for(const [page,expected] of Object.entries(baseline))test('static page parity '
 test('all original media and non-page assets byte identical',()=>{
  for(const [path,digest] of Object.entries(preserved))assert.equal(sha(readFileSync(join(root,path))),digest,path);
 });
-test('home uses two scoped React islands, real tabs, local search and unavailable voice only',()=>{
+test('home uses three scoped React islands, real tabs, local search and site guide with unavailable voice only',()=>{
  const html=readFileSync(join(root,'index.html'),'utf8');
- assert.equal((html.match(/<astro-island\b/g)||[]).length,2);
+ assert.equal((html.match(/<astro-island\b/g)||[]).length,3);
+ assert.match(html,/data-site-guide="local-source-v1"/);
  assert.match(html,/data-editorial-antd="6\.7\.5"/);
  assert.equal((html.match(/role="tab"/g)||[]).length,6);
  assert.match(html,/id="locale-toggle"/);
