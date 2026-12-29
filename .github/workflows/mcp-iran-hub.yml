@@ -34,3 +34,16 @@ jobs:
               assert (dist/rel).read_bytes() == (parent/rel).read_bytes(), rel
           print('exact',len(generated),'public route artifacts')
           PY
+      - name: Install pinned browser QA dependency
+        run: npm install --prefix "$RUNNER_TEMP/mcpqa" --no-audit --no-fund --ignore-scripts playwright@1.62.1
+      - name: Actual bilingual site guide and evidence playback browser gate
+        env:
+          NODE_PATH: ${{ runner.temp }}/mcpqa/node_modules
+          MCP_QA_DIR: ${{ runner.temp }}/mcp-guide-qa
+        run: CHROME_PATH="$(command -v google-chrome)" node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcp-guide-browser-evidence
+          path: ${{ runner.temp }}/mcp-guide-qa/
+          if-no-files-found: ignore
