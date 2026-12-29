@@ -15,7 +15,7 @@ for (let n of [
 		let a = [...r.childNodes];
 		r.replaceChildren(i);
 		try {
-			(n === "risk-lab" ? await import("./chunks/mountRisk-CqEQHNvX.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-pjQtfEOb.js") : await import("./chunks/mountTwoSided-DZdKQgGL.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
+			(n === "risk-lab" ? await import("./chunks/mountRisk-Cghhlgha.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-B_iNJ1to.js") : await import("./chunks/mountTwoSided-D1iW5YiD.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
 		} catch (e) {
 			r.replaceChildren(...a);
 			let t = document.createElement("p");
@@ -34,7 +34,7 @@ async function r() {
 	if (!(n || window.AFViews)) {
 		n = !0;
 		try {
-			window.AFViews = (await import("./chunks/viewBridge-B5QkdYdn.js")).views, window.AFViewRefresh?.();
+			window.AFViews = (await import("./chunks/viewBridge-CrsTD-vO.js")).views, window.AFViewRefresh?.();
 		} catch (e) {
 			for (let e of ["deck-content", "gallery-content"]) {
 				let t = document.getElementById(e);
@@ -63,7 +63,7 @@ async function o() {
 	if (!(!i || i.hidden || a || window.AFWorkspace)) {
 		a = !0;
 		try {
-			window.AFWorkspace = (await import("./chunks/workspaceBridge-D2kt4QeF.js")).renderWorkspace, window.AFWorkspaceRefresh?.();
+			window.AFWorkspace = (await import("./chunks/workspaceBridge-C3LdxhjS.js")).renderWorkspace, window.AFWorkspaceRefresh?.();
 		} catch (e) {
 			let t = document.getElementById("workspace");
 			t && (t.textContent = "درس بارگذاری نشد؛ صفحه را دوباره باز کنید."), console.error(e);
@@ -76,7 +76,7 @@ i && (new MutationObserver(o).observe(i, {
 	attributes: !0,
 	attributeFilter: ["hidden"]
 }), o()), window.AFMotionMount = async (e, t, n, r, i) => {
-	let a = await import("./chunks/mountMotion-DgLc5kLw.js");
+	let a = await import("./chunks/mountMotion-CQ2cqzrg.js");
 	return !i() || !e.isConnected || e.closest("[hidden]") ? () => {} : a.mount(e, t, n, r);
 }, function() {
 	let e = document.documentElement.lang === "en" ? "en" : "fa", t = document.createElement("div");
@@ -90,7 +90,7 @@ i && (new MutationObserver(o).observe(i, {
 		if (!n.disabled) {
 			n.disabled = !0, n.setAttribute("aria-busy", "true");
 			try {
-				let e = await import("./chunks/mountGuide-CXB8GCbE.js");
+				let e = await import("./chunks/mountGuide-d0fAMVfs.js");
 				t.replaceChildren(), e.mountGuide(t);
 			} catch {
 				t.replaceChildren(n), n.disabled = !1, n.removeAttribute("aria-busy"), n.textContent = e === "en" ? "Site guide unavailable — retry" : "راهنما باز نشد؛ تلاش مجدد", n.focus();
@@ -159,3 +159,22 @@ i && (new MutationObserver(o).observe(i, {
 		]
 	}), c();
 }();
+var s = document.getElementById("af-search-voice"), c, l = !1;
+async function u() {
+	if (i && s) {
+		if (i.hidden) c?.(), c = void 0;
+		else if (!(c || l)) {
+			l = !0;
+			try {
+				let e = await import("./chunks/mountChapterVoice-n_65ZZ-K.js");
+				i.hidden || (c = e.mount(s));
+			} catch {} finally {
+				l = !1;
+			}
+		}
+	}
+}
+i && s && (new MutationObserver(u).observe(i, {
+	attributes: !0,
+	attributeFilter: ["hidden"]
+}), u());

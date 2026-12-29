@@ -63,6 +63,9 @@ jobs:
       - name: Verify independent ERP learning demo
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/erp-lab-acceptance.mjs
+      - name: Verify ERP shared voice search interaction and privacy
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/erp-voice-acceptance.mjs
       - name: Verify Persian variable typography in Chromium
         working-directory: portfolio-src
         env:

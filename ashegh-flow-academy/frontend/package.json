@@ -19,9 +19,9 @@
   },
   "scripts": {
     "build": "npm run build:fa && npm run build:en",
-    "typecheck": "tsc --noEmit",
-    "build:client": "vite build",
-    "build:fa": "tsc --noEmit && vite build && vite build --config vite.prerender.config.ts && node .prerender/prerender.js",
-    "build:en": "node i18n/generate.mjs && tsc -p tsconfig.english.json && vite build --config vite.english.config.ts && vite build --config vite.english.prerender.config.ts && node .prerender-en/prerender.js"
+    "typecheck": "node scripts/sync-common-voice.mjs && tsc --noEmit",
+    "build:client": "node scripts/sync-common-voice.mjs && vite build",
+    "build:fa": "node scripts/sync-common-voice.mjs && tsc --noEmit && vite build && vite build --config vite.prerender.config.ts && node .prerender/prerender.js",
+    "build:en": "node scripts/sync-common-voice.mjs && node i18n/generate.mjs && tsc -p tsconfig.english.json && vite build --config vite.english.config.ts && vite build --config vite.english.prerender.config.ts && node .prerender-en/prerender.js"
   }
 }
