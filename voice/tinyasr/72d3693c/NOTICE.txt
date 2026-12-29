@@ -1,0 +1,10 @@
+TinyASR on-device voice search - Halakoo integration
+Code source: https://github.com/dkaraush/tinyasr/tree/ded454fb883c967cbb970a866170ada4b7f85fc9
+Model source: https://huggingface.co/TelegramMessenger/TinyASR/tree/72d3693c9cebc8e41cdcf687e4d3c7f7dab0c92e
+Apache License 2.0: see LICENSE-code.txt and LICENSE-model.txt.
+Runtime.js contains the upstream threads-src and worker-src sections extracted from web/index.html at the pinned code revision, with attribution header; no upstream service worker is included.
+The gzip en-fa model is distributed in three original-byte contiguous parts (each <=10 MiB) to fit authorized connector transport limitations. Concatenation reconstructs the exact original bytes: 30111631 bytes; SHA256 026ec5da9f9eede7619f2c18e1fe2766a389dd6368f998572d2edc7cb9e36411.
+Silero VAD: MIT, see LICENSE-silero.txt. https://github.com/snakers4/silero-vad
+WASM producer: rustc 1.102.0-nightly (995a63205 2026-12-14), commit https://github.com/rust-lang/rust/tree/995a63205eff9820d50bcdd66137a222c8f67cc2
+Rust MIT/Apache license and standard library generated third-party notices: RUST-LICENSE-MIT.txt, RUST-LICENSE-APACHE.txt, RUST-COPYRIGHT.txt and RUST-COPYRIGHT-library.html from official 2026-12-15 nightly toolchain (archive SHA256 93d2de0843731f2c8b37721a8b92dfe4b6ea42a75c3c24f8f50155ab84caacdd).
+Halakoo original React/TypeScript local recording, pinned asset verification and cache wrapper; no audio upload. Static assets only downloaded on explicit recording, and only the text enters the editable search.

@@ -24,7 +24,7 @@ for(const [page,expected] of Object.entries(baseline))test('static page parity '
 test('all original media and non-page assets byte identical',()=>{
  for(const [path,digest] of Object.entries(preserved))assert.equal(sha(readFileSync(join(root,path))),digest,path);
 });
-test('home uses three scoped React islands, real tabs, local search and site guide with unavailable voice only',()=>{
+test('home uses three scoped React islands, real tabs, local search and site guide with explicit opt-in local voice',()=>{
  const html=readFileSync(join(root,'index.html'),'utf8');
  assert.equal((html.match(/<astro-island\b/g)||[]).length,3);
  assert.match(html,/data-site-guide="local-source-v1"/);
@@ -33,7 +33,7 @@ test('home uses three scoped React islands, real tabs, local search and site gui
  assert.match(html,/id="locale-toggle"/);
  assert.match(html,/id="theme"/);
  assert.match(html,/role="combobox"/);
- assert.match(html,/data-voice-unavailable="true"/);
+ assert.match(html,/aria-label="Voice search"/);
  assert.doesNotMatch(html,/tinyasr|voice\.worker|\.wasm|en-fa\.tzf|silero_vad/i);
 });
 
@@ -69,3 +69,15 @@ test('approved ERP motion clip remains exact, controlled, silent preview',()=>{c
 test('Agent Lab public directory links and guide are scoped and exact',()=>{const work=readFileSync(join(src,'src/content/home/work.html'),'utf8'),lab=readFileSync(join(src,'src/content/home/project-lab.html'),'utf8'),dir=readFileSync(join(src,'src/content/pages/projects/body.html'),'utf8'),guide=readFileSync(join(src,'src/components/PortfolioGuide.tsx'),'utf8');for(const text of [work,lab]){assert.equal((text.match(/href="projects\/agent-lab\/"/g)||[]).length,1);assert.match(text,/Halakoo Agent Lab/);assert.match(text,/no live model API/);}assert.equal((dir.match(/href="agent-lab\/"/g)||[]).length,1);assert.match(guide,/href:'\/projects\/agent-lab\/'/);assert.ok(existsSync(join(root,'projects/agent-lab/index.html')));});
 
 test('MCP Iran Hub public directory links and guide are scoped and exact',()=>{const work=readFileSync(join(src,'src/content/home/work.html'),'utf8'),lab=readFileSync(join(src,'src/content/home/project-lab.html'),'utf8'),dir=readFileSync(join(src,'src/content/pages/projects/body.html'),'utf8'),guide=readFileSync(join(src,'src/components/PortfolioGuide.tsx'),'utf8');for(const text of [work,lab]){assert.equal((text.match(/href="projects\/mcp-iran-hub\/"/g)||[]).length,1);assert.match(text,/MCP Iran Hub/);assert.match(text,/No checkout, account connections or live invocation/);}assert.equal((dir.match(/href="mcp-iran-hub\/"/g)||[]).length,1);assert.match(guide,/href:'\/projects\/mcp-iran-hub\/'/);assert.ok(existsSync(join(root,'projects/mcp-iran-hub/index.html')));});
+
+test('TinyASR versioned public assets match every actual byte and reconstruct original gzip',()=>{
+ const folder=join(root,'voice/tinyasr/72d3693c');
+ const manifest=JSON.parse(readFileSync(join(folder,'manifest.json'),'utf8'));
+ assert.equal(manifest.modelRevision,'72d3693c9cebc8e41cdcf687e4d3c7f7dab0c92e');
+ for(const [file,x] of Object.entries(manifest.files)){const bytes=readFileSync(join(folder,file));assert.equal(bytes.length,x.bytes,file);assert.equal(sha(bytes),x.sha256,file)}
+ const reconstructed=Buffer.concat(manifest.reconstructedModel.parts.map(f=>readFileSync(join(folder,f))));
+ assert.equal(reconstructed.length,30111631);assert.equal(sha(reconstructed),'026ec5da9f9eede7619f2c18e1fe2766a389dd6368f998572d2edc7cb9e36411');
+ assert(!existsSync(join(folder,'en-fa.tzf.gz')),'no duplicated full compressed model');
+ const script=readFileSync(join(src,'src/components/voice.worker.ts'),'utf8');
+ assert.match(script,/MODEL_REASSEMBLY_INTEGRITY_FAILED/);assert.match(script,/ASSET_INTEGRITY_FAILED/);
+});
