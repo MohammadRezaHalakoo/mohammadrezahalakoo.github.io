@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+const d=fs.readFileSync('src/components/public-erp-guide.ts','utf8'),s=fs.readFileSync('src/components/GenericErpLab.tsx','utf8');
+test('public ERP guide uses shared deterministic local engine and exact interactive anchors',()=>{assert.match(s,/import SiteGuide/);assert.match(s,/buildErpGuide\(lessons,chapters\)/);assert.match(s,/routeGuideHash/);assert.match(s,/href\^="#"/);assert.match(d,/href:`#chapter-\$\{i\+1\}`/);assert.match(d,/href:`#lesson-\$\{l\.id\}`/);assert.match(d,/href:'#motion'/);assert.match(d,/href:'#review'/);assert.doesNotMatch(d,/AtraPahage|ORCA_TEACHER|SHA256|https?:\/\/|fetch\(|WebSocket|XMLHttpRequest/);});
