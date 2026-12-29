@@ -56,6 +56,6 @@ test('fictional three-practice catalog with per-scenario answer and persistence'
  const html=readFileSync(join(root,'projects/erp-learning-lab/index.html'),'utf8'),source=readFileSync(join(src,'src/components/GenericErpLab.tsx'),'utf8');
  for(const title of ['Notebook request','Library stock discrepancy','Community workshop registration'])assert.ok(html.includes(title),title);
  assert.match(source,/answer!==scenario.correct/);
- assert.match(source,/setScenarioIndex\(Number\(e.target.value\)\)/);
+ assert.match(source,/setScenarioIndex\(index\)/);
  assert.match(source,/independent-erp-demo-v2-/);
 });
