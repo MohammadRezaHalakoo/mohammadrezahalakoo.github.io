@@ -45,6 +45,9 @@ jobs:
         env:
           PORTFOLIO_EDITORIAL_QA_DIR: ${{ runner.temp }}/portfolio-editorial-qa
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/editorial-acceptance.mjs
+      - name: Verify local bilingual site-guide interaction
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/site-guide-acceptance.mjs
       - name: Verify public research chart and reduced motion
         working-directory: portfolio-src
         env:

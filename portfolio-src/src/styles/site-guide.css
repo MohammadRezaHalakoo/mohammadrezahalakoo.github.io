@@ -1,0 +1,18 @@
+/* Isolated utility generation; never import Tailwind preflight. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components/SiteGuide.tsx";
+.portfolio-guide{bottom:16px;color:var(--text);font-family:inherit}
+.portfolio-guide-panel{height:min(34rem,calc(100dvh - 6rem));background:var(--bg);color:var(--text);border-color:var(--ed-rule,#334844)}
+.portfolio-guide .guide-surface{background:var(--panel);color:var(--text)}
+.portfolio-guide .guide-muted{color:var(--muted)}
+.portfolio-guide .guide-accent{color:var(--ed-accent,var(--cyan))}
+.portfolio-guide .guide-action{background:#17665a;color:#fff}
+.portfolio-guide .guide-border{border-color:var(--ed-rule,#334844)}
+.portfolio-guide button{font:inherit}
+.portfolio-guide button:focus-visible,.portfolio-guide a:focus-visible,.portfolio-guide input:focus-visible{outline:2px solid var(--ed-accent,var(--cyan));outline-offset:2px}
+.portfolio-guide input{font-family:inherit;color:var(--text)}
+.portfolio-guide input::placeholder{color:var(--muted)}
+.portfolio-guide .portfolio-guide-panel button{min-height:44px}
+@media(max-width:580px){.portfolio-guide{bottom:68px}.portfolio-guide-panel{height:min(34rem,calc(100dvh - 9.5rem))}}
