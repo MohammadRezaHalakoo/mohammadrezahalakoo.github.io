@@ -60,3 +60,5 @@ test('full academy chapter navigation, search, progress, replay, recall and quiz
  assert.match(source,/aria-label="Mobile navigation"/);
 });
 test('ERP learning lab directly accessible from Work without private sources',()=>{const html=readFileSync(join(src,'src/content/home/work.html'),'utf8');assert.match(html,/id="erp-learning-work"/);assert.match(html,/href="projects\/erp-learning-lab\/"/);assert.match(html,/Synthetic data only/);assert.doesNotMatch(html,/libfile_|AtraPahage|ORCA_TEACHER/i)});
+
+test('approved ERP motion clip remains exact, controlled, silent preview',()=>{const source=readFileSync(join(src,'src/components/GenericErpLab.tsx'),'utf8');assert.equal(sha(readFileSync(join(root,'assets/erp-motion-tour.mp4'))),'0411711d51c9904d0e97547be6a920741aa25b83a6084c35af4fe450442bba5a');assert.match(source,/video controls playsInline muted preload="none"/);assert.match(source,/poster="..\/..\/assets\/erp-motion-tour-poster.png"/);assert.doesNotMatch(source,/autoPlay|autoplay=/);});
