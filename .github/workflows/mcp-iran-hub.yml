@@ -1,0 +1,36 @@
+name: MCP Iran Hub isolated public route
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'projects/mcp-iran-hub/**'
+      - '.github/workflows/mcp-iran-hub.yml'
+permissions:
+  contents: read
+jobs:
+  reproducible:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: projects/mcp-iran-hub/source
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test && npm run build
+      - name: Verify the exact public route output
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          dist=Path('dist')
+          parent=Path('..')
+          generated={x.relative_to(dist) for x in dist.rglob('*') if x.is_file()}
+          actual={x.relative_to(parent) for x in parent.rglob('*') if x.is_file() and 'source' not in x.relative_to(parent).parts}
+          assert generated == actual, (generated,actual)
+          for rel in generated:
+              assert (dist/rel).read_bytes() == (parent/rel).read_bytes(), rel
+          print('exact',len(generated),'public route artifacts')
+          PY

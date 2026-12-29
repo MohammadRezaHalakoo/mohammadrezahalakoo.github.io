@@ -1,0 +1,4 @@
+# MCP Iran Hub 0.1.0 — independently documented public route
+Route: `/projects/mcp-iran-hub/`. React + TypeScript + Tailwind + Vite with a relative base; source is isolated from Portfolio.
+11 source-backed references and one owner-authored synthetic guardrail entry. No runtime certification, checkout, vendor accounts, payment, live tool invocation, or private/user/company data. A listing is not approval; all third-party links open independently and pricing must be reconfirmed before use. Source provenance is in src/catalogue.json. No current PolyForm Noncommercial catalog/code has been republished or sold. Local preview and browser receipt are tested separately.
+`npm ci --ignore-scripts --no-audit --no-fund`, `npm test`, `npm run build`. Vite dist files are committed at the parent route; CI checks the exact file set and bytes. Font license and source included. No root navigation, Astro, sitemap or existing project changes in this scoped route.
