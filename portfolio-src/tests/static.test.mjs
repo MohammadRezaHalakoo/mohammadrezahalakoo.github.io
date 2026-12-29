@@ -36,14 +36,12 @@ test('home uses two scoped React islands, real tabs, local search and unavailabl
 
 test('public WER chart is source-pinned, single-value, and reduced-motion safe',()=>{const html=readFileSync(join(root,'index.html'),'utf8'),css=readFileSync(join(src,'src/styles/editorial.css'),'utf8');assert.equal((html.match(/<figure class="research-metric"/g)||[]).length,1);assert.match(html,/38\.95/);assert.match(html,/38\.9451%/);assert.match(html,/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb\/README\.md/);assert.match(html,/No matched baseline or independently reproduced evaluation is claimed/);assert.doesNotMatch(html,/34\.6%|26\.8%/);assert.match(css,/stroke-dasharray:38\.94514767932489 100/);assert.match(html,/data-research-component="React-TSX"/);assert.match(html,/Replay chart/);assert.match(html,/Pause chart/);assert.match(html,/Stop chart/);assert.match(css,/animation-play-state:paused/);assert.match(css,/2600ms/);assert.match(css,/prefers-reduced-motion:reduce/);});
 
-test('independent learning demo contains only fictional process and no private source pointers',()=>{
+test('public ERP academy contains no private sources or company pointers',()=>{
  const html=readFileSync(join(root,'projects/erp-learning-lab/index.html'),'utf8'),source=readFileSync(join(src,'src/components/GenericErpLab.tsx'),'utf8');
- assert.match(html,/INDEPENDENT EDUCATIONAL PROTOTYPE/);
+ assert.match(html,/ERP LEARNING ACADEMY · PUBLIC EDITION/);
  assert.match(html,/MohammadReza Halakoo/);
- assert.match(html,/Synthetic data only/);
- assert.match(html,/Request.*Review.*Fulfillment/s);
- assert.match(source,/localStorage.getItem\('independent-erp-demo-v1'\)/);
- assert.doesNotMatch(html+source,/\bTRUST\b|\bORCA\b|chatgpt\.com\/(?:c\/|library)|chatgpt\.site|libfile_[\w]+|SCM_|MSD_|\bSQL\b|password|api[_-]?key/i);
+ assert.equal((source.match(/^\[\d+,/gm)||[]).length,61);
+ assert.doesNotMatch(html+source,/\bTRUST\b|\bORCA\b|chatgpt\.com\/(?:c\/|library)|chatgpt\.site|libfile_[\w]+|SCM_|MSD_|AtraPahage|ORCA_TEACHER|password|api[_-]?key/i);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
 });
 test('owner-approved original personal brand vector is used without modification',()=>{
@@ -52,12 +50,13 @@ test('owner-approved original personal brand vector is used without modification
  assert.match(html,/rel="icon" href="assets\/personal-mh.svg"/);
  assert.match(html,/class="brand-vector"[^>]*><img src="assets\/personal-mh.svg"/);
 });
-test('fictional three-practice catalog with per-scenario answer and persistence',()=>{
+test('full academy chapter navigation, search, progress, replay, recall and quiz',()=>{
  const html=readFileSync(join(root,'projects/erp-learning-lab/index.html'),'utf8'),source=readFileSync(join(src,'src/components/GenericErpLab.tsx'),'utf8');
- for(const title of ['Notebook request','Library stock discrepancy','Community workshop registration'])assert.ok(html.includes(title),title);
- assert.match(source,/answer!==scenario.correct/);
- assert.match(source,/setScenarioIndex\(index\)/);
- assert.match(source,/independent-erp-demo-v2-/);
+ assert.equal((html.match(/class="chapter-card"/g)||[]).length,11);
+ assert.doesNotMatch(html,/Notebook request|Library stock discrepancy|Community workshop registration/);
+ assert.match(source,/answer!==lesson.answer/);
+ assert.match(source,/independent-erp-academy-v3/);
+ assert.match(source,/view==='chapters'/);
+ assert.match(source,/aria-label="Mobile navigation"/);
 });
-
 test('ERP learning lab directly accessible from Work without private sources',()=>{const html=readFileSync(join(src,'src/content/home/work.html'),'utf8');assert.match(html,/id="erp-learning-work"/);assert.match(html,/href="projects\/erp-learning-lab\/"/);assert.match(html,/Synthetic data only/);assert.doesNotMatch(html,/libfile_|AtraPahage|ORCA_TEACHER/i)});
