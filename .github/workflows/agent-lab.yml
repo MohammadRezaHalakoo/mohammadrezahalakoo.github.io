@@ -5,6 +5,7 @@ on:
     paths:
       - 'projects/agent-lab/**'
       - '.github/workflows/agent-lab.yml'
+      - '.github/catalog-voice-test.py'
 permissions:
   contents: read
 jobs:
@@ -29,3 +30,16 @@ jobs:
             if file.is_file():
               assert file.read_bytes() == (Path('..') / file.relative_to('dist')).read_bytes(), file
           PY
+
+      - name: Shared catalogue voice search and privacy acceptance
+        run: |
+          python3 -m venv "$RUNNER_TEMP/catalog-voice-browser"
+          "$RUNNER_TEMP/catalog-voice-browser/bin/pip" install 'playwright==1.62.0'
+          npm install --prefix "$RUNNER_TEMP/catalog-voice-axe" --no-audit --no-fund --ignore-scripts axe-core@4.14.1
+          CATALOG_VOICE_PROJECT=agent-lab CATALOG_VOICE_DIST=dist CATALOG_VOICE_QA_OUT="$RUNNER_TEMP/catalog-voice-qa" CATALOG_VOICE_AXE_PATH="$RUNNER_TEMP/catalog-voice-axe/node_modules/axe-core/axe.min.js" CHROME_PATH="$(command -v google-chrome)" "$RUNNER_TEMP/catalog-voice-browser/bin/python" ../../../.github/catalog-voice-test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-lab-catalog-voice-evidence
+          path: ${{ runner.temp }}/catalog-voice-qa/
+          if-no-files-found: ignore
