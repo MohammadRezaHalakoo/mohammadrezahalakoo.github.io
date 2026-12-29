@@ -1,0 +1,24 @@
+import type {Source} from './site-guide-engine';
+type PublicLesson={id:string;chapter:number;title:string;en:string;concept:string};
+// Only the public academy, public chapter topics and original generalized educational content.
+const chaptersDetail:[string,string,string[]][]=[
+ ['مبانی ERP: تفاوت بخش‌ها، داده مشترک، اسناد و اقلام را با دو درس مستقل یاد بگیر.','ERP foundations: learn shared data, document and line-item concepts with two independent lessons.',['مبانی ERP','ERP foundations','مبانی'] ],
+ ['فروش و مشتری: توافق، تحویل، فاکتور، برگشت و تحلیل فروش، با مثال مستقل آموزشی.','Sales and customer: agreement, delivery, invoice, returns and sales analysis using independent examples.',['فروش و مشتری','sales and customer','فروش','sales']],
+ ['خرید و تأمین: نیاز، برنامه، ارزیابی، استعلام، سفارش و برگشت خرید.','Procurement: needs, planning, supplier review, quotation, orders and returns.',['خرید و تأمین','procurement','خرید']],
+ ['انبار و موجودی: رسید و خروج، تطبیق، کنترل دریافت و تفکیک رسید اولیه و نهایی.','Inventory: receipt, issue, reconciliation, inspection and initial versus final receiving.',['انبار و موجودی','inventory','انبار']],
+ ['مالی و کنترل: قیمت، مقدار، هزینه و تفکیک بازبینی مالی با ثبت حسابداری.','Finance and controls: price, quantity, cost, traceability and accounting versus financial review.',['مالی و کنترل','finance and controls','مالی','finance']],
+ ['تولید و ظرفیت: تقاضا، برنامه تولید، عملیات مرکز کاری، ظرفیت و توقف.','Manufacturing: demand, production plan, operations, capacity and downtime.',['تولید و ظرفیت','manufacturing','تولید']],
+ ['منابع انسانی: نقش، کارکرد، تقویم شیفت و مفاهیم حقوق؛ بدون داده واقعی یا توصیه حقوقی.','Human resources: organizational roles, attendance, shift calendars and general payroll concepts; no live data or legal advice.',['منابع انسانی','human resources','HRM']],
+ ['دارایی و نگهداری: چرخه عمر، نگهداری پیشگیرانه، هزینه پروژه و جابه‌جایی دارایی.','Asset management: lifecycle, preventive maintenance, project costs and asset movement.',['دارایی و نگهداری','asset management','EAM']],
+ ['دسترسی و پیکربندی: نقش و مجوز، کاتالوگ، فرم، شناسه و مهاجرت تنظیمات در مثال‌های عمومی.','Access and configuration: roles, permissions, controlled values, forms, identifiers and configuration migration.',['دسترسی و پیکربندی','access and configuration','دسترسی','access']],
+ ['گردش کار و قوانین: وضعیت، انتقال، قواعد، واگذاری، اصلاح و رابطه اسناد.','Workflow and rules: state transitions, decision rules, delegation, correction and document relations.',['گردش کار و قوانین','workflow and rules','گردش کار','workflow']],
+ ['گزارش و مدل‌سازی: فیلتر، داشبورد، KPI، سطح داده، روابط، تکرار رکورد و نمادهای عمومی.','Reporting and modeling: filters, KPI, dashboards, data grain, relationships, duplication and general notation.',['گزارش و مدل‌سازی','reporting and modeling','گزارش','reporting']]
+];
+const features:Source[]=[
+ {id:'motion-tour',title:{fa:'تور موشن',en:'Motion Tour'},detail:{fa:'تور موشن ۱۱ فصل را به صورت بازپخش مرحله‌ای با دکمه بعدی، قبلی، پخش و مکث معرفی می‌کند. مثال‌ها آموزشی مستقل‌اند، نه نمودار سازمانی واقعی.',en:'Motion Tour provides one controlled walkthrough per chapter, with next, back, play and pause. The diagrams are independent educational reconstructions.'},tags:['تور موشن','موشن','motion tour','replay'],href:'#motion'},
+ {id:'review-mode',title:{fa:'فلش‌کارت و مرور',en:'Flashcards and review'},detail:{fa:'از مرور، درس‌های عمومی را انتخاب کن و پس از بازیابی پاسخ، فلش‌کارت را باز کن. در آزمون پاسخ درست را انتخاب کن تا تمرین در مرورگر خودت ثبت شود.',en:'Review opens public lessons in flashcard mode. Reveal the answer after recall and pass the quiz to record local practice progress.'},tags:['فلش کارت','مرور','flashcards','review','quiz','آزمون'],href:'#review'},
+ {id:'boundary',title:{fa:'دامنه نسخه عمومی',en:'Public learning scope'},detail:{fa:'این آکادمی ۶۱ درس عمومی مستقل و ۱۱ فصل دارد. سند، داده، تصویر و فرایند اختصاصی شرکت را نمایش نمی‌دهد؛ اتصال تولیدی یا موتور صوتی و مدل زبانی ندارد.',en:'This independent public academy has 61 lessons in 11 chapters. It contains no company-specific source documents, private records, screenshots or workflow; no live ERP, voice engine or LLM.'},tags:['نسخه عمومی','public scope','privacy','حریم خصوصی','محدوده'],href:'#home'}
+];
+export function buildErpGuide(ls:readonly PublicLesson[], names:readonly string[][]):Source[]{
+ return [...features,...chaptersDetail.map(([fa,en,tags],i)=>({id:`chapter-${i+1}`,title:{fa:names[i][0],en:names[i][1]},detail:{fa,en},tags,href:`#chapter-${i+1}`})),...ls.map(l=>({id:l.id,title:{fa:l.title,en:l.en},detail:{fa:l.concept,en:`Open the independently written public lesson “${l.en}”. Full instructional text is in Persian, with English terminology and an interactive diagram, active recall and assessment.`},tags:[l.title,l.en],href:`#lesson-${l.id}`}))];
+}
