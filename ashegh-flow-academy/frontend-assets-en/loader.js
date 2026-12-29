@@ -166,7 +166,7 @@ async function u() {
 		else if (!(c || l)) {
 			l = !0;
 			try {
-				let e = await import("./chunks/mountChapterVoice-DYUR7A2x.js");
+				let e = await import("./chunks/mountChapterVoice-Bee24nE3.js");
 				i.hidden || (c = e.mount(s));
 			} catch {} finally {
 				l = !1;
