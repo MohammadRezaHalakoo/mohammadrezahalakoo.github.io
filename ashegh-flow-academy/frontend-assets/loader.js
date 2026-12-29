@@ -15,7 +15,7 @@ for (let n of [
 		let a = [...r.childNodes];
 		r.replaceChildren(i);
 		try {
-			(n === "risk-lab" ? await import("./chunks/mountRisk-Cghhlgha.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-B_iNJ1to.js") : await import("./chunks/mountTwoSided-D1iW5YiD.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
+			(n === "risk-lab" ? await import("./chunks/mountRisk-8UOdTYFs.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-C6R1oqsj.js") : await import("./chunks/mountTwoSided-DCV0eAku.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
 		} catch (e) {
 			r.replaceChildren(...a);
 			let t = document.createElement("p");
@@ -166,7 +166,7 @@ async function u() {
 		else if (!(c || l)) {
 			l = !0;
 			try {
-				let e = await import("./chunks/mountChapterVoice-n_65ZZ-K.js");
+				let e = await import("./chunks/mountChapterVoice-BFeyVcip.js");
 				i.hidden || (c = e.mount(s));
 			} catch {} finally {
 				l = !1;
