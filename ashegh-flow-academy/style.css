@@ -36,3 +36,6 @@ progress{appearance:none;overflow:hidden;border:0;background:var(--line)}
 progress::-webkit-progress-bar{background:var(--line);border-radius:8px}
 progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
 progress::-moz-progress-bar{background:var(--accent);border-radius:8px}
+
+/* Owner-approved original identity: retain geometry and neutral light backing in either theme. */
+.app-rail .brand .mark{background:#fffcf6;border:1px solid #d5dedb;flex-shrink:0}.brand .mark img,.brand-mark-compact{object-fit:contain}.brand-mark-compact{display:none;background:#fffcf6;border:1px solid #d5dedb;border-radius:6px;flex-shrink:0}@media(max-width:900px){.brand-mark-compact{display:block}}
