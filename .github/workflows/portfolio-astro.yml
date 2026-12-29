@@ -5,6 +5,7 @@ on:
     paths:
       - 'portfolio-src/**'
       - 'portfolio-astro-assets/**'
+      - 'voice/tinyasr/**'
       - 'assets/portfolio-persian-type-*.css'
       - 'assets/fonts/Estedad-*'
       - 'index.html'
@@ -45,6 +46,9 @@ jobs:
         env:
           PORTFOLIO_EDITORIAL_QA_DIR: ${{ runner.temp }}/portfolio-editorial-qa
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/editorial-acceptance.mjs
+      - name: Verify actual local TinyASR recognition and privacy
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/voice-acceptance.mjs
       - name: Verify local bilingual site-guide interaction
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/site-guide-acceptance.mjs

@@ -27,7 +27,7 @@ for(const page of pages){
  writeOrVerify(page,Buffer.from(html));
 }
 // Follow relative static-module chunk imports from hydrated islands; do not stage unrelated outputs.
-const chunkPattern=/["']\.\/([A-Za-z0-9._-]+\.js)["']/g;
+const chunkPattern=/["'`](?:\.\/|\/portfolio-astro-assets\/)([A-Za-z0-9._-]+\.js)["'`]/g;
 const pending=[...referenced];
 while(pending.length){
  const asset=pending.pop();

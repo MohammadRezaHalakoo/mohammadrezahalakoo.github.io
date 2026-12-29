@@ -2165,3 +2165,6 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+## TinyASR browser-only voice search
+The original Telegram TinyASR model and code are pinned at the Apache-2.0 revisions recorded under `/voice/tinyasr/72d3693c/manifest.json`. The model is byte-exact across three transport parts. See that folder's NOTICE.txt and full TinyASR Apache, Silero MIT, and Rust runtime notices. The optional mic only records after user action; no audio upload. The synthetic FA test WAV is an original generated fixture, not user media.
