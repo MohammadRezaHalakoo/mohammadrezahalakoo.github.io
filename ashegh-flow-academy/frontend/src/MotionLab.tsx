@@ -1,3 +1,4 @@
+import {CompactEvidenceStage,compactEvidenceIds} from './CompactEvidenceStage';
 import {BosReplayStage,detailedReplayLabel} from './BosReplayStage';
 import {useEffect,useState,useMemo,type CSSProperties} from 'react';
 import {motionManifest,tr,type Lang,type MotionLesson,type Pair} from './motionManifest';
@@ -110,4 +111,4 @@ function LegacyMotionLab({chapter,sub,lang}:{chapter:number;sub:number;lang:Lang
 }
 
 // The only vNext preview: keep the complete previously released detailed player as optional evidence.
-export function MotionLab(props:{chapter:number;sub:number;lang:Lang}){if(props.chapter===3&&props.sub===2)return <><BosReplayStage lang={props.lang}/><details className="bos-original"><summary>{detailedReplayLabel(props.lang)}</summary><LegacyMotionLab {...props}/></details></>;return <LegacyMotionLab {...props}/>;}
+export function MotionLab(props:{chapter:number;sub:number;lang:Lang}){if(props.chapter===3&&props.sub===2)return <><BosReplayStage lang={props.lang}/><details className="bos-original"><summary>{detailedReplayLabel(props.lang)}</summary><LegacyMotionLab {...props}/></details></>;if(compactEvidenceIds.has(`${props.chapter}:${props.sub}`))return <><CompactEvidenceStage id={`${props.chapter}:${props.sub}`} lang={props.lang}/><details className="bos-original"><summary>{detailedReplayLabel(props.lang)}</summary><LegacyMotionLab {...props}/></details></>;return <LegacyMotionLab {...props}/>;}

@@ -76,7 +76,7 @@ i && (new MutationObserver(o).observe(i, {
 	attributes: !0,
 	attributeFilter: ["hidden"]
 }), o()), window.AFMotionMount = async (e, t, n, r, i) => {
-	let a = await import("./chunks/mountMotion-D-WW2KCF.js");
+	let a = await import("./chunks/mountMotion-DgLc5kLw.js");
 	return !i() || !e.isConnected || e.closest("[hidden]") ? () => {} : a.mount(e, t, n, r);
 }, function() {
 	let e = document.documentElement.lang === "en" ? "en" : "fa", t = document.createElement("div");
@@ -139,9 +139,14 @@ i && (new MutationObserver(o).observe(i, {
 	};
 	o.addEventListener("change", s), s();
 	let c = () => {
-		for (let { original: e, button: t } of i) {
-			let n = e.getAttribute("aria-current") === "page" || e.classList.contains("selected");
-			t.classList.toggle("selected", n), n ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
+		let t = i.find(({ original: e }) => e.getAttribute("aria-current") === "page" || e.classList.contains("selected")), n = e.querySelector("button[aria-current=page],button.selected")?.dataset.view, r = !t && n ? [
+			"twosided",
+			"gallery",
+			"sources"
+		].includes(n) ? i[1] : ["risk", "prompt"].includes(n) ? i[3] : void 0 : void 0;
+		for (let e of i) {
+			let n = e === t || e === r;
+			e.button.classList.toggle("selected", n), n ? e.button.setAttribute("aria-current", e === t ? "page" : "location") : e.button.removeAttribute("aria-current");
 		}
 	};
 	new MutationObserver(c).observe(e, {
