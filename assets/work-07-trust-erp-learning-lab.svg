@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title"><title id="title">TRUST ERP Learning Lab — original vector concept</title>
+<g id="workflow-links" fill="none" stroke="#414C99" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M70 77h58v51h58M70 179h58v-51"/>
+</g>
+<g id="process-modules" fill="#414C99"><rect x="24" y="31" width="70" height="70" rx="13"/><rect x="24" y="155" width="70" height="70" rx="13"/></g>
+<g id="learning-hub" fill="#27968F"><rect x="162" y="93" width="70" height="70" rx="13"/></g>
+<g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"><path d="M45 55h28M45 76h20M45 179h28M45 200h20M181 128l12 12 20-23"/></g>
+</svg>
