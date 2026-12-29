@@ -15,7 +15,7 @@ for (let n of [
 		let a = [...r.childNodes];
 		r.replaceChildren(i);
 		try {
-			(n === "risk-lab" ? await import("./chunks/mountRisk-D-Grl7Ge.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-DYqo6xB6.js") : await import("./chunks/mountTwoSided-DsnWdJ6t.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
+			(n === "risk-lab" ? await import("./chunks/mountRisk-7GHJQhzn.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-BSDCPtmN.js") : await import("./chunks/mountTwoSided-B72VMrwu.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
 		} catch (e) {
 			r.replaceChildren(...a);
 			let t = document.createElement("p");
@@ -34,7 +34,7 @@ async function r() {
 	if (!(n || window.AFViews)) {
 		n = !0;
 		try {
-			window.AFViews = (await import("./chunks/viewBridge-Bk_FXP3x.js")).views, window.AFViewRefresh?.();
+			window.AFViews = (await import("./chunks/viewBridge-DRr12Cpc.js")).views, window.AFViewRefresh?.();
 		} catch (e) {
 			for (let e of ["deck-content", "gallery-content"]) {
 				let t = document.getElementById(e);
@@ -63,7 +63,7 @@ async function o() {
 	if (!(!i || i.hidden || a || window.AFWorkspace)) {
 		a = !0;
 		try {
-			window.AFWorkspace = (await import("./chunks/workspaceBridge-D77xXx_9.js")).renderWorkspace, window.AFWorkspaceRefresh?.();
+			window.AFWorkspace = (await import("./chunks/workspaceBridge-Xazj6-fM.js")).renderWorkspace, window.AFWorkspaceRefresh?.();
 		} catch (e) {
 			let t = document.getElementById("workspace");
 			t && (t.textContent = "Lesson failed to load; reload the page."), console.error(e);
@@ -76,6 +76,21 @@ i && (new MutationObserver(o).observe(i, {
 	attributes: !0,
 	attributeFilter: ["hidden"]
 }), o()), window.AFMotionMount = async (e, t, n, r, i) => {
-	let a = await import("./chunks/mountMotion-ErEqpaqD.js");
+	let a = await import("./chunks/mountMotion-Ce8cY0DG.js");
 	return !i() || !e.isConnected || e.closest("[hidden]") ? () => {} : a.mount(e, t, n, r);
-};
+}, function() {
+	let e = document.documentElement.lang === "en" ? "en" : "fa", t = document.createElement("div");
+	t.id = "af-guide-host", document.body.append(t);
+	let n = document.createElement("button");
+	n.type = "button", n.className = "af-guide-launcher guide-action", n.textContent = e === "en" ? "Site guide ✦" : "راهنمای سایت ✦", t.append(n), n.addEventListener("click", async () => {
+		if (!n.disabled) {
+			n.disabled = !0, n.setAttribute("aria-busy", "true");
+			try {
+				let e = await import("./chunks/mountGuide-CvNXOocu.js");
+				t.replaceChildren(), e.mountGuide(t);
+			} catch {
+				t.replaceChildren(n), n.disabled = !1, n.removeAttribute("aria-busy"), n.textContent = e === "en" ? "Site guide unavailable — retry" : "راهنما باز نشد؛ تلاش مجدد", n.focus();
+			}
+		}
+	});
+}();

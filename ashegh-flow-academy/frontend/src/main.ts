@@ -47,3 +47,8 @@ window.AFMotionMount=async(host,chapter,sub,lang,stillCurrent)=>{
  if(!stillCurrent()||!host.isConnected||host.closest('[hidden]'))return()=>{};
  return module.mount(host,chapter,sub,lang);
 };
+
+// Public local educational guide (lazy, no microphone, no API).
+import './site-guide.css';
+import {setupSiteGuide} from './siteGuideBoot';
+setupSiteGuide();

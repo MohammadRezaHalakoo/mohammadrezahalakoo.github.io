@@ -45,6 +45,7 @@ jobs:
           AF_BASELINE_ROOT="$RUNNER_TEMP/af-baseline/ashegh-flow-academy" AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_BROWSER_EVIDENCE_OUT="$RUNNER_TEMP/af-browser-evidence.json" "$RUNNER_TEMP/af-browser/bin/python" tests/browser_qa.py
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_BILINGUAL_EVIDENCE_OUT="$RUNNER_TEMP/af-bilingual-evidence.json" "$RUNNER_TEMP/af-browser/bin/python" tests/bilingual_browser.py
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_MOTION_EVIDENCE_OUT="$RUNNER_TEMP/af-motion-evidence.json" "$RUNNER_TEMP/af-browser/bin/python" tests/motion-browser.py
+          AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" "$RUNNER_TEMP/af-browser/bin/python" tests/site-guide-browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

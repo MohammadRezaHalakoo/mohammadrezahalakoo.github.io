@@ -1,0 +1,18 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./SiteGuide.tsx";
+.af-guide-launcher{position:fixed;inset:auto 16px 16px auto;z-index:50;min-height:44px;border-radius:999px;box-shadow:0 6px 24px #0005;font-weight:700}
+html[dir=rtl] .af-guide-launcher{inset:auto auto 16px 16px}
+.af-site-guide{color:var(--ink);font-family:inherit}
+.af-site-guide .af-guide-panel{height:min(34rem,calc(100dvh - 6rem));background:var(--paper);color:var(--ink);border-color:var(--line)}
+.af-site-guide .guide-surface{background:var(--bg);color:var(--ink)}
+.af-site-guide .guide-muted{color:var(--muted)}
+.af-site-guide .guide-accent{color:var(--accent)}
+#af-guide-host .guide-action{background:#087868;color:#fff;border-color:#087868}
+.af-site-guide .guide-border{border-color:var(--line)}
+.af-site-guide button,.af-site-guide input{font-family:inherit}
+.af-site-guide input{width:auto;margin:0;color:var(--ink)}
+.af-site-guide input::placeholder{color:var(--muted)}
+.af-site-guide .af-guide-panel button{min-height:44px}
+.af-site-guide .af-guide-panel p{margin-block:0}
+.af-site-guide .af-guide-panel h2{margin-block:0}
