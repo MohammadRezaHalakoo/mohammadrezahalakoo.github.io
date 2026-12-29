@@ -1,0 +1,2 @@
+import {createRoot} from 'react-dom/client';import VoiceSearch from './.common-voice/VoiceSearch';
+export function mount(host:HTMLElement){const root=createRoot(host);const rtl=document.documentElement.lang==='fa';root.render(<VoiceSearch rtl={rtl} panelId="af-chapter-voice-panel" onTranscript={text=>{const input=document.getElementById('search');if(input instanceof HTMLInputElement){input.value=text;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()}}}/>);return()=>root.unmount()}

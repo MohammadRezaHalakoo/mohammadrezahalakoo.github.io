@@ -1,5 +1,6 @@
 import "./ui.css";
 import "./bos-replay.css";
+import "./chapter-voice.css";
 const loaded=new Set<string>(),pending=new Set<string>();
 for(const id of ['risk-lab','prompt-lab','two-sided-lab']){
  const panel=document.getElementById(id);
@@ -55,3 +56,14 @@ import {setupSiteGuide} from './siteGuideBoot';
 setupSiteGuide();
 import {setupMobileQuickNav} from './mobileQuickNav';
 setupMobileQuickNav();
+
+// Mount only in the existing chapter-search workspace; abort on navigation away.
+const voiceHost=document.getElementById('af-search-voice');
+let voiceUnmount:(()=>void)|undefined,voicePending=false;
+async function syncChapterVoice(){
+ if(!learning||!voiceHost)return;
+ if(learning.hidden){voiceUnmount?.();voiceUnmount=undefined;return}
+ if(voiceUnmount||voicePending)return;voicePending=true;
+ try{const component=await import('./mountChapterVoice');if(!learning.hidden)voiceUnmount=component.mount(voiceHost)}catch{ /* Existing typed search remains available. */ }finally{voicePending=false}
+}
+if(learning&&voiceHost){new MutationObserver(syncChapterVoice).observe(learning,{attributes:true,attributeFilter:['hidden']});void syncChapterVoice()}
