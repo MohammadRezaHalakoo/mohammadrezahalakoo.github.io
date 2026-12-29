@@ -1,5 +1,6 @@
 ---
 import PortfolioPage from '../layouts/PortfolioPage.astro';
+import PortfolioMobileNav from '../components/PortfolioMobileNav.astro';
 export function getStaticPaths(){
   const heads=import.meta.glob<string>('../content/pages/**/head.html',{query:'?raw',import:'default',eager:true});
   const bodies=import.meta.glob<string>('../content/pages/**/body.html',{query:'?raw',import:'default',eager:true});
@@ -12,4 +13,4 @@ export function getStaticPaths(){
 }
 const {head,body}=Astro.props;
 ---
-<PortfolioPage head={head}><Fragment set:html={body}/></PortfolioPage>
+<PortfolioPage head={head}><Fragment set:html={body}/><PortfolioMobileNav slug={Astro.params.slug??''}/></PortfolioPage>

@@ -18,5 +18,5 @@ const docs:Source[]=[
 export default function PortfolioGuide(){
  const [lang,setLang]=useState<Language>('en');
  useEffect(()=>{const sync=()=>setLang(document.documentElement.lang==='fa'?'fa':'en');const o=new MutationObserver(sync);o.observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});sync();return()=>o.disconnect()},[]);
- return <SiteGuide docs={docs} language={lang} brand="MohammadReza Halakoo"/>;
+ return <div className="portfolio-guide-mobile-flow"><SiteGuide docs={docs} language={lang} brand="MohammadReza Halakoo"/></div>;
 }

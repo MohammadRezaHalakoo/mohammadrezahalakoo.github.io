@@ -1,0 +1,16 @@
+---
+import {icons} from './portfolioNav';
+import '../styles/portfolio-route-nav.css';
+interface Props { slug:string }
+const {slug}=Astro.props;
+const rootHref='../'.repeat(slug.split('/').filter(Boolean).length);
+const active=slug.startsWith('case-studies')?'work':slug.startsWith('credentials')?'about':slug.startsWith('research')?'research':slug.startsWith('library')?'learning-apps':slug.startsWith('projects')?'project-lab':'about';
+const entries=[{key:'about',en:'About',fa:'درباره من'},{key:'work',en:'Work',fa:'پروژه‌ها'},{key:'project-lab',en:'Lab',fa:'آزمایشگاه'},{key:'research',en:'Research',fa:'پژوهش'},{key:'method',en:'Method',fa:'روش کار'},{key:'learning-apps',en:'Learning',fa:'یادگیری'}];
+---
+<nav class="portfolio-route-nav" aria-label="Portfolio sections" data-portfolio-route-nav>
+{entries.map(item=><a href={rootHref+'#'+item.key} aria-current={item.key===active?'location':undefined}><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{(icons[item.key]||[]).map(d=><path d={d}/>)}</svg><span lang="en">{item.en}</span><span lang="fa">{item.fa}</span></a>)}
+</nav>
+<script>
+  const nav=document.querySelector('[data-portfolio-route-nav]');
+  if(nav){const sync=()=>nav.setAttribute('aria-label',document.documentElement.lang==='fa'?'بخش‌های پورتفولیو':'Portfolio sections');new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();}
+</script>

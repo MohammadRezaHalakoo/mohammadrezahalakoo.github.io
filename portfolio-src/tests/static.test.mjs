@@ -10,7 +10,9 @@ const preserved=JSON.parse(readFileSync(join(src,'tests/preserved-files.json'),'
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 for(const [page,expected] of Object.entries(baseline))test('static page parity '+page,()=>{
  const html=readFileSync(join(root,page),'utf8');
- const hrefs=[...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]);
+ const nav=html.match(/<nav[^>]*data-portfolio-route-nav[^>]*>[\s\S]*?<\/nav>/)?.[0];
+ const hrefs=[...(nav?html.replace(nav,''):html).matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]);
+ if(page!=='index.html'){assert.ok(nav,'common route nav missing '+page);const depth=page.split('/').length-1;assert.deepEqual([...nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]),['about','work','project-lab','research','method','learning-apps'].map(k=>'../'.repeat(depth)+'#'+k));assert.equal((nav.match(/aria-current="location"/g)||[]).length,1);}
  if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set([...expected.hrefs,'projects/erp-learning-lab/','projects/agent-lab/','projects/mcp-iran-hub/','https://huggingface.co/MohammadReza-Halakoo/persian-whisper-large-v3-10-percent-17-0-one-epoch/blob/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb/README.md'])].sort());assert.equal(hrefs.length,expected.hrefs.length+8);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
  else if(page==='projects/index.html'){assert.deepEqual(hrefs.filter(h=>h!=='erp-learning-lab/'&&h!=='agent-lab/'&&h!=='mcp-iran-hub/'),expected.hrefs);assert.equal(hrefs.filter(h=>h==='erp-learning-lab/').length,1);assert.equal(hrefs.filter(h=>h==='agent-lab/').length,1);assert.equal(hrefs.filter(h=>h==='mcp-iran-hub/').length,1);}
  else assert.deepEqual(hrefs,expected.hrefs);

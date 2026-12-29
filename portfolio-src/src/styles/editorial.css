@@ -195,3 +195,12 @@ body[data-theme=light] .editorial-home .research-metric .research-metric-source:
 /* Reset inherited 12-column spans from former full-width case studies. */
 .editorial-home .editorial-panel #work .work-directory > .work-entry{grid-column:span 1;grid-row:auto;border:1px solid var(--ed-rule);padding:14px;min-width:0}
 @media(max-width:580px){.editorial-home .editorial-panel #work .work-directory > .work-entry{padding:11px}}
+
+@media(max-width:580px){.editorial-home{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.editorial-tab-shell .ant-tabs-nav{padding-bottom:env(safe-area-inset-bottom,0px)}}
+
+/* Portfolio-only mobile launcher: normal flow, dialog above bottom tabs. ERP guide retains its original placement. */
+@media(max-width:580px){.portfolio-guide-mobile-flow .portfolio-guide{position:relative!important;inset:auto!important;margin-block:8px 14px;max-width:100%;display:flex;justify-content:flex-end;z-index:25}.portfolio-guide-mobile-flow .portfolio-guide>button{min-height:44px}.portfolio-guide-mobile-flow .portfolio-guide-panel{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));inset-inline-end:12px;width:min(26rem,calc(100vw - 24px));height:min(34rem,calc(100dvh - 128px));z-index:60}}
+/* Explicit neutral button surface for the Portfolio guide (no UA ButtonFace leakage). */
+.portfolio-guide-mobile-flow button:not(.guide-action){background:var(--panel);color:var(--text);border:1px solid var(--ed-rule,#334844)}
+.portfolio-guide-mobile-flow button.guide-accent:not(.guide-action){color:var(--ed-accent,var(--cyan))}
+.portfolio-guide-mobile-flow button.guide-muted:not(.guide-action){color:var(--muted)}
