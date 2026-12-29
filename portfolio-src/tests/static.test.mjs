@@ -46,3 +46,16 @@ test('independent learning demo contains only fictional process and no private s
  assert.doesNotMatch(html+source,/\bTRUST\b|\bORCA\b|chatgpt\.com\/(?:c\/|library)|chatgpt\.site|libfile_[\w]+|SCM_|MSD_|\bSQL\b|password|api[_-]?key/i);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
 });
+test('owner-approved original personal brand vector is used without modification',()=>{
+ const html=readFileSync(join(root,'index.html'),'utf8'),logo=readFileSync(join(root,'assets/personal-mh.svg'));
+ assert.equal(sha(logo),'e745669ad207ac1136c83912bbc34ce4fc6fca54feec7df33cc166c91a569024');
+ assert.match(html,/rel="icon" href="assets\/personal-mh.svg"/);
+ assert.match(html,/class="brand-vector"[^>]*><img src="assets\/personal-mh.svg"/);
+});
+test('fictional three-practice catalog with per-scenario answer and persistence',()=>{
+ const html=readFileSync(join(root,'projects/erp-learning-lab/index.html'),'utf8'),source=readFileSync(join(src,'src/components/GenericErpLab.tsx'),'utf8');
+ for(const title of ['Notebook request','Library stock discrepancy','Community workshop registration'])assert.ok(html.includes(title),title);
+ assert.match(source,/answer!==scenario.correct/);
+ assert.match(source,/setScenarioIndex\(index\)/);
+ assert.match(source,/independent-erp-demo-v2-/);
+});
