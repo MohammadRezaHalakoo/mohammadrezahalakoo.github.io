@@ -46,6 +46,8 @@ jobs:
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_BILINGUAL_EVIDENCE_OUT="$RUNNER_TEMP/af-bilingual-evidence.json" "$RUNNER_TEMP/af-browser/bin/python" tests/bilingual_browser.py
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_MOTION_EVIDENCE_OUT="$RUNNER_TEMP/af-motion-evidence.json" "$RUNNER_TEMP/af-browser/bin/python" tests/motion-browser.py
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" "$RUNNER_TEMP/af-browser/bin/python" tests/site-guide-browser.py
+          npm install --prefix "$RUNNER_TEMP/af-axe" --no-audit --no-fund --ignore-scripts axe-core@4.14.1
+          AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-axe/node_modules/axe-core/axe.min.js" AF_BOS_QA_OUT="$RUNNER_TEMP/af-bos-preview" "$RUNNER_TEMP/af-browser/bin/python" tests/bos-replay-preview.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -56,4 +58,5 @@ jobs:
             ${{ runner.temp }}/af-motion-evidence.json
             ${{ runner.temp }}/motion-bos-mobile-fa.png
             ${{ runner.temp }}/motion-bos-desktop-en.png
+            ${{ runner.temp }}/af-bos-preview/
           if-no-files-found: ignore

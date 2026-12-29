@@ -17,6 +17,10 @@ def go(page,c):
 def seek(page,n):
  s=page.locator('.motion-slider input');s.fill(str(n));page.wait_for_function(f"document.querySelector('.motion-progress progress')?.value==={n}")
 def lab(page,c,i):
+ if c==3 and i==2:
+  page.locator(".bos-replay").wait_for()
+  detail=page.locator(".bos-original")
+  if detail.get_attribute("open") is None:detail.locator(":scope > summary").click()
  page.locator(f'.motion-lab[data-motion-chapter="{c}"][data-motion-sub="{i}"]').wait_for()
  return page.locator('.motion-lab')
 def check_overflow(page,width,where):

@@ -1,4 +1,5 @@
 import "./ui.css";
+import "./bos-replay.css";
 const loaded=new Set<string>(),pending=new Set<string>();
 for(const id of ['risk-lab','prompt-lab','two-sided-lab']){
  const panel=document.getElementById(id);
@@ -52,3 +53,5 @@ window.AFMotionMount=async(host,chapter,sub,lang,stillCurrent)=>{
 import './site-guide.css';
 import {setupSiteGuide} from './siteGuideBoot';
 setupSiteGuide();
+import {setupMobileQuickNav} from './mobileQuickNav';
+setupMobileQuickNav();

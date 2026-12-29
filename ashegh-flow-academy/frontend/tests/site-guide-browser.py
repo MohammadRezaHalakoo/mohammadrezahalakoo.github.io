@@ -9,8 +9,8 @@ base=f'http://127.0.0.1:{server.server_port}'
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=os.environ.get('AF_CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
-  for width in [320,390,768,1280]:
-   for lang in ['fa','en']:
+  for width in [int(x) for x in os.environ.get('AF_GUIDE_QA_WIDTHS','320,390,768,1280').split(',')]:
+   for lang in os.environ.get('AF_GUIDE_QA_LANGS','fa,en').split(','):
     ctx=browser.new_context(viewport={'width':width,'height':844});page=ctx.new_page();page.set_default_timeout(20000)
     out=[];errors=[];chunks=[];page.on('pageerror',lambda e: errors.append(str(e)));page.on('request',lambda r:(out.append(r.url) if not r.url.startswith((base,'data:','blob:')) else chunks.append(r.url)))
     page.goto(base+('/' if lang=='fa' else '/index.en.html'),wait_until='networkidle');assert page.locator('html').get_attribute('lang')==lang

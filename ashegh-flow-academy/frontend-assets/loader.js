@@ -76,21 +76,81 @@ i && (new MutationObserver(o).observe(i, {
 	attributes: !0,
 	attributeFilter: ["hidden"]
 }), o()), window.AFMotionMount = async (e, t, n, r, i) => {
-	let a = await import("./chunks/mountMotion-C4XSpvBX.js");
+	let a = await import("./chunks/mountMotion-D-WW2KCF.js");
 	return !i() || !e.isConnected || e.closest("[hidden]") ? () => {} : a.mount(e, t, n, r);
 }, function() {
 	let e = document.documentElement.lang === "en" ? "en" : "fa", t = document.createElement("div");
 	t.id = "af-guide-host", document.body.append(t);
 	let n = document.createElement("button");
-	n.type = "button", n.className = "af-guide-launcher guide-action", n.textContent = e === "en" ? "Site guide ✦" : "راهنمای سایت ✦", t.append(n), n.addEventListener("click", async () => {
+	n.type = "button", n.className = "af-guide-launcher guide-action";
+	let r = document.createElement("span");
+	r.textContent = "✦", r.setAttribute("aria-hidden", "true"), r.className = "af-guide-icon";
+	let i = document.createElement("span");
+	i.textContent = e === "en" ? "Site guide" : "راهنمای سایت", i.className = "af-guide-label", n.append(r, i), t.append(n), n.addEventListener("click", async () => {
 		if (!n.disabled) {
 			n.disabled = !0, n.setAttribute("aria-busy", "true");
 			try {
-				let e = await import("./chunks/mountGuide-CmQQ60wx.js");
+				let e = await import("./chunks/mountGuide-CXB8GCbE.js");
 				t.replaceChildren(), e.mountGuide(t);
 			} catch {
 				t.replaceChildren(n), n.disabled = !1, n.removeAttribute("aria-busy"), n.textContent = e === "en" ? "Site guide unavailable — retry" : "راهنما باز نشد؛ تلاش مجدد", n.focus();
 			}
 		}
 	});
+}(), function() {
+	let e = document.querySelector("#app-rail nav");
+	if (!e || document.querySelector(".af-mobile-nav")) return;
+	let t = document.documentElement.lang === "fa", n = [
+		{
+			selector: "button[data-view=\"dashboard\"]",
+			label: t ? "میز کار" : "Home"
+		},
+		{
+			selector: "button[data-mode=\"learn\"]",
+			label: t ? "درس‌ها" : "Lessons"
+		},
+		{
+			selector: "button[data-view=\"deck\"]",
+			label: t ? "فلش‌کارت" : "Cards"
+		},
+		{
+			selector: "button[data-mode=\"practice\"]",
+			label: t ? "تمرین" : "Practice"
+		}
+	], r = document.createElement("nav");
+	r.className = "af-mobile-nav", r.setAttribute("aria-label", t ? "دسترسی سریع موبایل" : "Mobile quick navigation");
+	let i = n.map((t) => {
+		let n = e.querySelector(t.selector);
+		if (!n) return null;
+		let i = document.createElement("button");
+		i.type = "button", i.className = "af-mobile-tab", i.setAttribute("aria-label", t.label);
+		let a = n.querySelector("svg");
+		a && i.append(a.cloneNode(!0));
+		let o = document.createElement("span");
+		return o.textContent = t.label, i.append(o), i.addEventListener("click", () => n.click()), r.append(i), {
+			original: n,
+			button: i
+		};
+	}).filter((e) => e !== null);
+	if (i.length !== n.length) return;
+	document.body.append(r);
+	let a = document.getElementById("af-guide-host"), o = matchMedia("(max-width:900px)"), s = () => {
+		a && (o.matches ? r.append(a) : document.body.append(a));
+	};
+	o.addEventListener("change", s), s();
+	let c = () => {
+		for (let { original: e, button: t } of i) {
+			let n = e.getAttribute("aria-current") === "page" || e.classList.contains("selected");
+			t.classList.toggle("selected", n), n ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
+		}
+	};
+	new MutationObserver(c).observe(e, {
+		subtree: !0,
+		attributes: !0,
+		attributeFilter: [
+			"class",
+			"aria-current",
+			"aria-pressed"
+		]
+	}), c();
 }();
