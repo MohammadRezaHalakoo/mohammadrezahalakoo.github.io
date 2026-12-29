@@ -171,3 +171,5 @@ body[data-theme=light] .editorial-home .research-metric .research-metric-source:
 .editorial-home .research-metric .research-metric-source span{color:inherit!important;transition:none!important;}
 
 @media(prefers-reduced-motion:reduce){.editorial-tab-shell [role=tabpanel][aria-hidden=false] .research-metric-bar{animation:none!important;transform:none!important;}}
+
+.editorial-header .mark .brand-vector{background:#f8faf8;border:1px solid #d5e0dc;border-radius:8px}.editorial-header .mark .brand-vector img{width:85%;height:85%;object-fit:contain;display:block}
