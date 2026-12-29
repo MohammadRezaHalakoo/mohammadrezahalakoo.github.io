@@ -1,5 +1,5 @@
 import { a as e, i as t, n, t as r } from "./jsx-runtime-wf1tz92g.js";
-import { t as i } from "./ui-TyPCAHrb.js";
+import { t as i } from "./ui-LhYRrbMH.js";
 // src/TwoSidedLab.tsx
 var a = n(), o = /* @__PURE__ */ e(t(), 1), s = r();
 function c(e, t, n = 1, r = 0) {

@@ -1,5 +1,5 @@
 import { a as e, i as t, t as n } from "./jsx-runtime-wf1tz92g.js";
-// ../../../trade-logo-release/ashegh-flow-academy/frontend/node_modules/@radix-ui/react-compose-refs/dist/index.mjs
+// node_modules/@radix-ui/react-compose-refs/dist/index.mjs
 var r = /* @__PURE__ */ e(t(), 1), i = Object.defineProperty, a = (e, t) => i(e, "name", {
 	value: t,
 	configurable: !0
@@ -28,7 +28,7 @@ function c(...e) {
 	return r.useCallback(s(...e), e);
 }
 a(c, "useComposedRefs");
-// ../../../trade-logo-release/ashegh-flow-academy/frontend/node_modules/@radix-ui/utils/dist/aria.mjs
+// node_modules/@radix-ui/utils/dist/aria.mjs
 var l = Object.defineProperty;
 function u(...e) {
 	let t = /* @__PURE__ */ new Set();
@@ -39,7 +39,7 @@ function u(...e) {
 	value: t,
 	configurable: !0
 }))(u, "concatAriaDescribedby");
-// ../../../trade-logo-release/ashegh-flow-academy/frontend/node_modules/@radix-ui/utils/dist/type-checking.mjs
+// node_modules/@radix-ui/utils/dist/type-checking.mjs
 var d = Object.defineProperty, f = (e, t) => d(e, "name", {
 	value: t,
 	configurable: !0
@@ -51,7 +51,7 @@ function p(e) {
 	return typeof e == "object" && !!e && "then" in e;
 }
 f(p, "isPromiseLike");
-// ../../../trade-logo-release/ashegh-flow-academy/frontend/node_modules/@radix-ui/utils/dist/react.mjs
+// node_modules/@radix-ui/utils/dist/react.mjs
 var m = Object.defineProperty, h = (e, t) => m(e, "name", {
 	value: t,
 	configurable: !0
@@ -68,7 +68,7 @@ function y(e) {
 	return t;
 }
 h(y, "useUnwrappedLazy");
-// ../../../trade-logo-release/ashegh-flow-academy/frontend/node_modules/@radix-ui/react-slot/dist/index.mjs
+// node_modules/@radix-ui/react-slot/dist/index.mjs
 var b = Object.defineProperty, x = (e, t) => b(e, "name", {
 	value: t,
 	configurable: !0

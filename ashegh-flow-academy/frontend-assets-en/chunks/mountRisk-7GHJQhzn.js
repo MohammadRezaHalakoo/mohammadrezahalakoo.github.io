@@ -1,5 +1,5 @@
 import { a as e, i as t, n, t as r } from "./jsx-runtime-wf1tz92g.js";
-import { t as i } from "./ui-TyPCAHrb.js";
+import { t as i } from "./ui-LhYRrbMH.js";
 // .english-src/riskMath.ts
 var a = /* @__PURE__ */ e(t(), 1), o = n();
 function s(e, t, n, r, i, a) {
