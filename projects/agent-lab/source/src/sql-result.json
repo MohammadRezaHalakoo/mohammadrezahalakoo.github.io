@@ -1,0 +1,62 @@
+{
+  "engine": "SQLite 3.55.0",
+  "synthetic": true,
+  "dataset": [
+    [
+      "North",
+      "2026-01-03",
+      120
+    ],
+    [
+      "South",
+      "2026-01-04",
+      80
+    ],
+    [
+      "North",
+      "2026-02-01",
+      90
+    ],
+    [
+      "South",
+      "2026-02-03",
+      150
+    ],
+    [
+      "North",
+      "2025-12-31",
+      900
+    ]
+  ],
+  "queries": [
+    {
+      "id": "correct",
+      "sql": "SELECT region, SUM(amount) AS total FROM sales WHERE day >= '2026-01-01' AND day < '2027-01-01' GROUP BY region ORDER BY region",
+      "result": [
+        [
+          "North",
+          210
+        ],
+        [
+          "South",
+          230
+        ]
+      ]
+    },
+    {
+      "id": "wrong",
+      "sql": "SELECT region, SUM(amount) AS total FROM sales GROUP BY region ORDER BY region",
+      "result": [
+        [
+          "North",
+          1110
+        ],
+        [
+          "South",
+          230
+        ]
+      ]
+    }
+  ],
+  "datasetSha256": "b9f5afa4b07050b1481d06ab39771156704666cbb4e83bc7b857af6b3c7be3c9"
+}
