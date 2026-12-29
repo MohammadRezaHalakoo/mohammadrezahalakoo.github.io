@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title"><title id="title">Ashegh Flow Academy — original vector concept</title>
+<g id="balanced-flow" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="15">
+ <path d="M27 93c38-42 68-42 105 0s64 42 97 0" stroke="#09634F"/>
+ <path d="M27 162c38 42 68 42 105 0s64-42 97 0" stroke="#09634F"/>
+</g>
+<g id="axis" stroke="#B58B46" stroke-linecap="round"><path d="M128 29v198" stroke-width="8"/><rect x="114" y="106" width="28" height="44" rx="4" fill="#B58B46" stroke="none"/></g>
+</svg>
