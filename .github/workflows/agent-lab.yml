@@ -1,0 +1,31 @@
+name: Agent Lab isolated public route
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'projects/agent-lab/**'
+      - '.github/workflows/agent-lab.yml'
+permissions:
+  contents: read
+jobs:
+  reproducible:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: projects/agent-lab/source
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test && npm run build
+      - name: Compare exact public route output
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for file in Path('dist').rglob('*'):
+            if file.is_file():
+              assert file.read_bytes() == (Path('..') / file.relative_to('dist')).read_bytes(), file
+          PY
