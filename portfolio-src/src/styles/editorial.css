@@ -261,3 +261,6 @@ astro-island[ssr] .editorial-tab-shell .ant-tabs-ink-bar{position:absolute;botto
 /* Keep the existing six compact, fully visible bottom tabs at intermediate mobile widths.
    At 620/621 RTL the previous desktop Ant tab list clipped Learning beyond the edge. */
 @media (min-width:581px) and (max-width:767px){.editorial-tab-shell .ant-tabs-nav{position:fixed;inset:auto 0 0;z-index:20;box-shadow:0 -4px 16px #0002;border-top:1px solid var(--ed-rule)}}
+
+/* Keep focused footer actions above the fixed mobile tab safe area. */
+@media (max-width:767px){html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.editorial-footer a{scroll-margin-block-end:8px}}

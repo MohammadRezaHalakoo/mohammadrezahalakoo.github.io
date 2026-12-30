@@ -25,7 +25,7 @@ export default function EditorialTabs({panels}:Props){
  },[]);
  const items:TabsProps['items']=panels.map(p=>({key:p.key,label:<span className="editorial-tab-label"><Glyph name={p.key}/><span lang="en">{p.en}</span><span lang="fa">{p.fa}</span></span>,children:p.key==='research'?<ResearchMetricPanel html={p.html}/>:<div className="editorial-panel" dangerouslySetInnerHTML={{__html:p.html}}/>,forceRender:true}));
  return <ConfigProvider direction={fa?'rtl':'ltr'} theme={{algorithm:light?theme.defaultAlgorithm:theme.darkAlgorithm,token:{colorPrimary:light?'#165d58':'#93e3d3',fontFamily:fa?'"Portfolio Estedad", Tahoma,Arial,sans-serif':'system-ui, sans-serif',borderRadius:3,colorBgContainer:light?'#f8f6f0':'#101917',colorText:light?'#142924':'#e6f4ee'}}}>
-  <div className="editorial-tab-shell" data-editorial-antd="6.7.5"><Tabs activeKey={active} onChange={(key)=>{setActive(key);history.pushState(null,'','#'+key);if(window.innerWidth<=580)requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(key)?.scrollIntoView({block:'start'})));}} items={items} animated={false} tabBarGutter={24} destroyOnHidden={false} id="editorial-portfolio-tabs"/></div>
+  <div className="editorial-tab-shell" data-editorial-antd="6.7.5"><Tabs activeKey={active} onChange={(key)=>{setActive(key);history.pushState(null,'','#'+key);if(window.innerWidth<=767)requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(key)?.scrollIntoView({block:'start'})));}} items={items} animated={false} tabBarGutter={24} destroyOnHidden={false} id="editorial-portfolio-tabs"/></div>
  </ConfigProvider>;
 }
 
