@@ -73,3 +73,36 @@ html[data-erp-theme=night] .erp-inline-art{--scene-fill:#254b47;--scene-stock:#6
 html[data-erp-theme=night] .erp-inline-scene{border-color:#41655c}
 html[data-erp-theme=night] .erp-inline-scene figcaption span{color:#c3dfd1}
 html[data-erp-theme=night] .erp-concept-inline .eyebrow{color:#b6e4df}
+
+/* Public ERP shell: 24px desktop outer layout/header, 12px mobile viewport gutters.
+   Keep the existing desktop sidebar and independent curriculum/replay assets. */
+.top{padding-inline:24px}
+.layout{max-width:none;padding-inline:24px}
+.top-actions a,.top-actions button,.erp-settings-button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;gap:6px;padding:8px 10px}
+.top-actions a{border:1px solid var(--line);border-radius:11px;text-decoration:none;color:var(--ink)}
+.erp-settings-button{display:none;width:44px;height:44px;flex:none;padding:0}
+.theme-toggle{width:44px;height:44px;padding:0!important}
+.erp-theme-sun{display:none}html[data-erp-theme=night] .erp-theme-moon{display:none}html[data-erp-theme=night] .erp-theme-sun{display:block}
+html[data-erp-theme=night] .top-actions a,html[data-erp-theme=night] .erp-settings-button{background:#1b3d38;color:#eef8f1;border-color:#587568}
+.accordion-heading{margin:0;font:inherit}.chapter-filter-disclosure{margin:10px 0 14px;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--panel,#fffef9)}
+.chapter-filter-disclosure>summary{cursor:pointer;min-height:44px;padding:10px 4px;line-height:24px;font-weight:650}.chapter-filter-disclosure>summary:focus-visible{outline:2px solid #087f82;outline-offset:3px}.chapter-filter-disclosure .filters{margin:6px 0}
+html[data-erp-theme=night] .chapter-filter-disclosure{background:#1b3d38;color:#eef8f1;border-color:#41655c}
+@media(max-width:768px){
+ .top{padding:9px 12px;min-height:62px;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+ .brand{gap:7px}.brand strong{font-size:.92rem}.brand small{font-size:.7rem;line-height:1.55}.erp-settings-button{display:inline-flex;justify-self:end}
+ .top-actions{display:none;grid-column:1/-1;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:2px 0 4px}
+ .top-actions[data-open=true]{display:flex}
+ .layout{display:block;padding:12px 12px calc(88px + env(safe-area-inset-bottom,0px))}.sidebar{display:none}
+ .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#123d40;border-top:1px solid #37655d;padding:5px 5px max(5px,env(safe-area-inset-bottom))}
+ html[data-erp-theme=night] .bottom-nav{background:#123d40;border-color:#37655d}
+ .bottom-nav button{min-width:44px;min-height:48px;display:grid;justify-items:center;align-content:center;gap:4px;padding:6px 2px;font-size:.71rem}
+ .search-bar{grid-template-columns:minmax(0,1fr) 44px;gap:12px}.search-bar>label{grid-column:1/-1}.search-bar input{min-width:0}
+ .search-bar .voice-search-panel{bottom:calc(86px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 110px);padding:14px}
+ html{scroll-padding-top:78px;scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .chapter-section button,.lesson-card{scroll-margin-block:8px}
+}
+/* Night shell and footer use measured readable colors on the existing teal surfaces. */
+html[data-erp-theme=night] .top{background:#1b3d38;color:#eef8f1;border-color:#41655c}
+html[data-erp-theme=night] .top .brand small,html[data-erp-theme=night] footer{color:#b9d1c6}
+html[data-erp-theme=night] .top-actions button{background:#254b43;color:#eef8f1;border-color:#587568}
+html[data-erp-theme=night] footer{border-color:#41655c}
