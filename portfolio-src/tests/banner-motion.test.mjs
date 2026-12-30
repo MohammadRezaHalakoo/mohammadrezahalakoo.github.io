@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
-const root=new URL('../../',import.meta.url);
+const root=new URL('../',import.meta.url);
 const script=readFileSync(new URL('../assets/chronicle-preview.js',root),'utf8');
 test('banner initial HTML has no automatic playback before preference',()=>{
  for(const path of ['../index.html','src/content/home/hero.html']){
