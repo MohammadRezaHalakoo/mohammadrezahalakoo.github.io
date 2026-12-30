@@ -106,3 +106,9 @@ html[data-erp-theme=night] .top{background:#1b3d38;color:#eef8f1;border-color:#4
 html[data-erp-theme=night] .top .brand small,html[data-erp-theme=night] footer{color:#b9d1c6}
 html[data-erp-theme=night] .top-actions button{background:#254b43;color:#eef8f1;border-color:#587568}
 html[data-erp-theme=night] footer{border-color:#41655c}
+
+/* Result navigation action only appears when a meaningful public lesson query exists. */
+.search-bar .erp-all-results{grid-column:1/-1;min-height:44px;justify-self:start;padding:8px 12px;color:#086b60;border-color:#789f93;background:#f3faf6}
+.search-bar .erp-all-results:focus-visible{outline:2px solid #087f82;outline-offset:3px}
+html[data-erp-theme=night] .search-bar .erp-all-results{color:#b5eee0;background:#254b43;border-color:#587568}
+.lesson-hero h1:focus-visible{outline:2px solid var(--teal);outline-offset:4px}

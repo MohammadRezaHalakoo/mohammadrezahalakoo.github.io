@@ -66,6 +66,9 @@ jobs:
       - name: Verify independent ERP learning demo
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/erp-lab-acceptance.mjs
+      - name: Verify standalone public ERP search route
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/erp-search-acceptance.mjs
       - name: ERP inline semantic motion acceptance
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/erp-inline-motion-acceptance.mjs

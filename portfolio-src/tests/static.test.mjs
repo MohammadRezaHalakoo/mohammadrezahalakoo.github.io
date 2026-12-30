@@ -43,8 +43,11 @@ test('public ERP academy contains no private sources or company pointers',()=>{
  const html=readFileSync(join(root,'projects/erp-learning-lab/index.html'),'utf8'),source=readFileSync(join(src,'src/components/GenericErpLab.tsx'),'utf8');
  assert.match(html,/ERP LEARNING ACADEMY · PUBLIC EDITION/);
  assert.match(html,/MohammadReza Halakoo/);
- assert.equal((source.match(/^\[\d+,/gm)||[]).length,61);
- assert.doesNotMatch(html+source,/\bTRUST\b|\bORCA\b|chatgpt\.com\/(?:c\/|library)|chatgpt\.site|libfile_[\w]+|SCM_|MSD_|AtraPahage|ORCA_TEACHER|password|api[_-]?key/i);
+ const curriculum=readFileSync(join(src,'src/components/public-erp-curriculum.ts'),'utf8'),resultPage=readFileSync(join(src,'src/components/ErpSearchResults.tsx'),'utf8');
+ assert.equal((curriculum.match(/^\[\d+,/gm)||[]).length,61);
+ assert.equal(sha((curriculum.match(/^\[\d+,.*$/gm)||[]).join('\n')),'3f7d65b3690c3b227e18216ef92bf1ac6b51e20547a537a09499718862c83870');
+ assert.match(source,/from '\.\/public-erp-curriculum'/);assert.match(resultPage,/from '\.\/public-erp-curriculum'/);
+ assert.doesNotMatch(html+source+curriculum+resultPage,/\bTRUST\b|\bORCA\b|chatgpt\.com\/(?:c\/|library)|chatgpt\.site|libfile_[\w]+|SCM_|MSD_|AtraPahage|ORCA_TEACHER|password|api[_-]?key/i);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
 });
 test('owner-approved original personal brand vector is used without modification',()=>{
@@ -112,4 +115,16 @@ test('standalone portfolio search uses a real staged public route, shared source
  assert.doesNotMatch(readFileSync(join(root,'sitemap.xml'),'utf8'),/\/search\//);
  assert.equal((home.match(/<a\b[^>]*\bhref="/g)||[]).length,75);
  for(const path of html.matchAll(/(?:src|href)="([^"]*portfolio-astro-assets\/[^"]+)"/g))assert.ok(existsSync(resolve(dirname(join(root,'search/index.html')),path[1])),path[1]);
+});
+
+test('ERP standalone results use exactly the same 61 public lessons and exclude confidential data',()=>{
+ const html=readFileSync(join(root,'projects/erp-learning-lab/search/index.html'),'utf8'),result=readFileSync(join(src,'src/components/ErpSearchResults.tsx'),'utf8'),curriculum=readFileSync(join(src,'src/components/public-erp-curriculum.ts'),'utf8'),main=readFileSync(join(src,'src/components/GenericErpLab.tsx'),'utf8');
+ assert.match(html,/name="robots" content="noindex,follow"/);assert.match(html,/name="referrer" content="same-origin"/);
+ assert.match(html,/rel="canonical" href="https:\/\/mohammadrezahalakoo.github.io\/projects\/erp-learning-lab\/search\/"/);
+ assert.match(html,/role="search"/);assert.match(html,/id="erp-results-query"/);
+ assert.match(result,/lessons\.filter\(x=>matches\(x,query\)\)/);assert.match(main,/matches\(x,query\)/);
+ assert.match(result,/#lesson-/);assert.match(main,/location\.assign\(new URL\('search\//);
+ assert.equal(sha((curriculum.match(/^\[\d+,.*$/gm)||[]).join('\n')),'3f7d65b3690c3b227e18216ef92bf1ac6b51e20547a537a09499718862c83870');
+ assert.doesNotMatch(html+result+curriculum,/\bTRUST\b|\bORCA\b|chatgpt\.com\/(?:c\/|library)|chatgpt\.site|libfile_[\w]+|SCM_|MSD_|AtraPahage|ORCA_TEACHER|password|api[_-]?key|fetch\(|XMLHttpRequest|WebSocket/i);
+ assert.doesNotMatch(readFileSync(join(root,'sitemap.xml'),'utf8'),/\/erp-learning-lab\/search\//);
 });
