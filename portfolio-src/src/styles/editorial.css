@@ -246,3 +246,14 @@ astro-island[ssr] .editorial-tab-shell .ant-tabs-nav-operations-hidden{position:
 astro-island[ssr] .editorial-tab-shell .ant-tabs-ink-bar{position:absolute;bottom:0;pointer-events:none}
 @media(min-width:581px){astro-island[ssr] .editorial-tab-shell .ant-tabs-tab+.ant-tabs-tab{margin-inline-start:24px}}
 @media(max-width:580px){astro-island[ssr] .editorial-tab-shell .ant-tabs-nav-list{width:100%;flex:1 1 auto}astro-island[ssr] .editorial-tab-shell .ant-tabs-tab{flex:1 1 0;justify-content:center;min-width:0}astro-island[ssr] .editorial-tab-shell .ant-tabs-tab-btn{justify-content:center}}
+
+/* Portfolio shell spacing contract: exact viewport gutters and comfortable hit targets.
+   The compact glyphs remain unchanged. Other Astro routes and ERP are not affected. */
+.editorial-home{width:100%;max-width:none;padding-inline:24px}
+.editorial-header .editorial-masthead{padding-inline:24px}
+.editorial-header .voice-draft-controls .pill,.editorial-header .voice-mic{width:44px;height:44px;min-width:44px;min-height:44px}
+.editorial-header .voice-control{flex-basis:44px}
+.editorial-header .profile-search .ant-input-affix-wrapper{height:44px;min-height:44px}
+.editorial-footer .navlinks{gap:4px 12px}
+.editorial-footer .navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:4px}
+@media(max-width:620px){.editorial-home,.editorial-header .editorial-masthead{padding-inline:12px}}
