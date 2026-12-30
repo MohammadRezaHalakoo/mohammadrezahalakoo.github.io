@@ -46,6 +46,44 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true,args:['--disable-dev-shm-usage']});
  let passed=0;
  try {
+  // Root first-paint contract: SSR markup must already have the horizontal
+  // search/tabs structure before Ant Design's JS-injected style cache exists.
+  for(const w of [320,360,390,768,1280]){
+   const page=await browser.newPage({viewport:{width:w,height:844}});
+   const read=()=>page.evaluate(()=>{
+    const box=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,display:getComputedStyle(e).display}};
+    return {search:box('.profile-search .ant-input-affix-wrapper'),input:box('.profile-search .ant-input'),prefix:box('.profile-search .ant-input-prefix'),suffix:box('.profile-search .ant-input-suffix'),nav:box('.editorial-tab-shell .ant-tabs-nav'),list:box('.editorial-tab-shell .ant-tabs-nav-list'),tabs:[...document.querySelectorAll('.editorial-tab-shell [role=tab]')].map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}),width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,styles:document.querySelectorAll('style[data-css-hash]').length}
+   });
+   const blocked=route=>route.abort();
+   await page.route('**/*.js*',blocked);
+   await page.goto(homeURL,{waitUntil:'domcontentloaded'});
+   const cold=await read();
+   assert.equal(cold.styles,0,'no dynamic Ant CSS before hydration '+w);
+   await page.unroute('**/*.js*',blocked);
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>document.querySelectorAll('style[data-css-hash]').length>0&&!document.querySelector('.editorial-header astro-island[ssr]')&&!document.querySelector('.editorial-index astro-island[ssr]'),null,{timeout:45000});
+   await page.waitForTimeout(150);
+   const live=await read();
+   assert.ok(live.styles>0,'hydrated Ant CSS exists '+w);
+   // Returning page with delayed scripts: it must stay structurally correct
+   // even if its JS/CSS-in-JS cache is not immediately available.
+   await page.route('**/*.js*',blocked);
+   await page.reload({waitUntil:'domcontentloaded'});
+   const returning=await read();
+   for(const [name,state] of [['cold',cold],['returning',returning],['hydrated',live]]){
+    assert.equal(state.scroll,state.width,w+' '+name+' horizontal overflow');
+    assert.equal(state.search.display,'inline-flex');assert.equal(state.search.h,40);
+    assert.equal(state.nav.display,'flex');assert.equal(state.list.display,'flex');
+    assert.equal(state.tabs.length,6);assert.ok(state.tabs.every(t=>Math.abs(t.y-state.tabs[0].y)<1&&t.h>=44&&t.x>=-1&&t.x+t.w<=w+1));
+    assert.ok(state.nav.h<=(w<=580?70:80),w+' '+name+' nav height');
+    assert.ok(Math.abs((state.prefix.y+state.prefix.h/2)-(state.input.y+state.input.h/2))<1);
+    assert.ok(Math.abs((state.suffix.y+state.suffix.h/2)-(state.input.y+state.input.h/2))<1);
+    assert.ok(Math.abs(state.input.w-live.input.w)<1,w+' '+name+' input shift');
+    assert.ok(Math.abs(state.nav.h-live.nav.h)<1,w+' '+name+' nav shift');
+   }
+   assert.equal(returning.styles,0);await page.close();
+   console.log('PASS first paint cold/returning/hydrated',w);
+  }
   for (const [w,h] of [[360,800],[390,844],[768,1024],[1348,936]]) {
    const page=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});
    const errors=[];page.on('pageerror',e=>errors.push(String(e)));
