@@ -61,7 +61,8 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
    assert.equal(cold.styles,0,'no dynamic Ant CSS before hydration '+w);
    await page.unroute('**/*.js*',blocked);
    await page.reload({waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>document.querySelectorAll('style[data-css-hash]').length>0,null,{timeout:45000});
+   await page.waitForFunction(()=>document.querySelectorAll('style[data-css-hash]').length>0&&!document.querySelector('.editorial-header astro-island[ssr]')&&!document.querySelector('.editorial-index astro-island[ssr]'),null,{timeout:45000});
+   await page.waitForTimeout(150);
    const live=await read();
    assert.ok(live.styles>0,'hydrated Ant CSS exists '+w);
    // Returning page with delayed scripts: it must stay structurally correct
