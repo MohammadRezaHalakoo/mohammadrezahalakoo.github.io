@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Sitemap: https://mohammadrezahalakoo.github.io/sitemap.xml
 Sitemap: https://mohammadrezahalakoo.github.io/ashegh-ai-tool-atlas-/sitemap.xml
+Sitemap: https://mohammadrezahalakoo.github.io/trust-intelligence-academy-pages/sitemap.xml
+Sitemap: https://mohammadrezahalakoo.github.io/ashegh-flow-academy/sitemap.xml

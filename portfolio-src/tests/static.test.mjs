@@ -42,7 +42,7 @@ test('public WER chart is source-pinned, single-value, and reduced-motion safe',
 test('public ERP academy contains no private sources or company pointers',()=>{
  const html=readFileSync(join(root,'projects/erp-learning-lab/index.html'),'utf8'),source=readFileSync(join(src,'src/components/GenericErpLab.tsx'),'utf8');
  assert.match(html,/ERP LEARNING ACADEMY · PUBLIC EDITION/);
- assert.match(html,/MohammadReza Halakoo/);
+ assert.match(html,/محمدرضا هلاکو/);
  const curriculum=readFileSync(join(src,'src/components/public-erp-curriculum.ts'),'utf8'),resultPage=readFileSync(join(src,'src/components/ErpSearchResults.tsx'),'utf8');
  assert.equal((curriculum.match(/^\[\d+,/gm)||[]).length,61);
  assert.equal(sha((curriculum.match(/^\[\d+,.*$/gm)||[]).join('\n')),'3f7d65b3690c3b227e18216ef92bf1ac6b51e20547a537a09499718862c83870');
@@ -127,4 +127,25 @@ test('ERP standalone results use exactly the same 61 public lessons and exclude 
  assert.equal(sha((curriculum.match(/^\[\d+,.*$/gm)||[]).join('\n')),'3f7d65b3690c3b227e18216ef92bf1ac6b51e20547a537a09499718862c83870');
  assert.doesNotMatch(html+result+curriculum,/\bTRUST\b|\bORCA\b|chatgpt\.com\/(?:c\/|library)|chatgpt\.site|libfile_[\w]+|SCM_|MSD_|AtraPahage|ORCA_TEACHER|password|api[_-]?key|fetch\(|XMLHttpRequest|WebSocket/i);
  assert.doesNotMatch(readFileSync(join(root,'sitemap.xml'),'utf8'),/\/erp-learning-lab\/search\//);
+});
+
+test('Persian default public metadata and verified sitemap directives, without fictitious translations',()=>{
+ const robots=readFileSync(join(root,'robots.txt'),'utf8').trim().split('\n');
+ assert.deepEqual(robots,['User-agent: *','Allow: /','Sitemap: https://mohammadrezahalakoo.github.io/sitemap.xml','Sitemap: https://mohammadrezahalakoo.github.io/ashegh-ai-tool-atlas-/sitemap.xml','Sitemap: https://mohammadrezahalakoo.github.io/trust-intelligence-academy-pages/sitemap.xml','Sitemap: https://mohammadrezahalakoo.github.io/ashegh-flow-academy/sitemap.xml']);
+ const expected=[
+  ['erp-learning-lab','آکادمی آموزش ERP | آزمایشگاه یادگیری هلاکو','آموزش مفاهیم ERP در ۱۱ فصل و ۶۱ درس عمومی، بازپخش تعاملی فرایندها، فلش‌کارت و تمرین یادگیری؛ محتوای مستقل با اصطلاحات انگلیسی.'],
+  ['agent-lab','آزمایشگاه مهندسی ایجنت‌ها | Halakoo Agent Lab','سه آزمایش تعاملی و مصنوعی مهندسی ایجنت‌های هوش مصنوعی؛ طراحی جریان کار، RAG و SQL با سناریوهای قابل بررسی و بدون اتصال به مدل واقعی.'],
+  ['mcp-iran-hub','MCP ایران — رجیستری مستند','رجیستری منابع و ابزارهای MCP ایران؛ بررسی مستندات، قابلیت‌ها و وضعیت اعتبارسنجی، بدون ادعای نصب یا اجرای ابزارها.']
+ ];
+ for(const [slug,title,description] of expected){
+  const html=readFileSync(join(root,'projects',slug,'index.html'),'utf8'),head=html.match(/<head>[\s\S]*?<\/head>/)?.[0]||'';
+  assert.equal(head.match(/<title>([^<]+)<\/title>/)?.[1],title);
+  assert.equal(head.match(/<meta name="description" content="([^"]+)"/)?.[1],description);
+  assert.equal((head.match(/<meta name="description"/g)||[]).length,1);
+  assert.equal(head.match(/<link rel="canonical" href="([^"]+)"/)?.[1],'https://mohammadrezahalakoo.github.io/projects/'+slug+'/');
+  assert.match(html,/<html[^>]*lang="fa"/);assert.match(html,/<html[^>]*dir="rtl"/);
+  assert.doesNotMatch(head,/hreflang|noindex|chatgpt\.site|libfile_/i);
+  const search=readFileSync(join(root,'projects',slug,'search','index.html'),'utf8');assert.match(search,/name="robots" content="noindex,follow"/);
+ }
+ const sitemap=readFileSync(join(root,'sitemap.xml'),'utf8');assert.doesNotMatch(sitemap,/\/search\/|chatgpt\.site/);
 });
