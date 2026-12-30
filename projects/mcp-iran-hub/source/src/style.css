@@ -32,3 +32,31 @@
 
 /* Product brand: compact, decorative identity mark. */
 .logo.product-mark{display:block;width:32px;height:32px;flex:none;background:transparent;border-radius:0;box-shadow:none;padding:0}
+
+/* Original evidence-state explanation, not a verification claim or tool execution. */
+.mh-compact-flow{padding:12px;scroll-margin-block-start:92px;display:grid;gap:8px}
+.mh-overview-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mh-overview-title h2{margin:0;font-size:1.04rem}
+.mh-motion-preference{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:.77rem;min-height:44px;padding:4px 8px;white-space:nowrap}
+.mh-motion-preference svg{flex:none}
+.mh-overview-graph{max-width:460px;width:100%;margin-inline:auto}
+.mh-verification-svg{width:100%;height:auto;max-height:88px;display:block}
+.mh-evidence-track,.mh-evidence-run{fill:none;stroke-width:2;stroke-linecap:round;stroke:#9bb6a5}
+.mh-evidence-run{stroke:var(--teal);stroke-dasharray:10 24;opacity:.65}
+.mh-evidence-node{fill:var(--tint);stroke:var(--teal);stroke-width:1.4}
+.mh-evidence-glyph{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.mh-evidence-cursor{fill:none;stroke:var(--teal);stroke-width:1.7;opacity:0}
+.mh-overview-graph[data-running=yes] .mh-evidence-run{animation:mh-evidence-scan 4.8s linear infinite}
+.mh-overview-graph[data-running=yes] .mh-evidence-cursor{animation:mh-evidence-cursor 4.8s ease-in-out infinite}
+@keyframes mh-evidence-scan{to{stroke-dashoffset:136}}
+@keyframes mh-evidence-cursor{0%,100%{opacity:0;transform:translateX(0)}6%,19%{opacity:1;transform:translateX(0)}29%,42%{opacity:1;transform:translateX(-78px)}52%,65%{opacity:1;transform:translateX(-156px)}75%,91%{opacity:1;transform:translateX(-234px)}96%{opacity:0;transform:translateX(-234px)}}
+.mh-evidence-captions{padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;text-align:center;gap:2px;line-height:1.35;font-size:.74rem;font-weight:650;color:var(--ink)}
+.mh-evidence-disclaimer{margin:0;font-size:.79rem;line-height:1.65;color:var(--muted)}
+.mh-manual-evidence{min-width:0;border-top:1px solid var(--line);padding-top:2px}
+.mh-manual-evidence summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--teal);font-weight:680;line-height:1.55}
+.mh-manual-evidence[open] .mh-flow-heading{margin-top:8px}
+.mh-flow-controls button,.mh-flow-nodes button{min-height:44px}
+main,header,footer{padding-inline:24px}
+.sidebar nav button svg{width:20px;height:20px}
+@media(max-width:767px){main,header,footer{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.mh-overview-graph *{animation:none!important}}

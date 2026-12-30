@@ -31,15 +31,16 @@ jobs:
           parent=Path('..')
           generated={x.relative_to(dist) for x in dist.rglob('*') if x.is_file()}
           actual={x.relative_to(parent) for x in parent.rglob('*') if x.is_file() and 'source' not in x.relative_to(parent).parts}
-          # Retain exactly one named previous immutable JS for the old cached
+          # Retain the previous immutable JS and CSS for the old cached
           # index during rolling Pages deployment; no arbitrary stale files.
           retired={Path(k):v for k,v in json.loads(Path('retired-assets.json').read_text()).items()}
           assert not (generated & set(retired))
+          assert len(retired)==2 and {p.suffix for p in retired}=={'.js','.css'}
           assert generated | set(retired) == actual, (generated,retired,actual)
           for rel in generated:
               assert (dist/rel).read_bytes() == (parent/rel).read_bytes(), rel
           for rel,sha in retired.items():
-              assert re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.js',rel.as_posix()),rel
+              assert re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.(?:js|css)',rel.as_posix()),rel
               assert hashlib.sha256((parent/rel).read_bytes()).hexdigest()==sha,rel
               assert rel.as_posix() not in (parent/'index.html').read_text(),rel
           print('exact',len(generated),'generated artifacts;',len(retired),'hash-pinned previous release JS')
@@ -51,6 +52,11 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/mcpqa/node_modules
           MCP_QA_DIR: ${{ runner.temp }}/mcp-guide-qa
         run: CHROME_PATH="$(command -v google-chrome)" node tests/browser.cjs
+      - name: Compact evidence motion and all routes browser gate
+        env:
+          NODE_PATH: ${{ runner.temp }}/mcpqa/node_modules
+          MCP_QA_DIR: ${{ runner.temp }}/mcp-guide-qa
+        run: CHROME_PATH="$(command -v google-chrome)" node tests/compact-flow.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
