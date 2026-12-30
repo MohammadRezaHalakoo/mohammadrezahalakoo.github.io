@@ -29,3 +29,6 @@
   .cards{gap:8px}.cardclick{padding:12px}.cardfoot{padding:8px 11px}.card h3{margin:7px 0 2px}
   .sidebar nav button svg{width:19px;height:19px}.sidebar nav button{min-height:49px}
 }
+
+/* Product brand: compact, decorative identity mark. */
+.logo.product-mark{display:block;width:32px;height:32px;flex:none;background:transparent;border-radius:0;box-shadow:none;padding:0}

@@ -26,6 +26,9 @@ for(const page of pages){
  html=html.replace(assetPattern,(_,asset)=>{referenced.add(asset);return '../'.repeat(depth)+asset});
  writeOrVerify(page,Buffer.from(html));
 }
+// Stage ERP product brand from canonical Astro public assets.
+const erpBrand="projects/erp-learning-lab/brand-mark.svg";
+writeOrVerify(erpBrand,readFileSync(join(dist,erpBrand)));
 // Follow relative static-module chunk imports from hydrated islands; do not stage unrelated outputs.
 const chunkPattern=/["'`](?:\.\/|\/portfolio-astro-assets\/)([A-Za-z0-9._-]+\.js)["'`]/g;
 const pending=[...referenced];

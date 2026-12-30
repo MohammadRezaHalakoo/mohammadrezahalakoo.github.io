@@ -36,3 +36,6 @@ html[data-erp-theme=night] body{color:#eaf6ef;background:#122e2b}html[data-erp-t
 html[data-erp-theme=night] .search-bar .voice-mic{background:#254b43;color:#b5eee0;border-color:#587568}html[data-erp-theme=night] .search-bar .voice-search-panel{background:#1b3d38;color:#eef8f1;border-color:#64877a}html[data-erp-theme=night] .search-bar .voice-language select{background:#254b43;color:#eef8f1;border-color:#6a8b7d}html[data-erp-theme=night] .search-bar .voice-primary{background:#a2e3d3;color:#123d40;border-color:#a2e3d3}html[data-erp-theme=night] .search-bar .voice-search-panel [role=alert]{color:#ffc1bf}html[data-erp-theme=night] .search-bar .voice-recording span{background:#ff9b98}
 @media(max-width:720px){.search-bar{grid-template-columns:minmax(0,1fr) 44px;gap:12px}.search-bar>label{grid-column:1/-1}.search-bar .voice-search-panel{bottom:calc(86px + env(safe-area-inset-bottom));max-height:calc(100dvh - 110px);padding:14px}}
 html[data-erp-theme=night] .search-bar{background:#1b3d38;color:#eef8f1;border-color:#41655c}
+
+/* Product brand: distinct educational identity, not company logo. */
+.brand img.product-mark{display:block;width:32px;height:32px;flex:none;padding:0;background:transparent;border:0;border-radius:0}
