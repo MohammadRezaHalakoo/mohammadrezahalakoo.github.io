@@ -70,3 +70,11 @@ main,.topbar{padding-inline:24px}.topnav button svg,.bottom button svg{width:20p
 @media(max-width:767px){.home-evidence-svg{max-height:70px}.hero-visual{gap:6px}.home-evidence-caption{font-size:.72rem}}
 /* Tablet first-paint invariant: font fallback in filter labels must not size the search row. */
 @media(min-width:521px) and (max-width:820px){.catalog-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.catalog-voice-row{width:100%}.searchfield{max-width:none}}
+
+/* Keep the default search row geometry; explicit route action appears only for an entered query. */
+.catalog-voice-row:has(.agent-all-results){flex-wrap:wrap}
+.catalog-voice-row .agent-all-results{min-height:44px;min-width:44px;flex:0 0 auto;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent-ink);font:inherit;font-weight:650}
+.catalog-voice-row .agent-all-results:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main h1:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* Do not shrink the active input to 69px on a 320px phone. */
+@media(max-width:520px){.catalog-voice-row:has(.agent-all-results){display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px}.catalog-voice-row .agent-all-results{grid-column:1/-1;justify-self:start}}
