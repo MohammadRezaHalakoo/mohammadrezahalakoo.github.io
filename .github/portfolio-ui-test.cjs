@@ -86,6 +86,19 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
    assert.equal(returning.styles,0);await page.close();
    console.log('PASS first paint cold/returning/hydrated',w);
   }
+  // Negative fixture for the observed 621px hydration handoff: remove only the
+  // Ant runtime sheets after the island is hydrated, not the static source CSS.
+  for(const lang of ['en','fa'])for(const theme of ['dark','light']){
+   const p=await browser.newPage({viewport:{width:621,height:900},reducedMotion:'reduce'});const errors=[];p.on('pageerror',e=>errors.push(String(e)));await openHome(p);await locale(p,lang);
+   if(await p.evaluate(()=>document.body.dataset.theme==='light'?'light':'dark')!==theme)await p.locator('#theme').click();
+   await p.waitForFunction(()=>document.querySelectorAll('style[data-css-hash]').length>0&&!document.querySelector('.editorial-header astro-island[ssr]'));
+   const measure=()=>p.evaluate(()=>{const input=document.querySelector('.editorial-header .profile-search .ant-input-affix-wrapper'),mic=document.querySelector('.editorial-header .voice-mic'),group=document.querySelector('.editorial-header .profile-search-group'),i=input.getBoundingClientRect(),m=mic.getBoundingClientRect(),g=group.getBoundingClientRect(),rtl=document.documentElement.dir==='rtl';return {gap:rtl?i.left-m.right:m.left-i.right,inputH:i.height,micH:m.height,groupH:g.height,inputDisplay:getComputedStyle(input).display,scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth,lang:document.documentElement.lang,theme:document.body.dataset.theme==='light'?'light':'dark'}});
+   function check(g){assert.equal(g.lang,lang);assert.equal(g.theme,theme);assert.ok(Math.abs(g.gap-12)<0.1,'signed search-mic gap '+JSON.stringify(g));assert.equal(g.inputH,44);assert.equal(g.micH,44);assert.equal(g.groupH,44);assert.equal(g.inputDisplay,'inline-flex');assert.equal(g.scroll,g.width);}
+   check(await measure());
+   const absent=await p.evaluate(()=>{const sheets=[...document.querySelectorAll('style[data-css-hash]')].map(e=>e.sheet).filter(Boolean);for(const sheet of sheets)sheet.disabled=true;return {count:sheets.length,all:sheets.every(s=>s.disabled),hydrated:!document.querySelector('.editorial-header astro-island[ssr]')}});
+   assert.ok(absent.count>0&&absent.all&&absent.hydrated);
+   const degraded=await measure();check(degraded);console.log('PASS hydrated search with disabled Ant runtime CSS',lang,theme,JSON.stringify(degraded));assert.deepEqual(errors,[]);await p.close();
+  }
   // Explicit owner tablet breakpoint: both shells in both locales and themes.
   for(const w of [767,768,769]){
    const p=await browser.newPage({viewport:{width:w,height:900},reducedMotion:'reduce'});const errors=[];p.on('pageerror',e=>errors.push(String(e)));await openHome(p);
