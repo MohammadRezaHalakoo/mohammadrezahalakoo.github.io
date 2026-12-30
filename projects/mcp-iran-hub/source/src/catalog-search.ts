@@ -1,0 +1,11 @@
+import catalogue from './catalogue.json' with {type:'json'};
+export type Kind='MCP'|'Skill'|'Plugin'|'Guardrail'|'API';export type Item={id:string,name:string,en:string,kind:Kind,desc:string,category:string,version:string,license:string,price:string,permission:string,tag:string,icon:string,source:string,evidence:string,pricingDetail:string};
+export const items=catalogue as Item[];
+export const kinds=['همه','MCP','Skill','Plugin','Guardrail','API'];export const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s]+/g,' ').trim();
+export const categories=['همه','داده و پژوهش','توسعه','امنیت','کسب‌وکار','زیرساخت','رسانه'];
+export const boundedQuery=(q:string)=>q.trim().slice(0,160);
+export const validKind=(v:string|null)=>v&&kinds.includes(v)?v:'همه';
+export const validCategory=(v:string|null)=>v&&categories.includes(v)?v:'همه';
+export const matchingItems=(query:string,kind:string,category:string,free:boolean)=>items.filter(i=>(kind==='همه'||i.kind===kind)&&(category==='همه'||i.category===category)&&(!free||i.price.startsWith('رایگان'))&&normalize([i.name,i.en,i.kind,i.desc,i.tag,i.category].join(' ')).includes(normalize(query)));
+export const itemHash=(hash:string)=>items.find(i=>hash==='#item-'+i.id);
+export const searchParams=(query:string,kind:string,category:string,free:boolean,mode:'A'|'B',view:'home'|'discover',lang:'fa'|'en'='fa',theme:'light'|'dark'='light')=>new URLSearchParams({q:boundedQuery(query),kind:validKind(kind),category:validCategory(category),free:free?'1':'0',mode,view,lang,theme});

@@ -60,3 +60,13 @@ main,header,footer{padding-inline:24px}
 .sidebar nav button svg{width:20px;height:20px}
 @media(max-width:767px){main,header,footer{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){.mh-overview-graph *{animation:none!important}}
+
+/* Preserve original SSR search geometry and make the actual input target 44px. */
+.catalog-voice-row .searchbox{padding-block:3px}.catalog-voice-row .searchbox input{min-height:44px}
+.catalog-voice-row:has(.mcp-all-results){flex-wrap:wrap}
+.catalog-voice-row .mcp-all-results{min-height:44px;min-width:44px;flex:0 0 auto;padding:8px 12px;border:1px solid #8eaaa0;border-radius:8px;background:#fff;color:#075b50;font:inherit;font-weight:650}
+@media(max-width:600px){.catalog-voice-row:has(.mcp-all-results){display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px}.catalog-voice-row .mcp-all-results{grid-column:1/-1;justify-self:start}}
+
+/* A 44px clear target lives beside the results action, not inside the narrow input. */
+.catalog-voice-row .mcp-clear-query{display:grid;place-items:center;min-height:44px;min-width:44px;width:44px;padding:0;border:1px solid #8eaaa0;border-radius:8px;background:#fff;color:#075b50;font:inherit;font-size:23px}
+@media(max-width:600px){.catalog-voice-row:has(.mcp-clear-query){display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px}.catalog-voice-row .mcp-all-results{grid-column:1;grid-row:2}.catalog-voice-row .mcp-clear-query{grid-column:2;grid-row:2}}
