@@ -19,6 +19,9 @@ export function initControls(): void {
     if(localeButton){const label=locale==='fa'?'EN — تغییر زبان به انگلیسی':'فا — Switch to Persian';localeButton.setAttribute('aria-label',label);localeButton.setAttribute('title',label);const text=localeButton.querySelector('span');if(text)text.textContent=locale==='fa'?'EN':'فا';}
     document.title=titles[locale];
   };
+  const params=new URLSearchParams(location.search);
+  const initialLocale=params.get('lang');if(initialLocale==='en'||initialLocale==='fa')setLocale(initialLocale);
+  const initialTheme=params.get('theme');if(initialTheme==='dark'||initialTheme==='light'){document.body.dataset.theme=initialTheme;themeButton.setAttribute('aria-pressed',String(initialTheme==='light'));}
   en?.addEventListener('click',()=>setLocale('en'));
   fa?.addEventListener('click',()=>setLocale('fa'));
   localeButton?.addEventListener('click',()=>setLocale(root.lang==='fa'?'en':'fa'));

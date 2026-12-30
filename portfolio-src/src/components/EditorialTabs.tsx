@@ -5,6 +5,7 @@ import type {TabsProps} from 'antd';
 type Panel={key:string;en:string;fa:string;html:string};
 type Props={panels:Panel[]};
 import {icons} from './portfolioNav';
+import {collectSearch,resultTab} from './portfolio-search';
 function Glyph({name}:{name:string}){
  return <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{(icons[name]||[]).map((d,i)=><path key={i} d={d}/>)}</svg>;
 }
@@ -15,7 +16,7 @@ export default function EditorialTabs({panels}:Props){
  const [light,setLight]=useState(false);
  useEffect(()=>{
   const sync=()=>{setFa(document.documentElement.lang==='fa');setLight(document.body.dataset.theme==='light');};
-  const go=()=>{let id=decodeURIComponent(location.hash.slice(1)); if(links[id]){setActive(links[id]); requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'})));}};
+  const go=()=>{let id:string;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}const targetTab=resultTab(id);if(targetTab){setActive(targetTab);requestAnimationFrame(()=>requestAnimationFrame(()=>{collectSearch(document,true);const target=document.querySelector<HTMLElement>('[data-search-key='+JSON.stringify(id)+']');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'auto'})}else document.getElementById(targetTab)?.scrollIntoView({block:'start'})}));return}if(links[id]){setActive(links[id]); requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'})));}};
   const observer=new MutationObserver(sync);observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});observer.observe(document.body,{attributes:true,attributeFilter:['data-theme']});
   sync();go();
   const href=(event:MouseEvent)=>{const a=(event.target as Element)?.closest('a[href^="#"]');const id=a?.getAttribute('href')?.slice(1);if(id&&links[id]){event.preventDefault();history.pushState(null,'','#'+id);go();}};

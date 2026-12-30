@@ -46,6 +46,9 @@ jobs:
         env:
           PORTFOLIO_EDITORIAL_QA_DIR: ${{ runner.temp }}/portfolio-editorial-qa
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/editorial-acceptance.mjs
+      - name: Verify standalone public Portfolio search route
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/portfolio-search-acceptance.mjs
       - name: Verify actual local TinyASR recognition and privacy
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/voice-acceptance.mjs

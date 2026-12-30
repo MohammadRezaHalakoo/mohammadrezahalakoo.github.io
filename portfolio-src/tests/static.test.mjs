@@ -96,3 +96,20 @@ test('every compact Work card carries a verified project brand or original resea
  assert.equal(sha(readFileSync(join(root,'assets/work-11-persian-asr-research.svg'))),'7ea10b56a8b395dc795e9fe80344c1cdc679b745a9afef82ce7b9a19ab256d80');
  assert.equal(sha(readFileSync(join(root,'assets/work-12-enterprise-ai-research.svg'))),'5c93426b9faaa1e317fd889909aed72108152d47ad4bd7c195c661f13280bbc1');
 });
+
+test('standalone portfolio search uses a real staged public route, shared source, and noindex query results',()=>{
+ const html=readFileSync(join(root,'search/index.html'),'utf8'),home=readFileSync(join(root,'index.html'),'utf8'),engine=readFileSync(join(src,'src/components/portfolio-search.ts'),'utf8'),results=readFileSync(join(src,'src/components/PortfolioSearchResults.tsx'),'utf8'),suggestions=readFileSync(join(src,'src/components/ProfileSearch.tsx'),'utf8');
+ assert.match(html,/name="robots" content="noindex,follow"/);
+ assert.match(html,/name="referrer" content="same-origin"/);
+ assert.match(html,/rel="canonical" href="https:\/\/mohammadrezahalakoo.github.io\/search\/"/);
+ assert.match(html,/role="search"/);assert.match(html,/id="results-query"/);
+ assert.match(html,/PortfolioSearchResults/);assert.match(results,/new URL\('\.\.\/index\.html',location.href\)/);
+ assert.match(results,/template\.innerHTML=await response\.text\(\)/);
+ assert.match(results,/collectSearch\(template\.content\)/);
+ assert.match(suggestions,/rankSearch\(items,query\)\.slice\(0,8\)/);assert.match(results,/rankSearch\(items,query\)/);
+ assert.match(engine,/slice\(0,160\)/);assert.match(results,/redirect:'error'/);
+ assert.doesNotMatch(results,/dangerouslySetInnerHTML|localStorage|api[_-]?key|tinyasr|navigator\.mediaDevices/i);
+ assert.doesNotMatch(readFileSync(join(root,'sitemap.xml'),'utf8'),/\/search\//);
+ assert.equal((home.match(/<a\b[^>]*\bhref="/g)||[]).length,75);
+ for(const path of html.matchAll(/(?:src|href)="([^"]*portfolio-astro-assets\/[^"]+)"/g))assert.ok(existsSync(resolve(dirname(join(root,'search/index.html')),path[1])),path[1]);
+});

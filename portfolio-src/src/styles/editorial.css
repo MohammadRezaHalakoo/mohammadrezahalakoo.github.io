@@ -264,3 +264,7 @@ astro-island[ssr] .editorial-tab-shell .ant-tabs-ink-bar{position:absolute;botto
 
 /* Keep focused footer actions above the fixed mobile tab safe area. */
 @media (max-width:767px){html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.editorial-footer a{scroll-margin-block-end:8px}}
+
+/* Explicit route action complements existing keyboard suggestions, without changing header geometry. */
+.editorial-header .search-all-results{width:100%;min-height:44px;margin-block:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--cyan);background:var(--bg);text-align:start;font-weight:650}
+.editorial-header .search-all-results:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
