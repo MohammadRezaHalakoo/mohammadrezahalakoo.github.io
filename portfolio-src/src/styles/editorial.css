@@ -204,3 +204,25 @@ body[data-theme=light] .editorial-home .research-metric .research-metric-source:
 .portfolio-guide-mobile-flow button:not(.guide-action){background:var(--panel);color:var(--text);border:1px solid var(--ed-rule,#334844)}
 .portfolio-guide-mobile-flow button.guide-accent:not(.guide-action){color:var(--ed-accent,var(--cyan))}
 .portfolio-guide-mobile-flow button.guide-muted:not(.guide-action){color:var(--muted)}
+
+/* Structural styles required by the server-rendered Ant Design islands.
+   Ant's runtime CSS arrives at hydration; the same layout must already exist
+   at first paint. Restrict to Portfolio's actual input and tabs. */
+.editorial-header .profile-search .ant-input-affix-wrapper{display:inline-flex;align-items:center;min-width:0;box-sizing:border-box;line-height:24px}
+.editorial-header .profile-search .ant-input-prefix,.editorial-header .profile-search .ant-input-suffix{display:flex;align-items:center;flex:none;height:24px;min-width:0}
+.editorial-header .profile-search .ant-input-prefix{margin-inline-end:4px}
+.editorial-header .profile-search .ant-input-suffix{margin-inline-start:4px}
+.editorial-header .profile-search .ant-input{display:block;flex:1 1 0;width:0;height:24px;padding:0;line-height:24px}
+.editorial-header .profile-search .ant-input-clear-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;padding:0;margin:0!important;border:0;background:transparent;color:var(--muted)}
+.editorial-header .profile-search .ant-input-clear-icon .anticon{display:inline-flex;align-items:center;justify-content:center}
+.editorial-header .profile-search .ant-input-clear-icon svg{width:12px;height:12px}
+.editorial-header .profile-search .ant-input-clear-icon-hidden{visibility:hidden;pointer-events:none}
+.editorial-tab-shell .ant-tabs-nav{display:flex;align-items:stretch}
+.editorial-tab-shell .ant-tabs-nav-wrap{display:flex;flex:auto;min-width:0;position:relative;overflow:hidden}
+.editorial-tab-shell .ant-tabs-nav-list{display:flex;position:relative;flex:none;align-items:stretch}
+.editorial-tab-shell .ant-tabs-tab{display:flex;flex:none;align-items:center;position:relative;box-sizing:border-box}
+.editorial-tab-shell .ant-tabs-tab-btn{display:flex;align-items:center;min-height:44px}
+.editorial-tab-shell .ant-tabs-nav-operations-hidden{position:absolute;visibility:hidden;pointer-events:none}
+.editorial-tab-shell .ant-tabs-ink-bar{position:absolute;bottom:0;pointer-events:none}
+@media(min-width:581px){.editorial-tab-shell .ant-tabs-tab+.ant-tabs-tab{margin-inline-start:24px}}
+@media(max-width:580px){.editorial-tab-shell .ant-tabs-nav-list{width:100%;flex:1 1 auto}.editorial-tab-shell .ant-tabs-tab{flex:1 1 0;justify-content:center;min-width:0}.editorial-tab-shell .ant-tabs-tab-btn{justify-content:center}}
