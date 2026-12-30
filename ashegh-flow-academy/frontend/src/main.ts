@@ -57,13 +57,27 @@ setupSiteGuide();
 import {setupMobileQuickNav} from './mobileQuickNav';
 setupMobileQuickNav();
 
-// Mount only in the existing chapter-search workspace; abort on navigation away.
+// Keep chapter search compact and stop the optional mic when its disclosure closes.
+// Cached older HTML lacks the disclosure; its previous route-level lifecycle remains valid.
 const voiceHost=document.getElementById('af-search-voice');
+const chapterDisclosure=document.querySelector<HTMLDetailsElement>('#af-chapter-disclosure');
+const chapterSearchVisible=()=>!!learning&&!learning.hidden&&(!chapterDisclosure||chapterDisclosure.open)&&!document.body.classList.contains('study-focus');
 let voiceUnmount:(()=>void)|undefined,voicePending=false;
 async function syncChapterVoice(){
  if(!learning||!voiceHost)return;
- if(learning.hidden){voiceUnmount?.();voiceUnmount=undefined;return}
+ if(learning.hidden||document.body.classList.contains('study-focus')){if(chapterDisclosure?.open)chapterDisclosure.open=false}
+ if(!chapterSearchVisible()){voiceUnmount?.();voiceUnmount=undefined;return}
  if(voiceUnmount||voicePending)return;voicePending=true;
- try{const component=await import('./mountChapterVoice');if(!learning.hidden)voiceUnmount=component.mount(voiceHost)}catch{ /* Existing typed search remains available. */ }finally{voicePending=false}
+ try{const component=await import('./mountChapterVoice');if(chapterSearchVisible())voiceUnmount=component.mount(voiceHost)}catch{ /* Existing typed search remains available. */ }finally{voicePending=false}
 }
-if(learning&&voiceHost){new MutationObserver(syncChapterVoice).observe(learning,{attributes:true,attributeFilter:['hidden']});void syncChapterVoice()}
+if(learning&&voiceHost){
+ new MutationObserver(syncChapterVoice).observe(learning,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(syncChapterVoice).observe(document.body,{attributes:true,attributeFilter:['class']});
+ chapterDisclosure?.addEventListener('toggle',()=>void syncChapterVoice());
+ document.getElementById('chapters')?.addEventListener('click',e=>{
+  if(!chapterDisclosure?.open||!(e.target instanceof Element)||!e.target.closest('[data-ch]'))return;
+  chapterDisclosure.open=false;void syncChapterVoice();
+  requestAnimationFrame(()=>document.getElementById('workspace')?.focus({preventScroll:true}));
+ });
+ void syncChapterVoice();
+}

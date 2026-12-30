@@ -175,22 +175,27 @@ i && (new MutationObserver(o).observe(i, {
 		]
 	}), l();
 }();
-var s = document.getElementById("af-search-voice"), c, l = !1;
-async function u() {
+var s = document.getElementById("af-search-voice"), c = document.querySelector("#af-chapter-disclosure"), l = () => !!i && !i.hidden && (!c || c.open) && !document.body.classList.contains("study-focus"), u, d = !1;
+async function f() {
 	if (i && s) {
-		if (i.hidden) c?.(), c = void 0;
-		else if (!(c || l)) {
-			l = !0;
+		if ((i.hidden || document.body.classList.contains("study-focus")) && c?.open && (c.open = !1), !l()) u?.(), u = void 0;
+		else if (!(u || d)) {
+			d = !0;
 			try {
 				let e = await import("./chunks/mountChapterVoice-BFeyVcip.js");
-				i.hidden || (c = e.mount(s));
+				l() && (u = e.mount(s));
 			} catch {} finally {
-				l = !1;
+				d = !1;
 			}
 		}
 	}
 }
-i && s && (new MutationObserver(u).observe(i, {
+i && s && (new MutationObserver(f).observe(i, {
 	attributes: !0,
 	attributeFilter: ["hidden"]
-}), u());
+}), new MutationObserver(f).observe(document.body, {
+	attributes: !0,
+	attributeFilter: ["class"]
+}), c?.addEventListener("toggle", () => void f()), document.getElementById("chapters")?.addEventListener("click", (e) => {
+	c?.open && e.target instanceof Element && e.target.closest("[data-ch]") && (c.open = !1, f(), requestAnimationFrame(() => document.getElementById("workspace")?.focus({ preventScroll: !0 })));
+}), f());
