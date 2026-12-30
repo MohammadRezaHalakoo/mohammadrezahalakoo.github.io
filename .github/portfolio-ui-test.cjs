@@ -86,12 +86,12 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
    console.log('PASS first paint cold/returning/hydrated',w);
   }
   for (const [w,h] of [[360,800],[390,844],[768,1024],[1348,936]]) {
-   const page=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'no-preference'});
+   const page=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});
    const errors=[];page.on('pageerror',e=>errors.push(String(e)));
    await openHome(page);
    await page.waitForLoadState('load');
    for(const lang of ['en','fa']){
-    await page.evaluate(()=>localStorage.removeItem('halakoo-portfolio-motion')); // independent locale baseline, persistence tested separately below
+    await page.evaluate(()=>localStorage.setItem('halakoo-portfolio-motion','play')); // explicit banner opt-in; system still disables transitions for unchanged layout assertions
     await openHome(page);await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.paused&&v.currentTime>0&&v.autoplay},null,{timeout:8000});
     await locale(page,lang);
     const m=await page.evaluate(()=>{const b=(s)=>{const a=document.querySelector(s),r=a.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};return {w:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,dir:document.documentElement.dir,heading:b('h1'),role:b('.role'),cta:b('.cta'),video:b('video'),pause:b('#chronicle-toggle'),headerIcons:[...document.querySelectorAll('.social-icon')].map(e=>{let r=e.getBoundingClientRect();return {w:r.width,left:r.left,right:r.right}}),paused:document.querySelector('video').paused,focusable:!document.querySelector('#chronicle-toggle').hidden,hrefs:[...document.querySelectorAll('a[href^="#"]')].every(a=>!!document.querySelector(a.getAttribute('href'))),h1s:document.querySelectorAll('h1').length,links:document.querySelectorAll('a[href]').length,objectFit:getComputedStyle(document.querySelector('video')).objectFit,proof:b('.proof-strip'),work:b('#work'),proofTargets:[...document.querySelectorAll('.proof-link')].map(e=>({href:e.getAttribute('href'),height:e.getBoundingClientRect().height})),caseCards:[...document.querySelectorAll('.case-study')].map(e=>e.getBoundingClientRect().width),published:document.querySelectorAll('.paper-published').length};});
@@ -178,6 +178,13 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
   // reduced-motion initial state, opt-in and explicit pause on full reload.
   for(const w of [320,360,390,768,1280]){
    for(const lang of ['en','fa']){
+    const d=await browser.newPage({viewport:{width:w,height:900},reducedMotion:'no-preference'});
+    const defaultErrors=[];d.on('pageerror',e=>defaultErrors.push(String(e)));
+    await openHome(d);await locale(d,lang);
+    await d.waitForFunction(()=>{const v=document.querySelector('#chronicle-video');return !v.paused&&v.currentTime>0&&v.autoplay&&v.loop&&!v.controls;},null,{timeout:8000});
+    assert.equal(await d.evaluate(()=>localStorage.getItem('halakoo-portfolio-motion')),null);
+    assert.deepEqual(defaultErrors,[]);await d.close();
+    console.log('PASS native no-preference default banner loop',w,lang);
     const p=await browser.newPage({viewport:{width:w,height:900},reducedMotion:'reduce'});
     const errors=[];p.on('pageerror',e=>errors.push(String(e)));
     await openHome(p);await locale(p,lang);
