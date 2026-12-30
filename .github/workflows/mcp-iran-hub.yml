@@ -31,18 +31,19 @@ jobs:
           parent=Path('..')
           generated={x.relative_to(dist) for x in dist.rglob('*') if x.is_file()}
           actual={x.relative_to(parent) for x in parent.rglob('*') if x.is_file() and 'source' not in x.relative_to(parent).parts}
-          # Retain the previous immutable JS and CSS for the old cached
-          # index during rolling Pages deployment; no arbitrary stale files.
+          # Retain both exact prior immutable JS/CSS generations for cached
+          # indexes during rolling Pages deployment; no arbitrary stale files.
           retired={Path(k):v for k,v in json.loads(Path('retired-assets.json').read_text()).items()}
           assert not (generated & set(retired))
-          assert len(retired)==2 and {p.suffix for p in retired}=={'.js','.css'}
+          assert set(retired)=={Path('assets/index-Dexoa7gZ.js'),Path('assets/index-BCSsX9LK.css'),Path('assets/index-B5tHL94H.js'),Path('assets/index-BYgDBoeU.css')}
+          assert len(retired)==4 and sum(p.suffix=='.js' for p in retired)==2 and sum(p.suffix=='.css' for p in retired)==2
           assert generated | set(retired) == actual, (generated,retired,actual)
           for rel in generated:
               assert (dist/rel).read_bytes() == (parent/rel).read_bytes(), rel
           for rel,sha in retired.items():
               assert re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.(?:js|css)',rel.as_posix()),rel
               assert hashlib.sha256((parent/rel).read_bytes()).hexdigest()==sha,rel
-              assert rel.as_posix() not in (parent/'index.html').read_text(),rel
+              assert all(rel.as_posix() not in (parent/page).read_text() for page in ['index.html','search/index.html']),rel
           print('exact',len(generated),'generated artifacts;',len(retired),'hash-pinned previous release JS')
           PY
       - name: Install pinned browser QA dependency
@@ -57,6 +58,10 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/mcpqa/node_modules
           MCP_QA_DIR: ${{ runner.temp }}/mcp-guide-qa
         run: CHROME_PATH="$(command -v google-chrome)" node tests/compact-flow.cjs
+      - name: Standalone public catalogue results browser gate
+        env:
+          NODE_PATH: ${{ runner.temp }}/mcpqa/node_modules
+        run: CHROME_PATH="$(command -v google-chrome)" node tests/search.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
