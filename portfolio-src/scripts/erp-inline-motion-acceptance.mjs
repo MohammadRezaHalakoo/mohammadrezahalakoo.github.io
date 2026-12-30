@@ -1,0 +1,28 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+const base='http://127.0.0.1:18589',server=spawn('python',['-m','http.server','18589','--bind','127.0.0.1','--directory','..'],{stdio:'ignore'});await new Promise(r=>setTimeout(r,500));
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true,args:['--disable-dev-shm-usage']});
+const nav=(p,n)=>p.locator('.side-nav,.bottom-nav').getByRole('button',{name:n,exact:true}).filter({visible:true});
+const rows=[];
+try{for(const width of [320,360,390,768,1280]){for(const lang of ['fa','en']){
+ const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});const errors=[],requests=[];p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>!r.url().startsWith(base)&&requests.push(r.url()));
+ await p.goto(base+'/projects/erp-learning-lab/');await p.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+ if(lang==='en')await p.getByRole('button',{name:'English',exact:true}).click();
+ await nav(p,lang==='fa'?'موشن':'Motion Tour').click();
+ const section=p.locator('.compact-erp-tour'),scenes=section.locator('.erp-inline-scene'),toggle=section.locator('.erp-motion-toggle');await section.scrollIntoViewIfNeeded();
+ assert.equal(await scenes.count(),2);assert.equal(await toggle.count(),1);assert.equal(await p.locator('.erp-manual-tour').evaluate(e=>e.open),false);assert.equal(await p.locator('.tour-grid button').count(),0);
+ assert.match(await scenes.nth(0).locator('figcaption').innerText(),/۵ \+ ۴ − ۳ = ۶|5 \+ 4 − 3 = 6/);assert.match(await scenes.nth(1).locator('figcaption').innerText(),/۸ − ۲ = ۶|8 − 2 = 6/);
+ await scenes.nth(0).scrollIntoViewIfNeeded();await p.waitForFunction(()=>document.querySelector('[data-scene="erp-7"]').dataset.running==='yes');
+ const stock=scenes.nth(0).locator('.inbound');assert.equal(await stock.evaluate(e=>getComputedStyle(e).animationName),'erp-stock-in');await p.waitForTimeout(1000);
+ const start=await stock.evaluate(e=>getComputedStyle(e).transform);await p.waitForTimeout(400);const end=await stock.evaluate(e=>getComputedStyle(e).transform);assert.notEqual(start,end);
+ await scenes.nth(1).scrollIntoViewIfNeeded();await p.waitForFunction(()=>document.querySelector('[data-scene="erp-12"]').dataset.running==='yes');assert.equal(await scenes.nth(1).locator('.inline-clock-hand').evaluate(e=>getComputedStyle(e).animationName),'erp-clock');
+ await toggle.focus();await p.keyboard.press('Enter');assert.equal(await toggle.getAttribute('aria-pressed'),'true');assert.equal(await stock.evaluate(e=>getComputedStyle(e).animationName),'none');
+ await p.reload();await p.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));if(lang==='en')await p.getByRole('button',{name:'English',exact:true}).click();await nav(p,lang==='fa'?'موشن':'Motion Tour').click();await p.waitForFunction(()=>document.querySelector('.erp-motion-toggle').getAttribute('aria-pressed')==='true');
+ await toggle.click();await p.emulateMedia({reducedMotion:'reduce'});assert.equal(await stock.evaluate(e=>getComputedStyle(e).animationName),'none');await p.emulateMedia({reducedMotion:'no-preference'});
+ await p.locator('.erp-manual-tour summary').click();await p.locator('.tour-grid button').first().waitFor({state:'visible'});assert.equal(await p.locator('.tour-grid button').count(),11);assert.equal(await stock.evaluate(e=>getComputedStyle(e).animationName),'none');await p.locator('.erp-manual-tour summary').click();await p.locator('.tour-grid').waitFor({state:'detached'});
+ if(width<=720){await p.setViewportSize({width,height:360});await p.locator('footer').scrollIntoViewIfNeeded();await p.waitForFunction(()=>document.querySelector('[data-scene="erp-7"]').dataset.running==='no');assert.equal(await stock.evaluate(e=>getComputedStyle(e).animationName),'none');await p.setViewportSize({width,height:900})}await section.scrollIntoViewIfNeeded();const size=await section.boundingBox();assert(size.height<600);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+ if([390,1280].includes(width)){await p.addScriptTag({path:'node_modules/axe-core/axe.min.js'});const issues=await p.evaluate(async()=> (await axe.run(document.querySelector('.compact-erp-tour'))).violations.map(v=>v.id));assert.deepEqual(issues,[]);await section.screenshot({path:'../erp-inline-'+width+'-'+lang+'.png'});await p.getByRole('button',{name:lang==='fa'?'تغییر روشن/تیره':'Toggle light/dark'}).click();const darkIssues=await p.evaluate(async()=> (await axe.run(document.querySelector('.compact-erp-tour'))).violations.map(v=>v.id));assert.deepEqual(darkIssues,[]);await section.screenshot({path:'../erp-inline-'+width+'-'+lang+'-dark.png'});await p.getByRole('button',{name:lang==='fa'?'تغییر روشن/تیره':'Toggle light/dark'}).click()}
+ await scenes.nth(0).locator('button').click();assert.equal(await p.locator('.public-replay').getAttribute('data-story'),'erp-7');await p.getByRole('button',{name:lang==='fa'?'آموزش':'Learn',exact:true}).click();assert.equal(await p.locator('.erp-concept-inline .erp-inline-scene').count(),1);assert.equal(await p.locator('.erp-map-disclosure').evaluate(e=>e.open),false);await p.locator('.erp-map-disclosure summary').click();assert(await p.locator('.erp-map-disclosure .learning-map').isVisible());
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);rows.push({width,lang,status:'PASS',height:Math.round(size.height),animatedStock:[start,end],manualMaps:11});await p.close();console.log(rows.at(-1))
+ }}}finally{await browser.close();server.kill()}

@@ -39,3 +39,37 @@ html[data-erp-theme=night] .search-bar{background:#1b3d38;color:#eef8f1;border-c
 
 /* Product brand: distinct educational identity, not company logo. */
 .brand img.product-mark{display:block;width:32px;height:32px;flex:none;padding:0;background:transparent;border:0;border-radius:0}
+
+/* Context-specific semantic visual examples; manual replay is a separate learning mode. */
+.erp-concept-inline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
+.erp-inline-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.compact-erp-tour>header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.compact-erp-tour>header h2{margin:0}
+.erp-inline-scene{margin:0;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;display:grid;gap:5px}
+.erp-inline-art{display:block;width:100%;height:auto;max-height:110px;--scene-fill:#e0e9ed;--scene-stock:#148078;--scene-ink:#172846;--scene-loss:#ab575f;color:var(--scene-ink)}
+.erp-inline-scene figcaption{display:grid;gap:3px;font-size:.86rem;line-height:1.55}.erp-inline-scene figcaption span{color:var(--muted)}
+.erp-motion-toggle,.inline-replay-link{min-height:44px;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;padding:5px 10px!important;text-align:start!important}
+.inline-replay-link{justify-self:start;min-width:0}.erp-motion-toggle svg{flex:none}
+.erp-map-disclosure,.erp-manual-tour{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:8px}
+.erp-map-disclosure summary,.erp-manual-tour summary{cursor:pointer;min-height:44px;display:list-item;padding:10px;font-weight:650}
+.erp-manual-tour .tour-grid{margin-top:8px}
+.inline-shell{fill:var(--scene-fill);stroke:#59878b;stroke-width:1.2}.inline-line,.inline-track,.inline-clock-ring{stroke:#648b90;stroke-width:1.5;fill:none;stroke-dasharray:3 4}.inline-arrow{fill:none;stroke:#398b8a;stroke-width:2}
+.inline-stock,.inline-hour,.inline-receipt{fill:var(--scene-stock)}.inline-token{fill:#c48642;opacity:0}.inline-label,.inline-number{fill:var(--scene-ink);font-weight:700;font-size:12px}.inline-number{font-size:15px}
+.inline-receipt{opacity:0}.inline-receipt.receipt-0{opacity:1}.lost-hour{fill:var(--scene-loss)}.inline-clock-hand{stroke:var(--scene-stock);stroke-width:3;stroke-linecap:round;transform-origin:42px 38px}
+.erp-inline-scene[data-running=yes] .inbound{animation:erp-stock-in 4.8s ease-in-out infinite}.erp-inline-scene[data-running=yes] .outbound{animation:erp-stock-out 4.8s ease-in-out infinite}
+.erp-inline-scene[data-running=yes] .inline-receipt{animation:erp-stock-adjust 4.8s ease-in-out infinite}.erp-inline-scene[data-running=yes] .receipt-0{animation-name:erp-stock-adjust-retained}
+.erp-inline-scene[data-running=yes] .lost-hour{animation:erp-capacity-loss 4.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.erp-inline-scene[data-running=yes] .inline-clock-hand{animation:erp-clock 4.8s ease-in-out infinite}
+@keyframes erp-stock-in{0%,100%,56%{opacity:0;transform:translateX(0)}12%{opacity:1;transform:translateX(0)}38%{opacity:1;transform:translateX(65px)}45%{opacity:0;transform:translateX(65px)}}
+@keyframes erp-stock-out{0%,54%,100%{opacity:0;transform:translateX(0)}59%{opacity:1;transform:translateX(0)}83%{opacity:1;transform:translateX(47px)}90%{opacity:0;transform:translateX(47px)}}
+@keyframes erp-stock-adjust{0%,32%,78%,100%{opacity:0}43%,65%{opacity:1}}
+@keyframes erp-stock-adjust-retained{0%,32%{opacity:0}43%,90%{opacity:1}100%{opacity:0}}
+@keyframes erp-capacity-loss{0%,100%{transform:translateY(0);fill:var(--scene-stock)}35%,82%{transform:translateY(9px);fill:var(--scene-loss)}}
+@keyframes erp-clock{0%,100%{transform:rotate(0)}35%,82%{transform:rotate(90deg)}}
+html[data-erp-theme=night] .erp-inline-art{--scene-fill:#254b47;--scene-stock:#6fdfc9;--scene-ink:#e7f6f0;--scene-loss:#ed9ca0}
+@media(max-width:720px){.erp-concept-inline,.erp-inline-grid{grid-template-columns:minmax(0,1fr)}.erp-inline-art{max-height:96px}}
+@media(prefers-reduced-motion:reduce){.erp-inline-scene *{animation:none!important}}
+
+.compact-erp-tour,.erp-inline-scene,.erp-concept-inline{scroll-margin-block-start:100px}
+html[data-erp-theme=night] .erp-inline-scene{border-color:#41655c}
+html[data-erp-theme=night] .erp-inline-scene figcaption span{color:#c3dfd1}
+html[data-erp-theme=night] .erp-concept-inline .eyebrow{color:#b6e4df}
