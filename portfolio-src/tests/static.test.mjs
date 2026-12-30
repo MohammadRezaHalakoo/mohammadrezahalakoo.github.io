@@ -81,3 +81,18 @@ test('TinyASR versioned public assets match every actual byte and reconstruct or
  const script=readFileSync(join(src,'src/components/voice.worker.ts'),'utf8');
  assert.match(script,/MODEL_REASSEMBLY_INTEGRITY_FAILED/);assert.match(script,/ASSET_INTEGRITY_FAILED/);
 });
+
+test('every compact Work card carries a verified project brand or original research emblem',()=>{
+ const work=readFileSync(join(src,'src/content/home/work.html'),'utf8'),html=readFileSync(join(root,'index.html'),'utf8');
+ const expected=['work-04-ashegh-atlas.svg','work-13-erp-learning-lab.svg','work-05-halakoo-ai-academy.svg','work-06-ashegh-flow-academy.svg','work-09-agent-lab.svg','work-10-mcp-iran-hub.svg','work-11-persian-asr-research.svg','work-12-enterprise-ai-research.svg','work-08-speech-lab.svg','work-06-ashegh-flow-academy.svg'];
+ const marks=[...work.matchAll(/<span class="work-logo" aria-hidden="true"><img src="assets\/([^"]+)" alt="" width="32" height="32" data-work-mark="([^"]+)"><\/span>/g)];
+ assert.deepEqual(marks.map(m=>m[1]),expected);assert.equal(marks.filter(m=>m[2]==='project-brand').length,7);assert.equal(marks.filter(m=>m[2]==='research-emblem').length,2);assert.equal(marks.filter(m=>m[2]==='research-brand').length,1);
+ for(const file of expected){assert(existsSync(join(root,'assets',file)));assert(html.includes('assets/'+file));const svg=readFileSync(join(root,'assets',file),'utf8');assert(!/<script|(?:href|src)="https?:/i.test(svg),file)}
+ for(const [copy,source,hash] of [
+ ['work-09-agent-lab.svg','projects/agent-lab/brand-mark.svg','89043c95dd565afb83a6926170ad9bdd3c24c8b40f6b4183eb8a3b16e9c86b64'],
+ ['work-10-mcp-iran-hub.svg','projects/mcp-iran-hub/brand-mark.svg','c316b30cf0ccda1d8e874a6ffd3d3c2520b754bd76d4ba0df6b3fe37f089b3aa'],
+ ['work-13-erp-learning-lab.svg','projects/erp-learning-lab/brand-mark.svg','99a3e687fc29b59ab18cb61324cdc616da764ed2c2cac1e45029e62712e13b89'],
+ ['work-06-ashegh-flow-academy.svg','ashegh-flow-academy/assets/brand-flow.svg','c339e678b41b7cad698362c6cef26b95e8d27e43633b9be098540207bc50dd07']]){assert.equal(sha(readFileSync(join(root,'assets',copy))),hash);assert.equal(sha(readFileSync(join(root,source))),hash)}
+ assert.equal(sha(readFileSync(join(root,'assets/work-11-persian-asr-research.svg'))),'7ea10b56a8b395dc795e9fe80344c1cdc679b745a9afef82ce7b9a19ab256d80');
+ assert.equal(sha(readFileSync(join(root,'assets/work-12-enterprise-ai-research.svg'))),'5c93426b9faaa1e317fd889909aed72108152d47ad4bd7c195c661f13280bbc1');
+});
