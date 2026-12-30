@@ -15,7 +15,7 @@ for (let n of [
 		let a = [...r.childNodes];
 		r.replaceChildren(i);
 		try {
-			(n === "risk-lab" ? await import("./chunks/mountRisk-Cghhlgha.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-B_iNJ1to.js") : await import("./chunks/mountTwoSided-D1iW5YiD.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
+			(n === "risk-lab" ? await import("./chunks/mountRisk-DBxFoiKe.js") : n === "prompt-lab" ? await import("./chunks/mountPrompt-B_iNJ1to.js") : await import("./chunks/mountTwoSided-D1iW5YiD.js")).mount(r), r.dataset.reactMounted = "true", e.add(n);
 		} catch (e) {
 			r.replaceChildren(...a);
 			let t = document.createElement("p");
@@ -76,7 +76,7 @@ i && (new MutationObserver(o).observe(i, {
 	attributes: !0,
 	attributeFilter: ["hidden"]
 }), o()), window.AFMotionMount = async (e, t, n, r, i) => {
-	let a = await import("./chunks/mountMotion-CQ2cqzrg.js");
+	let a = await import("./chunks/mountMotion-Ula4vFV8.js");
 	return !i() || !e.isConnected || e.closest("[hidden]") ? () => {} : a.mount(e, t, n, r);
 }, function() {
 	let e = document.documentElement.lang === "en" ? "en" : "fa", t = document.createElement("div");

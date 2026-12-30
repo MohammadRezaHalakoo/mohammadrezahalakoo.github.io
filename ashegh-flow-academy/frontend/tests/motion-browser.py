@@ -17,7 +17,9 @@ def go(page,c):
 def seek(page,n):
  s=page.locator('.motion-slider input');s.fill(str(n));page.wait_for_function(f"document.querySelector('.motion-progress progress')?.value==={n}")
 def lab(page,c,i):
- if (c,i) in {(3,2),(1,1),(7,0),(7,1),(7,2),(11,0)}:
+ if (c,i) in {(4,1),(5,1),(6,1)}:
+  page.locator(f'.causal-replay[data-causal-stage="{c}:{i}"]').wait_for()
+ if (c,i) in {(3,2),(1,1),(7,0),(7,1),(7,2),(11,0),(4,1),(5,1),(6,1)}:
   page.locator(".bos-replay").wait_for()
   detail=page.locator(".bos-original")
   if detail.get_attribute("open") is None:detail.locator(":scope > summary").click()
