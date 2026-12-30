@@ -73,7 +73,7 @@ html[lang=en] .editorial-home .proof-arrow{font-size:0;display:block;width:9px;h
 html[lang=en] .editorial-home .proof-arrow:after{content:"";position:absolute;inset:auto 0 0 auto;width:10px;height:2px;background:currentColor;transform:rotate(-45deg);transform-origin:right center}
 html[lang=fa] .editorial-header .editorial-masthead{direction:rtl}
 @media(max-width:580px){.editorial-header .editorial-masthead{grid-template-columns:minmax(0,1fr) auto;gap:6px;min-height:62px}.editorial-header .editorial-masthead > .mark{white-space:nowrap;display:flex;justify-self:start;margin:0}.editorial-header .editorial-masthead > .controls{justify-self:end;gap:4px}.editorial-header .mark small{display:none}.editorial-home .editorial-intro h1{font-size:clamp(31px,8.5vw,47px);overflow-wrap:anywhere}.editorial-tab-shell .ant-tabs-nav{position:fixed;inset:auto 0 0;z-index:20;box-shadow:0 -4px 16px #0002;padding-inline:12px;border-top:1px solid var(--ed-rule)}.editorial-home{padding-bottom:61px}}
-@media(max-width:580px){
+@media(max-width:767px){
  .editorial-tab-shell .ant-tabs-nav{padding-inline:4px}
  .editorial-tab-shell .ant-tabs-nav-list{width:100%;justify-content:space-between}
  .editorial-tab-shell .ant-tabs-tab{margin-inline:0!important;min-height:53px;padding:5px 1px;flex:1;justify-content:center;min-width:0}
@@ -215,10 +215,10 @@ body[data-theme=light] .editorial-home .research-metric .research-metric-source:
 .editorial-home .editorial-panel #work .work-directory > .work-entry{grid-column:span 1;grid-row:auto;border:1px solid var(--ed-rule);padding:14px;min-width:0}
 @media(max-width:580px){.editorial-home .editorial-panel #work .work-directory > .work-entry{padding:11px}}
 
-@media(max-width:580px){.editorial-home{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.editorial-tab-shell .ant-tabs-nav{padding-bottom:env(safe-area-inset-bottom,0px)}}
+@media(max-width:767px){.editorial-home{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.editorial-tab-shell .ant-tabs-nav{padding-bottom:env(safe-area-inset-bottom,0px)}}
 
 /* Portfolio-only mobile launcher: normal flow, dialog above bottom tabs. ERP guide retains its original placement. */
-@media(max-width:580px){.portfolio-guide-mobile-flow .portfolio-guide{position:relative!important;inset:auto!important;margin-block:8px 14px;max-width:100%;display:flex;justify-content:flex-end;z-index:25}.portfolio-guide-mobile-flow .portfolio-guide>button{min-height:44px}.portfolio-guide-mobile-flow .portfolio-guide-panel{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));inset-inline-end:12px;width:min(26rem,calc(100vw - 24px));height:min(34rem,calc(100dvh - 128px));z-index:60}}
+@media(max-width:767px){.portfolio-guide-mobile-flow .portfolio-guide{position:relative!important;inset:auto!important;margin-block:8px 14px;max-width:100%;display:flex;justify-content:flex-end;z-index:25}.portfolio-guide-mobile-flow .portfolio-guide>button{min-height:44px}.portfolio-guide-mobile-flow .portfolio-guide-panel{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));inset-inline-end:12px;width:min(26rem,calc(100vw - 24px));height:min(34rem,calc(100dvh - 128px));z-index:60}}
 /* Explicit neutral button surface for the Portfolio guide (no UA ButtonFace leakage). */
 .portfolio-guide-mobile-flow button:not(.guide-action){background:var(--panel);color:var(--text);border:1px solid var(--ed-rule,#334844)}
 .portfolio-guide-mobile-flow button.guide-accent:not(.guide-action){color:var(--ed-accent,var(--cyan))}
@@ -244,8 +244,8 @@ astro-island[ssr] .editorial-tab-shell .ant-tabs-tab{display:flex;flex:none;alig
 astro-island[ssr] .editorial-tab-shell .ant-tabs-tab-btn{display:flex;align-items:center;min-height:44px}
 astro-island[ssr] .editorial-tab-shell .ant-tabs-nav-operations-hidden{position:absolute;visibility:hidden;pointer-events:none}
 astro-island[ssr] .editorial-tab-shell .ant-tabs-ink-bar{position:absolute;bottom:0;pointer-events:none}
-@media(min-width:581px){astro-island[ssr] .editorial-tab-shell .ant-tabs-tab+.ant-tabs-tab{margin-inline-start:24px}}
-@media(max-width:580px){astro-island[ssr] .editorial-tab-shell .ant-tabs-nav-list{width:100%;flex:1 1 auto}astro-island[ssr] .editorial-tab-shell .ant-tabs-tab{flex:1 1 0;justify-content:center;min-width:0}astro-island[ssr] .editorial-tab-shell .ant-tabs-tab-btn{justify-content:center}}
+@media(min-width:768px){astro-island[ssr] .editorial-tab-shell .ant-tabs-tab+.ant-tabs-tab{margin-inline-start:24px}}
+@media(max-width:767px){astro-island[ssr] .editorial-tab-shell .ant-tabs-nav-list{width:100%;flex:1 1 auto}astro-island[ssr] .editorial-tab-shell .ant-tabs-tab{flex:1 1 0;justify-content:center;min-width:0}astro-island[ssr] .editorial-tab-shell .ant-tabs-tab-btn{justify-content:center}}
 
 /* Portfolio shell spacing contract: exact viewport gutters and comfortable hit targets.
    The compact glyphs remain unchanged. Other Astro routes and ERP are not affected. */
@@ -257,3 +257,7 @@ astro-island[ssr] .editorial-tab-shell .ant-tabs-ink-bar{position:absolute;botto
 .editorial-footer .navlinks{gap:4px 12px}
 .editorial-footer .navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:4px}
 @media(max-width:620px){.editorial-home,.editorial-header .editorial-masthead{padding-inline:12px}}
+
+/* Keep the existing six compact, fully visible bottom tabs at intermediate mobile widths.
+   At 620/621 RTL the previous desktop Ant tab list clipped Learning beyond the edge. */
+@media (min-width:581px) and (max-width:767px){.editorial-tab-shell .ant-tabs-nav{position:fixed;inset:auto 0 0;z-index:20;box-shadow:0 -4px 16px #0002;border-top:1px solid var(--ed-rule)}}

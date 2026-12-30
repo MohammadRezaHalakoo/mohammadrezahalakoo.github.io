@@ -48,7 +48,7 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
  try {
   // Root first-paint contract: SSR markup must already have the horizontal
   // search/tabs structure before Ant Design's JS-injected style cache exists.
-  for(const w of [320,360,390,768,1280]){
+  for(const w of [320,360,390,620,621,767,768,1280]){
    const page=await browser.newPage({viewport:{width:w,height:844}});
    const read=()=>page.evaluate(()=>{
     const box=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,display:getComputedStyle(e).display}};
@@ -76,7 +76,7 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
     assert.equal(state.search.display,'inline-flex');assert.equal(state.search.h,44);
     assert.equal(state.nav.display,'flex');assert.equal(state.list.display,'flex');
     assert.equal(state.tabs.length,6);assert.ok(state.tabs.every(t=>Math.abs(t.y-state.tabs[0].y)<1&&t.h>=44&&t.x>=-1&&t.x+t.w<=w+1));
-    assert.ok(state.nav.h<=(w<=580?70:80),w+' '+name+' nav height');
+    assert.ok(state.nav.h<=(w<=767?70:80),w+' '+name+' nav height');
     assert.ok(Math.abs((state.prefix.y+state.prefix.h/2)-(state.input.y+state.input.h/2))<1);
     assert.ok(Math.abs((state.suffix.y+state.suffix.h/2)-(state.input.y+state.input.h/2))<1);
     assert.ok(Math.abs(state.input.w-live.input.w)<1,w+' '+name+' input shift');
