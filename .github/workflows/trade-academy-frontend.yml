@@ -30,8 +30,8 @@ jobs:
           node tests/motion-core.mjs
       - name: Verify generated public assets reproducible
         run: |
-          git diff --exit-code -- ashegh-flow-academy/index.html ashegh-flow-academy/index.en.html ashegh-flow-academy/app.en.js ashegh-flow-academy/studio.en.js ashegh-flow-academy/frontend-assets ashegh-flow-academy/frontend-assets-en
-          test -z "$(git status --porcelain --untracked-files=all -- ashegh-flow-academy/frontend-assets ashegh-flow-academy/frontend-assets-en)"
+          git diff --exit-code -- ashegh-flow-academy/index.html ashegh-flow-academy/index.en.html ashegh-flow-academy/app.en.js ashegh-flow-academy/studio.en.js ashegh-flow-academy/frontend-assets ashegh-flow-academy/frontend-assets-en ashegh-flow-academy/search
+          test -z "$(git status --porcelain --untracked-files=all -- ashegh-flow-academy/frontend-assets ashegh-flow-academy/frontend-assets-en ashegh-flow-academy/search)"
       - name: Archive frozen public-only baseline
         run: |
           git fetch --depth 1 origin 4adb706769e76f7e31994952e2a7eab951652df6
@@ -49,6 +49,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/af-axe" --no-audit --no-fund --ignore-scripts axe-core@4.14.1
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-axe/node_modules/axe-core/axe.min.js" AF_VOICE_QA_OUT="$RUNNER_TEMP/af-voice-preview" "$RUNNER_TEMP/af-browser/bin/python" tests/chapter-voice-browser.py
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-axe/node_modules/axe-core/axe.min.js" AF_DISCLOSURE_QA_OUT="$RUNNER_TEMP/af-disclosure-preview" "$RUNNER_TEMP/af-browser/bin/python" tests/chapter-disclosure-browser.py
+          AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-axe/node_modules/axe-core/axe.min.js" AF_SEARCH_QA_OUT="$RUNNER_TEMP/af-search-preview" "$RUNNER_TEMP/af-browser/bin/python" tests/standalone-search-browser.py
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-axe/node_modules/axe-core/axe.min.js" AF_BOS_QA_OUT="$RUNNER_TEMP/af-bos-preview" "$RUNNER_TEMP/af-browser/bin/python" tests/bos-replay-preview.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -63,6 +64,7 @@ jobs:
             ${{ runner.temp }}/af-bos-preview/
             ${{ runner.temp }}/af-voice-preview/
             ${{ runner.temp }}/af-disclosure-preview/
+            ${{ runner.temp }}/af-search-preview/
           if-no-files-found: ignore
 
   compact-evidence-preview:

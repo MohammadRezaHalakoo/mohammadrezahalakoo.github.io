@@ -18,10 +18,11 @@
     "vite": "8.4.5"
   },
   "scripts": {
-    "build": "npm run build:fa && npm run build:en",
+    "build": "npm run build:fa && npm run build:en && npm run build:search",
     "typecheck": "node scripts/sync-common-voice.mjs && tsc --noEmit",
     "build:client": "node scripts/sync-common-voice.mjs && vite build",
     "build:fa": "node scripts/sync-common-voice.mjs && tsc --noEmit && vite build && vite build --config vite.prerender.config.ts && node .prerender/prerender.js",
-    "build:en": "node scripts/sync-common-voice.mjs && node i18n/generate.mjs && tsc -p tsconfig.english.json && vite build --config vite.english.config.ts && vite build --config vite.english.prerender.config.ts && node .prerender-en/prerender.js"
+    "build:en": "node scripts/sync-common-voice.mjs && node i18n/generate.mjs && tsc -p tsconfig.english.json && vite build --config vite.english.config.ts && vite build --config vite.english.prerender.config.ts && node .prerender-en/prerender.js",
+    "build:search": "vite build --config vite.search.config.ts && vite build --config vite.search.prerender.config.ts && node .search-prerender/search-prerender.js"
   }
 }

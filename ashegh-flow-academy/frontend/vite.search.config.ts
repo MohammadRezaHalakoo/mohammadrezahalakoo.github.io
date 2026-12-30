@@ -1,0 +1,2 @@
+import {defineConfig} from 'vite';
+export default defineConfig({define:{'process.env.NODE_ENV':JSON.stringify('production')},base:'./',build:{outDir:'../search/assets',emptyOutDir:true,lib:{entry:{results:'src/search.tsx',bridge:'src/search-route.ts'},formats:['es'],fileName:(_format,name)=>name+'.js'},minify:true,cssCodeSplit:true,rollupOptions:{output:{chunkFileNames:'chunks/[name]-[hash].js',assetFileNames:'[name][extname]'}}}});
