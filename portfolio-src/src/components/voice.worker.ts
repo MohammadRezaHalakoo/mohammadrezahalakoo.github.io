@@ -30,7 +30,25 @@ async function modelFile(emit:Emit){
  return await new Response(joined.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 function call(m:Record<string,unknown>,expect:string,transfer:Transferable[]=[]){return new Promise<{events:Record<string,unknown>[]}>((resolve,reject)=>{if(!engine){reject(Error('ENGINE_UNAVAILABLE'));return}const events:Record<string,unknown>[]=[];const timeout=setTimeout(()=>reject(Error('ASR_TIMEOUT')),150000);function finish(err?:Error){clearTimeout(timeout);if(err)reject(err);else resolve({events})}engine.onerror=()=>finish(Error('ENGINE_ERROR'));engine.onmessage=e=>{const p=e.data;events.push(p);if(p.type==='error')finish(Error(String(p.text)));else if(p.type===expect)finish()};engine.postMessage(m,transfer)})}
-scope.onmessage=async e=>{
+
+async function initialize(emit:Emit){if(!ready){emit({type:'loading'});const [wasm,vad,model,runtime]=await Promise.all([file('tinyasr.wasm',emit),file('silero_vad.onnx.gz',emit,true),modelFile(emit),file('runtime.js',emit)]);emit({type:'initializing'});const url=URL.createObjectURL(new Blob([runtime],{type:'text/javascript'}));engine=new Worker(url);try{await call({type:'init',wasm,vad,threads:1},'ready',[wasm,vad]);await call({type:'model',file:'en-fa.tzf',buf:model},'loaded',[model]);ready=true;}finally{URL.revokeObjectURL(url)}}}
+type Live={id:number|string,emit:Emit,words:{text:string,join?:boolean}[],partial:{text:string,join?:boolean}[],samples:number,pending:boolean,stopping:boolean};
+let live:Live|null=null;
+const wordsText=(ws:{text:string,join?:boolean}[])=>ws.map((w,i)=>(i&&!w.join?' ':'')+w.text).join('').trim();
+function fatal(s:Live,error:unknown){if(live!==s)return;live=null;busy=false;engine?.terminate();engine=null;ready=false;s.emit({type:'error',message:String(error).slice(0,200)});}
+function streamEvent(s:Live,p:any){if(live!==s)return;if(p.type==='error'){fatal(s,p.text);return;}
+ if(p.type==='events'){for(const v of p.ev??[]){if(v.type==='commit'){s.words.push(...(v.words??[]));s.partial=[]}else if(v.type==='replace'){s.words=v.words??[];s.partial=[]}else if(v.type==='partial'){s.partial=[...(v.open??[]),...(v.tail??[])]}}s.emit({type:'interim',text:wordsText([...s.words,...s.partial]),committed:wordsText(s.words)});if(s.pending){s.pending=false;s.emit({type:'audio-ack'})}}
+ else if(p.type==='stopped'&&s.stopping){live=null;busy=false;s.emit({type:'complete',text:wordsText(s.words)})}}
+scope.onmessage=async(e)=>{const p=e.data??{};if(!['prepare','start','audio','stop'].includes(p.type)){if(live){p.audio?.fill?.(0);scope.postMessage({type:'error',message:'ASR_BUSY',requestId:p.requestId});return;}return legacy(e)}
+ const id=p.requestId; if(typeof id!=='string'&&typeof id!=='number')return;
+ const emit:Emit=x=>scope.postMessage({...x,requestId:id});
+ if(p.type==='prepare'){if(busy){emit({type:'error',message:'ASR_BUSY'});return}busy=true;try{await initialize(emit);emit({type:'prepared'})}catch(err){engine?.terminate();engine=null;ready=false;emit({type:'error',message:String(err).slice(0,200)})}finally{busy=false}return}
+ if(p.type==='start'){if(busy||!ready||!engine||!['fa','en'].includes(p.language)){emit({type:'error',message:'NOT_READY_OR_BUSY'});return}busy=true;const s:Live={id,emit,words:[],partial:[],samples:0,pending:false,stopping:false};live=s;engine.onmessage=e=>streamEvent(s,e.data);engine.onerror=()=>fatal(s,'ENGINE_ERROR');engine.onmessageerror=()=>fatal(s,'ENGINE_MESSAGE_ERROR');engine.postMessage({type:'start',file:'en-fa.tzf',lang:p.language});emit({type:'started'});return}
+ const s=live;if(!s||s.id!==id){p.audio?.fill?.(0);emit({type:'error',message:'STALE_STREAM'});return}
+ if(p.type==='audio'){const pcm=p.audio;if(s.pending||s.stopping||!(pcm instanceof Float32Array)||pcm.length<1||pcm.length>3200||s.samples+pcm.length>16000*120){pcm?.fill?.(0);fatal(s,'INVALID_OR_BACKPRESSURED_AUDIO');return}s.pending=true;s.samples+=pcm.length;engine!.postMessage({type:'audio',x:pcm},[pcm.buffer]);return}
+ if(p.type==='stop'){if(s.pending||s.stopping){fatal(s,'STOP_WHILE_PENDING');return}s.stopping=true;engine!.postMessage({type:'stop'})}
+};
+const legacy=async (e:MessageEvent)=>{
  const {audio,language,requestId}=e.data??{};
  const id=typeof requestId==='number'||typeof requestId==='string'?requestId:null;
  const emit:Emit=x=>scope.postMessage({...x,requestId:id});
@@ -38,7 +56,7 @@ scope.onmessage=async e=>{
  if(!(audio instanceof Float32Array)||audio.length<1600||audio.length>16000*8||!['fa','en'].includes(language)){if(audio instanceof Float32Array&&audio.byteLength)audio.fill(0);emit({type:'error',message:'INVALID_LOCAL_AUDIO'});return}
  busy=true;
  try{
-  if(!ready){emit({type:'loading'});const [wasm,vad,model,runtime]=await Promise.all([file('tinyasr.wasm',emit),file('silero_vad.onnx.gz',emit,true),modelFile(emit),file('runtime.js',emit)]);emit({type:'initializing'});const url=URL.createObjectURL(new Blob([runtime],{type:'text/javascript'}));engine=new Worker(url);try{await call({type:'init',wasm,vad,threads:1},'ready',[wasm,vad]);await call({type:'model',file:'en-fa.tzf',buf:model},'loaded',[model]);ready=true;}finally{URL.revokeObjectURL(url)}}
+  await initialize(emit);
   emit({type:'transcribing'});const reply=await call({type:'file',file:'en-fa.tzf',lang:language,x:audio},'filedone',[audio.buffer]);const words:string[]=[];for(const x of reply.events)if(x.type==='events'&&Array.isArray(x.ev))for(const y of x.ev)if(y.type==='commit'&&Array.isArray(y.words))for(const word of y.words)if(typeof word.text==='string')words.push(word.text);emit({type:'complete',text:words.join(' ').trim()});
  }catch(err){engine?.terminate();engine=null;ready=false;emit({type:'error',message:err instanceof Error?err.message.slice(0,200):'ASR_RUNTIME_UNAVAILABLE'})}
  finally{if(audio.byteLength)audio.fill(0);busy=false}
