@@ -19,7 +19,7 @@
   },
   "scripts": {
     "typecheck": "node scripts/sync-common-voice.mjs && tsc --noEmit",
-    "build": "node scripts/sync-common-voice.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/sync-common-voice.mjs && tsc --noEmit && vite build && vite build --ssr src/prerender.tsx && node scripts/prerender.mjs",
     "test": "node --test tests/*.test.mjs"
   }
 }
