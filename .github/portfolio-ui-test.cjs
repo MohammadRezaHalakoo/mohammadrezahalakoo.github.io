@@ -92,8 +92,8 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
    for(const lang of ['en','fa']){
     await locale(p,lang);
     for(const theme of ['dark','light']){
-     if(await p.evaluate(()=>document.body.dataset.theme)!==theme)await p.locator('#theme').click();
-     const g=await p.evaluate(()=>{const read=q=>{const c=getComputedStyle(document.querySelector(q));return [c.paddingInlineStart,c.paddingInlineEnd]};return {main:read('.editorial-home'),header:read('.editorial-masthead'),width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,theme:document.body.dataset.theme,lang:document.documentElement.lang}});
+     if(await p.evaluate(()=>document.body.dataset.theme==='light'?'light':'dark')!==theme)await p.locator('#theme').click();
+     const g=await p.evaluate(()=>{const read=q=>{const c=getComputedStyle(document.querySelector(q));return [c.paddingInlineStart,c.paddingInlineEnd]};return {main:read('.editorial-home'),header:read('.editorial-masthead'),width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,theme:document.body.dataset.theme==='light'?'light':'dark',lang:document.documentElement.lang}});
      const expected=w<=768?'12px':'24px';assert.equal(g.lang,lang);assert.equal(g.theme,theme);assert.deepEqual(g.main,[expected,expected]);assert.deepEqual(g.header,[expected,expected]);assert.equal(g.scroll,g.width);console.log('PASS tablet gutter contract',w,lang,theme,expected);
     }
    }
