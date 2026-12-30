@@ -123,4 +123,16 @@ html[lang=fa] #project-lab .card h3{font-family:Tahoma,Arial,sans-serif;letter-s
 /* Mobile and tablet gutters use the owner-approved 12px through 768px; desktop stays 24px. */
 @media (min-width:621px) and (max-width:768px){.editorial-home.editorial-home,.editorial-header[data-header-variant="B-reference"] .editorial-masthead{padding-inline:12px}}
 </style>
+<style id="portfolio-search-structure-contract">
+/* Portfolio search flex geometry is structural, not dependent on Ant runtime CSS arrival or Astro's ssr marker. */
+.editorial-header .profile-search .ant-input-affix-wrapper{display:inline-flex;align-items:center;min-width:0;box-sizing:border-box;line-height:24px}
+.editorial-header .profile-search .ant-input-prefix,.editorial-header .profile-search .ant-input-suffix{display:flex;align-items:center;flex:none;height:24px;min-width:0}
+.editorial-header .profile-search .ant-input-prefix{margin-inline-end:4px}
+.editorial-header .profile-search .ant-input-suffix{margin-inline-start:4px}
+.editorial-header .profile-search .ant-input{display:block;flex:1 1 0;width:0;height:24px;padding:0;line-height:24px}
+.editorial-header .profile-search .ant-input-clear-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;padding:0;margin:0!important;border:0;background:transparent;color:var(--muted)}
+.editorial-header .profile-search .ant-input-clear-icon .anticon{display:inline-flex;align-items:center;justify-content:center}
+.editorial-header .profile-search .ant-input-clear-icon svg{width:12px;height:12px}
+.editorial-header .profile-search .ant-input-clear-icon-hidden{visibility:hidden;pointer-events:none}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://mohammadrezahalakoo.github.io/#profile","url":"https://mohammadrezahalakoo.github.io/","mainEntity":{"@type":"Person","@id":"https://mohammadrezahalakoo.github.io/#person","name":"MohammadReza Halakoo","alternateName":"محمدرضا هلاکو","jobTitle":"AI R&D Engineer","url":"https://mohammadrezahalakoo.github.io/","sameAs":["https://www.linkedin.com/in/mohammadreza-halakoo/","https://github.com/MohammadRezaHalakoo","https://huggingface.co/MohammadReza-Halakoo"]}}</script>
