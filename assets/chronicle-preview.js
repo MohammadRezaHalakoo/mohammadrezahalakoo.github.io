@@ -6,8 +6,23 @@
   const en = document.querySelector('#chronicle-label-en');
   const fa = document.querySelector('#chronicle-label-fa');
   const icon = button.querySelector('.chronicle-icon');
-  // New document = play by default. Never persist a previous visit's pause.
-  let userPaused = false, autoPending = false, recoveryUsed = false;
+  const preferenceKey = 'halakoo-portfolio-motion';
+  const systemMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let savedChoice = null;
+  try { const saved = localStorage.getItem(preferenceKey); if (saved === 'play' || saved === 'pause') savedChoice = saved; } catch {}
+  let userPaused = savedChoice === 'pause' || (savedChoice === null && systemMotion.matches);
+  let autoPending = false, recoveryUsed = false;
+  function setChoice(choice) {
+    savedChoice = choice;
+    try { localStorage.setItem(preferenceKey, choice); } catch {}
+  }
+  systemMotion.addEventListener('change', () => {
+    if (savedChoice !== null) return;
+    userPaused = systemMotion.matches;
+    video.autoplay = !userPaused;
+    if (userPaused) video.pause(); else requestPlay();
+    sync();
+  });
   function sync() {
     const playing = !video.paused && !video.ended;
     button.setAttribute('aria-pressed', String(playing));
@@ -28,7 +43,8 @@
   }
   video.muted = true;
   video.defaultMuted = true;
-  video.autoplay = true;
+  video.autoplay = !userPaused;
+  if (userPaused) video.pause();
   video.loop = true;
   video.playsInline = true;
   video.controls = false;
@@ -36,11 +52,13 @@
   button.addEventListener('click', () => {
     if (video.paused || video.ended) {
       userPaused = false;
+      setChoice('play');
       recoveryUsed = false;
       video.autoplay = true;
       requestPlay(true);
     } else {
       userPaused = true;
+      setChoice('pause');
       video.autoplay = false;
       video.pause();
     }
@@ -65,9 +83,8 @@
   document.addEventListener('visibilitychange', recover);
   window.addEventListener('pageshow', recover);
   window.addEventListener('focus', recover);
-  // The owner requests default motion, including when reduced-motion is set.
-  // The keyboard-accessible Pause control remains immediately below the banner.
-  // No viewport/intersection stop, storage preference, or timer will set userPaused.
+  // Default motion loops automatically unless the system or saved choice requests pause.
+  // One existing keyboard-accessible control remains; no transport bar.
   sync();
   requestPlay();
 })();
