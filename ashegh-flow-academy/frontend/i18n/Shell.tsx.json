@@ -52,7 +52,6 @@
   "شروع آزمایشگاه بازار دوطرفه": "Start the two-sided market lab",
   "برنامه آموزشی": "Curriculum",
   "۱۲ فصل · ۳۶ درس · ۱۰۸ سؤال": "12 chapters · 36 lessons · 108 questions",
-  "فصل‌های دوره": "Course chapters",
   "جست‌وجو در فصل‌ها": "Search chapters",
   "،": ",",
   "، ریسک…": ", risk…",
@@ -126,5 +125,6 @@
   "دسترسی سریع موبایل": "Mobile quick navigation",
   "فلش‌کارت": "Cards",
   "تمرین": "Practice",
-  "راهنمای سایت": "Site guide"
+  "راهنمای سایت": "Site guide",
+  "فهرست فصل‌ها و جست‌وجو": "Course chapters and search"
 }

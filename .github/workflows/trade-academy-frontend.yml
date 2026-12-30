@@ -48,6 +48,7 @@ jobs:
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" "$RUNNER_TEMP/af-browser/bin/python" tests/site-guide-browser.py
           npm install --prefix "$RUNNER_TEMP/af-axe" --no-audit --no-fund --ignore-scripts axe-core@4.14.1
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-axe/node_modules/axe-core/axe.min.js" AF_VOICE_QA_OUT="$RUNNER_TEMP/af-voice-preview" "$RUNNER_TEMP/af-browser/bin/python" tests/chapter-voice-browser.py
+          AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-axe/node_modules/axe-core/axe.min.js" AF_DISCLOSURE_QA_OUT="$RUNNER_TEMP/af-disclosure-preview" "$RUNNER_TEMP/af-browser/bin/python" tests/chapter-disclosure-browser.py
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-axe/node_modules/axe-core/axe.min.js" AF_BOS_QA_OUT="$RUNNER_TEMP/af-bos-preview" "$RUNNER_TEMP/af-browser/bin/python" tests/bos-replay-preview.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -61,6 +62,7 @@ jobs:
             ${{ runner.temp }}/motion-bos-desktop-en.png
             ${{ runner.temp }}/af-bos-preview/
             ${{ runner.temp }}/af-voice-preview/
+            ${{ runner.temp }}/af-disclosure-preview/
           if-no-files-found: ignore
 
   compact-evidence-preview:

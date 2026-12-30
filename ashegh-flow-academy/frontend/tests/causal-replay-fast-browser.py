@@ -47,8 +47,8 @@ js=r'''async ({cases,series,lang,width})=>{
    lab.nextElementSibling.querySelector(':scope > summary').click();await pause();assert(visible(q('.motion-lab',lab.nextElementSibling)),'legacy disclosure');lab.nextElementSibling.querySelector(':scope > summary').click();await pause();
    out.push({key,width,lang,height:lab.getBoundingClientRect().height,buttons,steps});q('#motionPreviewOpen').click();await pause();
  }
- const search=q('#search'),count=qa('#chapters [data-ch]').length;assert(count===12,'chapters');search.value='BOS';search.dispatchEvent(new Event('input',{bubbles:true}));await pause();const filtered=qa('#chapters [data-ch]').length;assert(filtered>0&&filtered<12,'search');search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));await pause();assert(qa('#chapters [data-ch]').length===12,'search clear');
- return {scenes:out,ux:{lang,width,navVisible,mobileIcons:sizes,themeToggle:true,chapterCollapseControls:qa('#chapters details,#chapters [aria-expanded]').length,searchFiltered:filtered}}
+ const disclosure=q('#af-chapter-disclosure');assert(disclosure&&!disclosure.open,'default chapter disclosure');disclosure.querySelector('summary').click();await pause();const search=q('#search'),count=qa('#chapters [data-ch]').length;assert(count===12,'chapters');search.value='BOS';search.dispatchEvent(new Event('input',{bubbles:true}));await pause();const filtered=qa('#chapters [data-ch]').length;assert(filtered>0&&filtered<12,'search');search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));await pause();assert(qa('#chapters [data-ch]').length===12,'search clear');
+ return {scenes:out,ux:{lang,width,navVisible,mobileIcons:sizes,themeToggle:true,chapterCollapseControls:qa('#af-chapter-disclosure').length,searchFiltered:filtered}}
 }'''
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ['AF_CHROMIUM_PATH'],headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])

@@ -9,3 +9,32 @@
 @media(max-width:900px){.af-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding-inline:5px}.af-mobile-nav #af-guide-host{min-width:0;display:grid;align-items:stretch}.af-mobile-nav .af-guide-launcher,.af-mobile-nav .af-site-guide{position:relative!important;bottom:auto!important;inset:auto!important;max-width:none!important;width:100%;margin:0}.af-mobile-nav .af-guide-launcher,.af-mobile-nav .af-site-guide>button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:53px;min-width:44px;width:100%;border-radius:10px;background:transparent!important;color:var(--muted)!important;border:1px solid transparent!important;font-size:.67rem;padding:5px 2px;box-shadow:none}.af-mobile-nav .af-guide-icon{font-size:21px;width:21px;height:21px}.af-mobile-nav .af-guide-label{text-align:center;line-height:1.3}.af-mobile-nav .af-site-guide .af-guide-panel{position:fixed;inset:auto 12px calc(69px + env(safe-area-inset-bottom)) auto!important;width:min(26rem,calc(100vw - 24px));height:min(34rem,calc(100dvh - 11rem))}.af-mobile-nav .af-site-guide[dir=rtl] .af-guide-panel{inset-inline-start:auto!important;inset-inline-end:12px!important}}
 
 @media(max-width:900px){.af-mobile-nav .af-site-guide>button[aria-expanded=true]{background:var(--soft)!important;color:var(--accent)!important;border-color:var(--line)!important}}
+
+/* Bounded chapter-list disclosure. Native semantics, no new framework or simulated motion. */
+.study-view #learning .af-chapter-disclosure{min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);overflow:hidden}
+.af-chapter-disclosure>summary{cursor:pointer;min-height:44px;padding:10px 12px;line-height:1.55;font-weight:700;text-align:start}
+.af-chapter-disclosure>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.af-chapter-total{font:650 13px/1.5 system-ui,sans-serif;color:var(--muted);margin-inline-start:8px}
+.study-view #learning .af-chapter-disclosure[open]>summary{border-bottom:1px solid var(--line)}
+.study-view #learning .af-chapter-disclosure .panel-head{padding:10px 12px 8px;border:0;border-radius:0;margin:0}
+.study-view #learning .af-chapter-disclosure #chapters{padding:2px 6px 6px}
+.study-view #learning .af-chapter-disclosure .chapter{min-height:44px;text-align:start}
+.study-view #learning .af-chapter-disclosure .chapter .number{width:24px;height:24px}
+.study-view #learning .af-chapter-disclosure #search{min-height:44px}
+.study-view #learning .layout:has(#af-chapter-disclosure:not([open])){grid-template-columns:minmax(0,1fr);gap:10px}
+.study-view #learning .layout:has(#af-chapter-disclosure:not([open])) .roadmap{grid-column:1;grid-row:1;position:static;max-height:none;overflow:visible}
+.study-view #learning .layout:has(#af-chapter-disclosure:not([open])) .workspace{grid-column:1;grid-row:2}
+.study-view #learning .workspace:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html[lang=en] .study-view #learning .roadmap,html[lang=en] .study-view #learning .workspace{direction:ltr}
+html[lang=en] .study-view #learning .layout:has(#af-chapter-disclosure[open]){grid-template-columns:260px minmax(0,1fr)}
+html[lang=en] .study-view #learning .layout:has(#af-chapter-disclosure[open]) .roadmap{grid-column:1}
+html[lang=en] .study-view #learning .layout:has(#af-chapter-disclosure[open]) .workspace{grid-column:2}
+body main,body .topbar{padding-inline:24px}
+@media(max-width:767px){body main,body .topbar{padding-inline:12px}}
+@media(max-width:900px){
+ .study-view #learning .layout:has(#af-chapter-disclosure),html[lang=en] .study-view #learning .layout:has(#af-chapter-disclosure[open]){grid-template-columns:minmax(0,1fr);gap:10px}
+ .study-view #learning .layout:has(#af-chapter-disclosure) .roadmap,html[lang=en] .study-view #learning .layout:has(#af-chapter-disclosure[open]) .roadmap{grid-column:1;grid-row:1;position:static;overflow:visible;max-height:none}
+ .study-view #learning .layout:has(#af-chapter-disclosure) .workspace,html[lang=en] .study-view #learning .layout:has(#af-chapter-disclosure[open]) .workspace{grid-column:1;grid-row:2}
+ .af-chapter-disclosure[open] #chapters{max-height:min(300px,38dvh);overflow:auto;scrollbar-width:thin}
+}
+.study-focus.study-view #learning .layout:has(#af-chapter-disclosure) .workspace{grid-column:1;grid-row:1}

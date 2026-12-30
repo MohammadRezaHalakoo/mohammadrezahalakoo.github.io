@@ -76,7 +76,7 @@ with sync_playwright() as p:
    pg.locator('#motionPreviewOpen').click()
    report.append({'id':key,'width':w,'lang':l,'theme':new,'height':height,'buttons':buttons,'steps':statuses,'keyboardPreviousReset':True,'legacyDisclosure':True,'futureMarkersSuppressed':True});print('PASS',key,w,l,height,flush=True);(OUT/'manual_receipt.json').write_text(json.dumps({'scenes':report,'ux':ux},indent=2))
   chapters=pg.locator('#chapters [data-ch]');search=pg.locator('#search');assert chapters.count()==12
-  collapse=pg.locator('#chapters details,#chapters [aria-expanded]').count()
+  collapse=pg.locator('#af-chapter-disclosure').count();assert collapse==1;disclosure=pg.locator('#af-chapter-disclosure');assert not disclosure.evaluate('e=>e.open');disclosure.locator('summary').click()
   search.fill('BOS');assert chapters.count()>0 and chapters.count()<12;filtered=chapters.count();search.fill('');assert chapters.count()==12
   assert not errors,errors;assert not outside,outside;assert not failed,failed
   ux.append({'width':w,'lang':l,'themeToggle':True,'mobileNav':nav.is_visible(),'mobileIcons':sizes,'chapterList':12,'chapterSearchFiltered':filtered,'chapterCollapseControls':collapse,'pageErrors':errors,'failed':failed,'outside':outside});ctx.close()
