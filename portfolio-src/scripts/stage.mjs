@@ -18,7 +18,7 @@ function writeOrVerify(path,bytes){
  }
  count++;
 }
-const pages=[...Object.keys(baseline),"projects/erp-learning-lab/index.html"];
+const pages=[...Object.keys(baseline),"projects/erp-learning-lab/index.html","search/index.html"];
 for(const page of pages){
  let html=readFileSync(join(dist,page),'utf8');
  // Root-only assets use a relative URL so existing file-based QA stays valid.

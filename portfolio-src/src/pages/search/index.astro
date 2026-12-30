@@ -1,0 +1,7 @@
+---
+import PortfolioPage from '../../layouts/PortfolioPage.astro';
+import PortfolioSearchResults from '../../components/PortfolioSearchResults';
+import '../../styles/portfolio-search-results.css';
+const head='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta name="referrer" content="same-origin"><title>Search results | MohammadReza Halakoo</title><link rel="icon" href="../assets/personal-mh.svg" type="image/svg+xml"><link rel="canonical" href="https://mohammadrezahalakoo.github.io/search/">';
+---
+<PortfolioPage head={head}><script is:inline>const p=new URLSearchParams(location.search);document.documentElement.lang=p.get('lang')==='fa'?'fa':'en';document.documentElement.dir=document.documentElement.lang==='fa'?'rtl':'ltr';document.body.dataset.theme=p.get('theme')==='light'?'light':'dark';</script><PortfolioSearchResults client:load/><noscript><p>Search needs JavaScript. <a href="../">Return to the portfolio</a>.</p></noscript></PortfolioPage>
