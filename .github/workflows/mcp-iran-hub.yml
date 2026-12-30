@@ -26,14 +26,23 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
+          import json,hashlib,re
           dist=Path('dist')
           parent=Path('..')
           generated={x.relative_to(dist) for x in dist.rglob('*') if x.is_file()}
           actual={x.relative_to(parent) for x in parent.rglob('*') if x.is_file() and 'source' not in x.relative_to(parent).parts}
-          assert generated == actual, (generated,actual)
+          # Retain exactly one named previous immutable JS for the old cached
+          # index during rolling Pages deployment; no arbitrary stale files.
+          retired={Path(k):v for k,v in json.loads(Path('retired-assets.json').read_text()).items()}
+          assert not (generated & set(retired))
+          assert generated | set(retired) == actual, (generated,retired,actual)
           for rel in generated:
               assert (dist/rel).read_bytes() == (parent/rel).read_bytes(), rel
-          print('exact',len(generated),'public route artifacts')
+          for rel,sha in retired.items():
+              assert re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.js',rel.as_posix()),rel
+              assert hashlib.sha256((parent/rel).read_bytes()).hexdigest()==sha,rel
+              assert rel.as_posix() not in (parent/'index.html').read_text(),rel
+          print('exact',len(generated),'generated artifacts;',len(retired),'hash-pinned previous release JS')
           PY
       - name: Install pinned browser QA dependency
         run: npm install --prefix "$RUNNER_TEMP/mcpqa" --no-audit --no-fund --ignore-scripts playwright@1.62.1
