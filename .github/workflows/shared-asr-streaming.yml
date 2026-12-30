@@ -1,0 +1,41 @@
+name: Shared native streaming ASR across five public sites
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'portfolio-src/src/components/VoiceSearch.tsx'
+      - 'portfolio-src/src/components/voice.worker.ts'
+      - 'portfolio-src/src/components/voice-pcm.worklet.js'
+      - 'portfolio-src/src/components/ProfileSearch.tsx'
+      - 'portfolio-src/src/components/GenericErpLab.tsx'
+      - 'portfolio-src/scripts/streaming-voice-matrix.py'
+      - 'portfolio-src/tests/fixtures/streaming-voice-*'
+      - 'ashegh-flow-academy/frontend/src/mountChapterVoice.tsx'
+      - 'projects/agent-lab/source/src/main.tsx'
+      - 'projects/mcp-iran-hub/source/src/main.tsx'
+      - '.github/workflows/shared-asr-streaming.yml'
+permissions:
+  contents: read
+jobs:
+  streaming-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Pinned browser fixture
+        run: |
+          python3 -m venv "$RUNNER_TEMP/shared-asr"
+          "$RUNNER_TEMP/shared-asr/bin/pip" install 'playwright==1.62.0'
+      - name: Verify synthetic fixture bytes
+        run: |
+          printf '%s  %s\n' 'f25de9327c53ce4a714ce74ac207d37283b179a3ffd4a01ba5a9d38691cefd8b' 'portfolio-src/tests/fixtures/streaming-voice-en-synthetic.wav' '440b6de21d96f70aec6bbf707da23b01d75f37af6ce21d88a05b0606e501b689' 'portfolio-src/tests/fixtures/streaming-voice-fa-synthetic.wav' | sha256sum -c -
+      - name: Actual bilingual streaming, input, silence, repeat, privacy
+        env:
+          ASR_STREAMING_RECEIPT: asr-streaming-receipt.json
+        run: CHROME_PATH="$(command -v google-chrome)" "$RUNNER_TEMP/shared-asr/bin/python" portfolio-src/scripts/streaming-voice-matrix.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-native-asr-streaming-evidence
+          path: asr-streaming-receipt.json
+          if-no-files-found: ignore

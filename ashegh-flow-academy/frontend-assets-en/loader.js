@@ -182,7 +182,7 @@ async function u() {
 		else if (!(c || l)) {
 			l = !0;
 			try {
-				let e = await import("./chunks/mountChapterVoice-Bee24nE3.js");
+				let e = await import("./chunks/mountChapterVoice-C0xm82-a.js");
 				i.hidden || (c = e.mount(s));
 			} catch {} finally {
 				l = !1;

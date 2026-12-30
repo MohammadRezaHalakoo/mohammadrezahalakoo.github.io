@@ -31,8 +31,8 @@ jobs:
           parent=Path('..')
           generated={x.relative_to(dist) for x in dist.rglob('*') if x.is_file()}
           actual={x.relative_to(parent) for x in parent.rglob('*') if x.is_file() and 'source' not in x.relative_to(parent).parts}
-          # Retain exactly one named previous immutable JS for the old cached
-          # index during rolling Pages deployment; no arbitrary stale files.
+          # Retain only named previous immutable JS and worker artifacts for
+          # cached prior index documents; no arbitrary stale files.
           retired={Path(k):v for k,v in json.loads(Path('retired-assets.json').read_text()).items()}
           assert not (generated & set(retired))
           assert generated | set(retired) == actual, (generated,retired,actual)
