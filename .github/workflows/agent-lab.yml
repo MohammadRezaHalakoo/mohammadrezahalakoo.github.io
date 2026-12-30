@@ -31,6 +31,14 @@ jobs:
               assert file.read_bytes() == (Path('..') / file.relative_to('dist')).read_bytes(), file
           PY
 
+      - name: Native compact home evidence and all manual labs
+        env:
+          NODE_PATH: ${{ runner.temp }}/agentqa/node_modules
+          AGENT_AXE_PATH: ${{ runner.temp }}/agentqa/node_modules/axe-core/axe.min.js
+          AGENT_QA_DIR: ${{ runner.temp }}/agent-hero-qa
+        run: |
+          npm install --prefix "$RUNNER_TEMP/agentqa" --no-audit --no-fund --ignore-scripts playwright@1.62.1 axe-core@4.14.1
+          CHROME_PATH="$(command -v google-chrome)" node tests/home-graph.cjs
       - name: Shared catalogue voice search and privacy acceptance
         run: |
           python3 -m venv "$RUNNER_TEMP/catalog-voice-browser"
