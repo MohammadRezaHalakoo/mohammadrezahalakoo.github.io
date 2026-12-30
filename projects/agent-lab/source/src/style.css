@@ -36,3 +36,6 @@
   .experiment-card{padding:13px;border-radius:11px}.scope{padding:12px}
   .bottom button{min-height:48px}
 }
+
+/* Product brand: compact, decorative identity mark. */
+.brand-mark.product-mark{width:32px;height:32px;display:block;padding:0;border:0;background:transparent;border-radius:0;flex:none}
