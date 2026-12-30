@@ -68,3 +68,5 @@ main,.topbar{padding-inline:24px}.topnav button svg,.bottom button svg{width:20p
 .home-motion-preference{width:44px;min-width:44px;position:relative;padding:0!important}.home-motion-preference span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .home-evidence-title{flex-wrap:nowrap}.home-evidence-title strong{min-width:0}.home-evidence-caption{line-height:1.4}.hero-metrics>div{padding:6px;gap:2px}
 @media(max-width:767px){.home-evidence-svg{max-height:70px}.hero-visual{gap:6px}.home-evidence-caption{font-size:.72rem}}
+/* Tablet first-paint invariant: font fallback in filter labels must not size the search row. */
+@media(min-width:521px) and (max-width:820px){.catalog-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.catalog-voice-row{width:100%}.searchfield{max-width:none}}
