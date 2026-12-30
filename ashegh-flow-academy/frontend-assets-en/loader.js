@@ -79,77 +79,93 @@ i && (new MutationObserver(o).observe(i, {
 	let a = await import("./chunks/mountMotion-C8-kzI-s.js");
 	return !i() || !e.isConnected || e.closest("[hidden]") ? () => {} : a.mount(e, t, n, r);
 }, function() {
-	let e = document.documentElement.lang === "en" ? "en" : "fa", t = document.createElement("div");
-	t.id = "af-guide-host", document.body.append(t);
-	let n = document.createElement("button");
-	n.type = "button", n.className = "af-guide-launcher guide-action";
-	let r = document.createElement("span");
-	r.textContent = "✦", r.setAttribute("aria-hidden", "true"), r.className = "af-guide-icon";
-	let i = document.createElement("span");
-	i.textContent = e === "en" ? "Site guide" : "راهنمای سایت", i.className = "af-guide-label", n.append(r, i), t.append(n), n.addEventListener("click", async () => {
-		if (!n.disabled) {
-			n.disabled = !0, n.setAttribute("aria-busy", "true");
+	let e = document.documentElement.lang === "en" ? "en" : "fa", t = document.getElementById("af-guide-host");
+	if (t?.dataset.bound === "true") return;
+	let n = t ?? document.createElement("div");
+	n.id = "af-guide-host", t || document.body.append(n);
+	let r = n.querySelector(".af-guide-launcher");
+	if (!r) {
+		r = document.createElement("button"), r.type = "button", r.className = "af-guide-launcher guide-action";
+		let t = document.createElement("span");
+		t.textContent = "✦", t.setAttribute("aria-hidden", "true"), t.className = "af-guide-icon";
+		let i = document.createElement("span");
+		i.textContent = e === "en" ? "Site guide" : "راهنمای سایت", i.className = "af-guide-label", r.append(t, i), n.append(r);
+	}
+	let i = r;
+	n.dataset.bound = "true", i.addEventListener("click", async () => {
+		if (!i.disabled) {
+			i.disabled = !0, i.setAttribute("aria-busy", "true");
 			try {
 				let e = await import("./chunks/mountGuide-C5URbwS9.js");
-				t.replaceChildren(), e.mountGuide(t);
+				n.replaceChildren(), e.mountGuide(n);
 			} catch {
-				t.replaceChildren(n), n.disabled = !1, n.removeAttribute("aria-busy"), n.textContent = e === "en" ? "Site guide unavailable — retry" : "راهنما باز نشد؛ تلاش مجدد", n.focus();
+				n.replaceChildren(i), i.disabled = !1, i.removeAttribute("aria-busy"), i.textContent = e === "en" ? "Site guide unavailable — retry" : "راهنما باز نشد؛ تلاش مجدد", i.focus();
 			}
 		}
 	});
 }(), function() {
 	let e = document.querySelector("#app-rail nav");
-	if (!e || document.querySelector(".af-mobile-nav")) return;
+	if (!e) return;
 	let t = document.documentElement.lang === "fa", n = [
 		{
+			key: "dashboard",
 			selector: "button[data-view=\"dashboard\"]",
 			label: t ? "میز کار" : "Home"
 		},
 		{
+			key: "learn",
 			selector: "button[data-mode=\"learn\"]",
 			label: t ? "درس‌ها" : "Lessons"
 		},
 		{
+			key: "deck",
 			selector: "button[data-view=\"deck\"]",
 			label: t ? "فلش‌کارت" : "Cards"
 		},
 		{
+			key: "practice",
 			selector: "button[data-mode=\"practice\"]",
 			label: t ? "تمرین" : "Practice"
 		}
-	], r = document.createElement("nav");
-	r.className = "af-mobile-nav", r.setAttribute("aria-label", t ? "دسترسی سریع موبایل" : "Mobile quick navigation");
-	let i = n.map((t) => {
+	], r = document.querySelector(".af-mobile-nav");
+	if (r?.dataset.bound === "true") return;
+	let i = r ?? document.createElement("nav");
+	i.className = "af-mobile-nav", i.setAttribute("aria-label", t ? "دسترسی سریع موبایل" : "Mobile quick navigation");
+	let a = n.map((t) => {
 		let n = e.querySelector(t.selector);
 		if (!n) return null;
-		let i = document.createElement("button");
-		i.type = "button", i.className = "af-mobile-tab", i.setAttribute("aria-label", t.label);
-		let a = n.querySelector("svg");
-		a && i.append(a.cloneNode(!0));
-		let o = document.createElement("span");
-		return o.textContent = t.label, i.append(o), i.addEventListener("click", () => n.click()), r.append(i), {
+		let a = i.querySelector("[data-af-quick=\"" + t.key + "\"]");
+		if (!a && !r) {
+			a = document.createElement("button"), a.type = "button", a.className = "af-mobile-tab", a.dataset.afQuick = t.key, a.setAttribute("aria-label", t.label);
+			let e = n.querySelector("svg");
+			e && a.append(e.cloneNode(!0));
+			let r = document.createElement("span");
+			r.textContent = t.label, a.append(r), i.append(a);
+		}
+		return a ? {
 			original: n,
-			button: i
-		};
+			button: a
+		} : null;
 	}).filter((e) => e !== null);
-	if (i.length !== n.length) return;
-	document.body.append(r);
-	let a = document.getElementById("af-guide-host"), o = matchMedia("(max-width:900px)"), s = () => {
-		a && (o.matches ? r.append(a) : document.body.append(a));
+	if (a.length !== n.length) return;
+	for (let { original: e, button: t } of a) t.addEventListener("click", () => e.click());
+	r || document.body.append(i), i.dataset.bound = "true";
+	let o = document.getElementById("af-guide-host"), s = matchMedia("(max-width:900px)"), c = () => {
+		o && (s.matches ? i.append(o) : document.body.append(o));
 	};
-	o.addEventListener("change", s), s();
-	let c = () => {
-		let t = i.find(({ original: e }) => e.getAttribute("aria-current") === "page" || e.classList.contains("selected")), n = e.querySelector("button[aria-current=page],button.selected")?.dataset.view, r = !t && n ? [
+	s.addEventListener("change", c), c();
+	let l = () => {
+		let t = a.find(({ original: e }) => e.getAttribute("aria-current") === "page" || e.classList.contains("selected")), n = e.querySelector("button[aria-current=page],button.selected")?.dataset.view, r = !t && n ? [
 			"twosided",
 			"gallery",
 			"sources"
-		].includes(n) ? i[1] : ["risk", "prompt"].includes(n) ? i[3] : void 0 : void 0;
-		for (let e of i) {
+		].includes(n) ? a[1] : ["risk", "prompt"].includes(n) ? a[3] : void 0 : void 0;
+		for (let e of a) {
 			let n = e === t || e === r;
 			e.button.classList.toggle("selected", n), n ? e.button.setAttribute("aria-current", e === t ? "page" : "location") : e.button.removeAttribute("aria-current");
 		}
 	};
-	new MutationObserver(c).observe(e, {
+	new MutationObserver(l).observe(e, {
 		subtree: !0,
 		attributes: !0,
 		attributeFilter: [
@@ -157,7 +173,7 @@ i && (new MutationObserver(o).observe(i, {
 			"aria-current",
 			"aria-pressed"
 		]
-	}), c();
+	}), l();
 }();
 var s = document.getElementById("af-search-voice"), c, l = !1;
 async function u() {
