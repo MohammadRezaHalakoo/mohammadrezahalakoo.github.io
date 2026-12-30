@@ -48,11 +48,11 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
  try {
   // Root first-paint contract: SSR markup must already have the horizontal
   // search/tabs structure before Ant Design's JS-injected style cache exists.
-  for(const w of [320,360,390,620,621,767,768,1280]){
+  for(const w of [320,360,390,620,621,767,768,769,1280]){
    const page=await browser.newPage({viewport:{width:w,height:844}});
    const read=()=>page.evaluate(()=>{
     const box=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,display:getComputedStyle(e).display}};
-    return {search:box('.profile-search .ant-input-affix-wrapper'),input:box('.profile-search .ant-input'),prefix:box('.profile-search .ant-input-prefix'),suffix:box('.profile-search .ant-input-suffix'),nav:box('.editorial-tab-shell .ant-tabs-nav'),list:box('.editorial-tab-shell .ant-tabs-nav-list'),tabs:[...document.querySelectorAll('.editorial-tab-shell [role=tab]')].map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}),width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,styles:document.querySelectorAll('style[data-css-hash]').length}
+    return {search:box('.profile-search .ant-input-affix-wrapper'),input:box('.profile-search .ant-input'),prefix:box('.profile-search .ant-input-prefix'),suffix:box('.profile-search .ant-input-suffix'),nav:box('.editorial-tab-shell .ant-tabs-nav'),list:box('.editorial-tab-shell .ant-tabs-nav-list'),tabs:[...document.querySelectorAll('.editorial-tab-shell [role=tab]')].map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}),width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,styles:document.querySelectorAll('style[data-css-hash]').length,gutters:['.editorial-home','.editorial-masthead'].map(q=>{const c=getComputedStyle(document.querySelector(q));return [c.paddingInlineStart,c.paddingInlineEnd]})}
    });
    const blocked=route=>route.abort();
    await page.route('**/*.js*',blocked);
@@ -65,7 +65,7 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
    await page.waitForTimeout(150);
    const live=await read();
    assert.ok(live.styles>0,'hydrated Ant CSS exists '+w);
-   const spacing=await page.evaluate(()=>{const dims=e=>{const r=e.getBoundingClientRect();return [r.width,r.height]};const gutter=e=>[getComputedStyle(e).paddingInlineStart,getComputedStyle(e).paddingInlineEnd];return {main:gutter(document.querySelector('.editorial-home')),head:gutter(document.querySelector('.editorial-masthead')),actions:['#locale-toggle','#theme','.editorial-header .voice-mic'].map(s=>dims(document.querySelector(s))),footer:[...document.querySelectorAll('.editorial-footer .navlinks a')].map(dims)}});const targetGutter=w<=620?'12px':'24px';assert.deepEqual(spacing.main,[targetGutter,targetGutter]);assert.deepEqual(spacing.head,[targetGutter,targetGutter]);assert.ok(spacing.actions.every(a=>a[0]>=44&&a[1]>=44));assert.ok(spacing.footer.length>0&&spacing.footer.every(a=>a[0]>=44&&a[1]>=44));
+   const spacing=await page.evaluate(()=>{const dims=e=>{const r=e.getBoundingClientRect();return [r.width,r.height]};const gutter=e=>[getComputedStyle(e).paddingInlineStart,getComputedStyle(e).paddingInlineEnd];return {main:gutter(document.querySelector('.editorial-home')),head:gutter(document.querySelector('.editorial-masthead')),actions:['#locale-toggle','#theme','.editorial-header .voice-mic'].map(s=>dims(document.querySelector(s))),footer:[...document.querySelectorAll('.editorial-footer .navlinks a')].map(dims)}});const targetGutter=w<=768?'12px':'24px';assert.deepEqual(spacing.main,[targetGutter,targetGutter]);assert.deepEqual(spacing.head,[targetGutter,targetGutter]);assert.ok(spacing.actions.every(a=>a[0]>=44&&a[1]>=44));assert.ok(spacing.footer.length>0&&spacing.footer.every(a=>a[0]>=44&&a[1]>=44));
    // Returning page with delayed scripts: it must stay structurally correct
    // even if its JS/CSS-in-JS cache is not immediately available.
    await page.route('**/*.js*',blocked);
@@ -73,6 +73,7 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
    const returning=await read();
    for(const [name,state] of [['cold',cold],['returning',returning],['hydrated',live]]){
     assert.equal(state.scroll,state.width,w+' '+name+' horizontal overflow');
+    assert.deepEqual(state.gutters,[[targetGutter,targetGutter],[targetGutter,targetGutter]],w+' '+name+' gutter');
     assert.equal(state.search.display,'inline-flex');assert.equal(state.search.h,44);
     assert.equal(state.nav.display,'flex');assert.equal(state.list.display,'flex');
     assert.equal(state.tabs.length,6);assert.ok(state.tabs.every(t=>Math.abs(t.y-state.tabs[0].y)<1&&t.h>=44&&t.x>=-1&&t.x+t.w<=w+1));
@@ -84,6 +85,19 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
    }
    assert.equal(returning.styles,0);await page.close();
    console.log('PASS first paint cold/returning/hydrated',w);
+  }
+  // Explicit owner tablet breakpoint: both shells in both locales and themes.
+  for(const w of [767,768,769]){
+   const p=await browser.newPage({viewport:{width:w,height:900},reducedMotion:'reduce'});const errors=[];p.on('pageerror',e=>errors.push(String(e)));await openHome(p);
+   for(const lang of ['en','fa']){
+    await locale(p,lang);
+    for(const theme of ['dark','light']){
+     if(await p.evaluate(()=>document.body.dataset.theme)!==theme)await p.locator('#theme').click();
+     const g=await p.evaluate(()=>{const read=q=>{const c=getComputedStyle(document.querySelector(q));return [c.paddingInlineStart,c.paddingInlineEnd]};return {main:read('.editorial-home'),header:read('.editorial-masthead'),width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,theme:document.body.dataset.theme,lang:document.documentElement.lang}});
+     const expected=w<=768?'12px':'24px';assert.equal(g.lang,lang);assert.equal(g.theme,theme);assert.deepEqual(g.main,[expected,expected]);assert.deepEqual(g.header,[expected,expected]);assert.equal(g.scroll,g.width);console.log('PASS tablet gutter contract',w,lang,theme,expected);
+    }
+   }
+   assert.deepEqual(errors,[]);await p.close();
   }
   for (const [w,h] of [[360,800],[390,844],[768,1024],[1348,936]]) {
    const page=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});
