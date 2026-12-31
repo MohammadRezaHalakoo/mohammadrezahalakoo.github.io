@@ -85,3 +85,6 @@ main h1:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .evidence-explain ul{padding-inline-start:1.5em}
 @media(prefers-reduced-motion:no-preference){.evidence-explain[open]>div{animation:evidence-open .18s ease-out}}
 @keyframes evidence-open{from{opacity:.55;transform:translateY(-3px)}to{opacity:1;transform:none}}
+
+/* QC: retain compact cards and ensure actual home CTA hit targets at every width. */
+.hero-actions > :is(.primary,.control),.experiment-card .card-open{min-block-size:44px;min-inline-size:44px}
