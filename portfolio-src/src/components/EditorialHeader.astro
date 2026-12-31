@@ -38,6 +38,7 @@ import '../styles/utilities.css';
 .settings-trigger:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .settings-group[data-ready] #header-settings{display:none}
 .settings-group[data-ready] .settings-trigger[aria-expanded=true]+#header-settings{position:absolute;inset-block-start:100%;inset-inline-end:0;display:flex;z-index:12;gap:12px;direction:ltr;padding:4px;background:Canvas;color:CanvasText;border:1px solid currentColor;border-radius:12px}
+:global(html[dir=rtl]) .settings-group[data-ready] .settings-trigger[aria-expanded=true]+#header-settings{left:0;right:auto}
 #header-settings button{min-width:44px;min-height:44px}
 }
 </style>
