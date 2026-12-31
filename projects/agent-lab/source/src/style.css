@@ -78,3 +78,10 @@ main,.topbar{padding-inline:24px}.topnav button svg,.bottom button svg{width:20p
 main h1:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 /* Do not shrink the active input to 69px on a 320px phone. */
 @media(max-width:520px){.catalog-voice-row:has(.agent-all-results){display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px}.catalog-voice-row .agent-all-results{grid-column:1/-1;justify-self:start}}
+
+.home-evidence-graph .evidence-explain{grid-column:1/-1;min-inline-size:0;text-align:start}
+.evidence-explain summary{cursor:pointer;min-block-size:44px;align-content:center;color:inherit}
+.evidence-explain summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.evidence-explain ul{padding-inline-start:1.5em}
+@media(prefers-reduced-motion:no-preference){.evidence-explain[open]>div{animation:evidence-open .18s ease-out}}
+@keyframes evidence-open{from{opacity:.55;transform:translateY(-3px)}to{opacity:1;transform:none}}
