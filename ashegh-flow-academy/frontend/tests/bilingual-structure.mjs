@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 const root=process.env.AF_SITE_ROOT||'..';
@@ -12,3 +13,12 @@ shape(fa,en);assert.equal(en.length,12);assert.equal(en.reduce((n,c)=>n+c.sub.le
 shape(get('lesson-enrichment.js','AF_LESSON_EXT'),get('lesson-enrichment.en.js','AF_LESSON_EXT'));
 shape(get('historical-manifest.js','AF_HISTORICAL_CHARTS'),get('historical-manifest.en.js','AF_HISTORICAL_CHARTS'));
 console.log('PASS 12 chapters, 36 lessons, 108 questions and exact non-text metadata, evidence and correct answer indexes.');
+
+for(const [htmlFile,assetDir] of [['index.html','frontend-assets'],['index.en.html','frontend-assets-en']]){
+ const html=readFileSync(root+'/'+htmlFile,'utf8');
+ for(const file of ['main.css','loader.js']){
+  const asset=assetDir+'/'+file,hash=createHash('sha256').update(readFileSync(root+'/'+asset)).digest('hex').slice(0,12);
+  assert.ok(html.includes(asset+'?v='+hash),htmlFile+' exact release asset key: '+asset);
+ }
+}
+console.log('PASS all four bilingual final-byte cache keys.');
