@@ -17,5 +17,9 @@ export function HomeEvidenceGraph({lang}:{lang:Lang}){
  <rect x="265" y="21" width="50" height="46" rx="8" className="he-evidence"/><text x="290" y="39" textAnchor="middle" className="he-doc-label">{chosen.length}/{docs.length}</text><text x="290" y="54" textAnchor="middle" className="he-doc-label">{fixture.expected.join(',')}</text>
  </svg>
  <figcaption className="home-evidence-caption"><span>{l('پرسش نمونه: چه وقت پاسخ مستند باید خودداری کند؟','Fixed question: When should a grounded answer abstain?')}</span><strong>{l('بازیابی:','Retrieved:')} <bdi dir="ltr">{chosen.join(', ')} · {chosen.length}/{docs.length}</bdi></strong><span>{l('شاهد مورد انتظار:','Expected:')} <bdi dir="ltr">{fixture.expected.join(', ')}</bdi> · {l('بازیابی، پاسخ نهایی نیست.','Retrieval is not a final answer.')}</span></figcaption>
+ <details className="evidence-explain"><summary>{l('چرا دو سند انتخاب شدند؟','Why were two documents selected?')}</summary><div>
+ <p>{l('الگوریتم، واژه‌های مشترک با پرسش را می‌شمارد و حداکثر دو سند دارای امتیاز مثبت را برمی‌گرداند. منتخب بودن یک سند، درستی پاسخ را ثابت نمی‌کند.','The retriever counts matching words and returns at most two documents with positive scores. Selection alone does not establish that the answer is correct.')}</p>
+ <ul>{retrieval(fixture.q,'top2').map(d=><li key={d.id}><bdi>{d.id}</bdi>: {l('امتیاز تطابق','match score')} <bdi>{d.score}</bdi> · {fixture.expected.includes(d.id)?l('شاهد مورد انتظار','expected evidence'):l('انتخاب‌شده، نه شاهد مورد انتظار','retrieved, not expected evidence')}</li>)}</ul>
+ </div></details>
  </figure>
 }
