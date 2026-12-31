@@ -79,6 +79,7 @@ jobs:
           "$RUNNER_TEMP/af-compact-browser/bin/pip" install 'playwright==1.62.0'
           npm install --prefix "$RUNNER_TEMP/af-compact-axe" --no-audit --no-fund --ignore-scripts axe-core@4.14.1
           AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-compact-axe/node_modules/axe-core/axe.min.js" AF_COMPACT_QA_OUT="$RUNNER_TEMP/af-compact-preview" "$RUNNER_TEMP/af-compact-browser/bin/python" tests/compact-evidence-preview.py
+          AF_CANDIDATE_ROOT=".." AF_CHROMIUM_PATH="$(command -v google-chrome)" AF_AXE_PATH="$RUNNER_TEMP/af-compact-axe/node_modules/axe-core/axe.min.js" "$RUNNER_TEMP/af-compact-browser/bin/python" tests/recall-replay-browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

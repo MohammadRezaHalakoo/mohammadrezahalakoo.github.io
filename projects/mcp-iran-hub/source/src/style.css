@@ -58,7 +58,7 @@
 .mh-flow-controls button,.mh-flow-nodes button{min-height:44px}
 main,header,footer{padding-inline:24px}
 .sidebar nav button svg{width:20px;height:20px}
-@media(max-width:767px){main,header,footer{padding-inline:12px}}
+@media(max-width:768px){main,header,footer{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){.mh-overview-graph *{animation:none!important}}
 
 /* Preserve original SSR search geometry and make the actual input target 44px. */
@@ -72,3 +72,8 @@ main,header,footer{padding-inline:24px}
 @media(max-width:600px){.catalog-voice-row:has(.mcp-clear-query){display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px}.catalog-voice-row .mcp-all-results{grid-column:1;grid-row:2}.catalog-voice-row .mcp-clear-query{grid-column:2;grid-row:2}}
 
 .catalog-anchor{text-decoration:none}.catalog-source{display:flex;align-items:center;min-height:44px;padding:4px 13px;font-weight:650;font-size:.82rem;color:var(--teal);text-decoration:underline;text-underline-offset:3px}.catalog-source:hover{text-decoration-thickness:2px}#catalogue{scroll-margin-block-start:80px}
+
+/* Catalogue filters: compact visuals, full 44px interaction geometry. */
+.explore .cats button,.explore .filters select,.explore .filters .textbtn{min-height:44px;min-width:44px}
+.explore .filters .check{display:inline-flex;align-items:center;min-height:44px;gap:6px;cursor:pointer}
+.explore .filters .check input{min-height:0;flex:none}
