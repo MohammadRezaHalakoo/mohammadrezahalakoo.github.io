@@ -3,3 +3,11 @@
 .bos-candle-scene{direction:ltr}
 .evidence-graphic text{font:13px system-ui,sans-serif}.evidence-bin-control{text-align:center;margin:3px 0 9px;font-size:.86rem}.evidence-bin-control select{min-height:44px;margin-inline-start:8px}.compact-evidence .bos-candle-scene[data-static=true] .bos-enter{animation:none!important;opacity:1!important;transform:none!important}
 .evidence-observation{display:block;flex-basis:100%;font-size:.77rem;color:var(--ink);font-weight:600}
+
+.recall-sequence,.recall-facts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.recall-sequence li,.recall-facts li{border:1px solid currentColor;border-radius:8px;padding:8px;overflow-wrap:anywhere;min-inline-size:0;text-align:center}
+.recall-sequence li[aria-current=step]{outline:2px solid currentColor;outline-offset:1px;font-weight:700}
+.recall-scene{padding:10px 0}.recall-question{font-weight:600}.recall-response{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;min-inline-size:0}
+.recall-response label{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.recall-facts li{animation:recall-settle .22s ease-out both}}
+@keyframes recall-settle{from{transform:translateY(3px)}to{transform:none}}
