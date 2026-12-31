@@ -41,6 +41,9 @@ jobs:
           npm run build
           npm run verify
           npm test
+      - name: Verify first-paint locale and theme persistence
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/preference-acceptance.mjs
       - name: Verify approved editorial interaction and public voice boundary
         working-directory: portfolio-src
         env:

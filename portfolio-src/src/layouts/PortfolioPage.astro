@@ -1,11 +1,24 @@
 ---
-interface Props { head: string }
-const {head} = Astro.props;
+interface Props { head: string; rememberPreferences?: boolean }
+const {head,rememberPreferences=false} = Astro.props;
 const depth = Astro.url.pathname.split('/').filter(Boolean).length;
 const persianType = '../'.repeat(depth)+'assets/portfolio-persian-type-20261228.css';
 ---
 <!doctype html>
 <html lang="en" dir="ltr">
-<head><Fragment set:html={head}/><link rel="stylesheet" href={persianType}/></head>
-<body><slot/></body>
+<head><Fragment set:html={head}/><link rel="stylesheet" href={persianType}/>{rememberPreferences&&<script is:inline>
+(function(){
+const root=document.documentElement;
+const p=new URLSearchParams(location.search);
+function read(key){try{return localStorage.getItem('halakoo-portfolio-'+key)}catch{return null}}
+const lang=p.get('lang'), theme=p.get('theme'),storedLang=read('language'),storedTheme=read('theme');
+root.lang=lang==='en'||lang==='fa'?lang:storedLang==='fa'?'fa':'en';
+root.dir=root.lang==='fa'?'rtl':'ltr';
+root.dataset.portfolioTheme=theme==='dark'||theme==='light'?theme:storedTheme==='light'?'light':'dark';
+root.dataset.rememberPreferences='true';
+root.style.colorScheme=root.dataset.portfolioTheme;
+document.title=root.lang==='fa'?'محمدرضا هلاکو | پژوهش و مهندسی هوش مصنوعی':'MohammadReza Halakoo | AI Research & Engineering';
+})();
+</script>}</head>
+<body>{rememberPreferences&&<script is:inline>document.body.dataset.theme=document.documentElement.dataset.portfolioTheme==='light'?'light':'dark';</script>}<slot/></body>
 </html>
