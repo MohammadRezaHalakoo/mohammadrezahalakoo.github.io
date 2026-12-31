@@ -19,9 +19,11 @@ def seek(page,n):
 def lab(page,c,i):
  if (c,i) in {(4,1),(5,1),(6,1)}:
   page.locator(f'.causal-replay[data-causal-stage="{c}:{i}"]').wait_for()
+ if (c,i)==(11,2):
+  page.locator('[data-walk-forward-stage="11:2"]').wait_for()
  if (c,i)==(12,2):
   page.locator('.recall-replay[data-recall-stage="12:2"]').wait_for()
- if (c,i) in {(3,2),(1,1),(7,0),(7,1),(7,2),(11,0),(4,1),(5,1),(6,1),(12,2)}:
+ if (c,i) in {(3,2),(1,1),(7,0),(7,1),(7,2),(11,0),(4,1),(5,1),(6,1),(12,2),(11,2)}:
   page.locator(".bos-replay").wait_for()
   detail=page.locator(".bos-original")
   if detail.get_attribute("open") is None:detail.locator(":scope > summary").click()
