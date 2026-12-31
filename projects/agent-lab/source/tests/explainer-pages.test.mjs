@@ -20,7 +20,7 @@ test('three public Agent Lab guides use canonical static routes and exact catalo
   assert.ok(html.includes('href="../../#'+id+'/input"'));
   for(const other of tabs.filter(k=>k!==id))assert.ok(html.includes('href="../'+other+'/"'));
   assert.equal(sitemap.split('<loc>'+canonical+'</loc>').length,2);
-  assert.doesNotMatch(html,/<script|<iframe|libfile_|api[_-]?key|navigator\.mediaDevices/i);
+  const jsonLD=html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/g);assert.equal(jsonLD?.length,1);const schema=JSON.parse(jsonLD[0].replace(/^<script type="application\/ld\+json">|<\/script>$/g,''));assert.deepEqual(schema,{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Halakoo Agent Lab',item:'https://mohammadrezahalakoo.github.io/projects/agent-lab/'},{'@type':'ListItem',position:2,name:defs[id].fa+' '+defs[id].name,item:canonical}]});assert.doesNotMatch(html.replace(jsonLD[0],''),/<script|<iframe|libfile_|api[_-]?key|navigator\.mediaDevices/i);
  }
  assert.throws(()=>renderGuide('private'),/Unknown lab guide/);
 });
