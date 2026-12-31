@@ -58,7 +58,7 @@
 .mh-flow-controls button,.mh-flow-nodes button{min-height:44px}
 main,header,footer{padding-inline:24px}
 .sidebar nav button svg{width:20px;height:20px}
-@media(max-width:767px){main,header,footer{padding-inline:12px}}
+@media(max-width:768px){main,header,footer{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){.mh-overview-graph *{animation:none!important}}
 
 /* Preserve original SSR search geometry and make the actual input target 44px. */
