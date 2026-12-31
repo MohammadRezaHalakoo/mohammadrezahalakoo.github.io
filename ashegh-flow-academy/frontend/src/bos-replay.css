@@ -11,3 +11,10 @@
 .recall-response label{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.recall-facts li{animation:recall-settle .22s ease-out both}}
 @keyframes recall-settle{from{transform:translateY(3px)}to{transform:none}}
+
+/* Lesson 11:1: geometric gross-to-net change, never perpetual decorative motion. */
+.cost-drawdown .cost-shape{transition:y .28s cubic-bezier(.2,.8,.3,1),height .28s cubic-bezier(.2,.8,.3,1)}
+.cost-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,95px),1fr));gap:6px;margin-block:8px}
+.cost-metrics span{display:grid;border:1px solid currentColor;border-radius:8px;padding:8px;min-inline-size:0}
+.cost-metrics small{overflow-wrap:anywhere}.cost-metrics b{font-size:1.2rem}
+@media(prefers-reduced-motion:reduce){.cost-drawdown .cost-shape{transition:none}}

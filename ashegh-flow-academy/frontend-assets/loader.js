@@ -76,7 +76,7 @@ i && (new MutationObserver(o).observe(i, {
 	attributes: !0,
 	attributeFilter: ["hidden"]
 }), o()), window.AFMotionMount = async (e, t, n, r, i) => {
-	let a = await import("./chunks/mountMotion-C5Lrp90S.js");
+	let a = await import("./chunks/mountMotion-CnLlD0vS.js");
 	return !i() || !e.isConnected || e.closest("[hidden]") ? () => {} : a.mount(e, t, n, r);
 }, function() {
 	let e = document.documentElement.lang === "en" ? "en" : "fa", t = document.getElementById("af-guide-host");

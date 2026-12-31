@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     p=b.new_page(viewport={'width':w,'height':900},reduced_motion=mode);errors=[];outside=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:outside.append(r.url) if not r.url.startswith((base,'data:','blob:')) else None)
     p.goto(base+('/' if l=='fa' else '/index.en.html'),wait_until='domcontentloaded')
     p.locator('[data-open-ch="12"]').click();p.locator('#motionPreviewOpen').click();p.locator('#motionPreviewLesson').select_option('2');s1=p.locator('[data-recall-stage="12:2"]');s1.wait_for()
-    assert s1.locator('output').inner_text()=='1 / 3';assert s1.locator('.recall-facts').count()==0
+    assert s1.locator('output').inner_text()=='1 / 3',(w,l,mode,repr(s1.locator('output').inner_text()));assert s1.locator('.recall-facts').count()==0
     assert s1.locator('.bos-controls button').evaluate_all('xs=>xs.every(e=>e.getBoundingClientRect().height>=44&&e.getBoundingClientRect().width>=44)')
     s1.locator('.bos-controls button').nth(1).focus();p.keyboard.press('Enter');assert s1.locator('output').inner_text()=='2 / 3';assert s1.locator('.recall-facts li').count()==3
     for i,e in enumerate(s1.locator('.recall-facts li').all()):
@@ -35,6 +35,29 @@ with sync_playwright() as pw:
     oldwf=wf.locator('xpath=following-sibling::details[1]');assert not oldwf.evaluate('e=>e.open');oldwf.locator('summary').click();assert oldwf.locator('.motion-lab').is_visible();oldwf.locator('summary').click()
     p.add_script_tag(path=os.environ['AF_AXE_PATH']);issues=wf.evaluate("async e=>(await axe.run(e,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)");assert not issues,issues
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');assert not errors,errors;assert not outside,outside
+    p.locator('#motionPreviewLesson').select_option('1');cost=p.locator('[data-cost-stage="11:1"]');cost.wait_for()
+    assert cost.locator('output').inner_text()=='1 / 3';assert cost.locator('[data-value]').evaluate_all('xs=>xs.map(e=>Number(e.dataset.value))')==[2,-1,1,-1]
+    assert cost.locator('[data-example-total]').inner_text()=='1';assert cost.locator('[data-drawdown]').count()==0;assert cost.locator('[data-axis-origin]').count()==1
+    assert cost.locator('.bos-controls button').evaluate_all('xs=>xs.every(e=>e.getBoundingClientRect().height>=44&&e.getBoundingClientRect().width>=44)')
+    shape=cost.locator('.cost-shape').first
+    duration=shape.evaluate('e=>getComputedStyle(e).transitionDuration')
+    assert duration==('0s' if mode=='reduce' else '0.28s, 0.28s'),duration
+    before=shape.evaluate('e=>e.getBBox().height');assert before==80,before
+    cost.locator('.bos-controls button').nth(1).focus();p.keyboard.press('Enter')
+    assert cost.locator('output').inner_text()=='2 / 3';assert cost.locator('[data-value]').evaluate_all('xs=>xs.map(e=>Number(e.dataset.value))')==[1.75,-1.25,.75,-1.25]
+    assert cost.locator('[data-example-total]').inner_text()=='0';assert cost.locator('[data-drawdown]').count()==0
+    p.wait_for_function("document.querySelector('[data-cost-stage] .cost-shape').getBBox().height===70")
+    cost.locator('.bos-controls button').nth(1).click();assert cost.locator('output').inner_text()=='3 / 3'
+    assert cost.locator('[data-cumulative]').evaluate_all('xs=>xs.map(e=>Number(e.dataset.cumulative))')==[0,1.75,.5,1.25,0]
+    assert cost.locator('[data-drawdown]').get_attribute('data-drawdown')=='1.75';assert cost.locator('[data-axis-origin]').count()==0
+    assert cost.locator('.cost-metrics b').all_inner_texts()==['0','1.75','3']
+    assert cost.locator('.bos-controls button').nth(1).is_disabled()
+    cost.locator('.bos-controls button').first.click();assert cost.locator('[data-drawdown]').count()==0
+    cost.locator('.bos-controls button').last.click();assert cost.locator('[data-example-total]').inner_text()=='1'
+    oldcost=cost.locator('xpath=following-sibling::details[1]');assert not oldcost.evaluate('e=>e.open');oldcost.locator('summary').click();assert oldcost.locator('.motion-lab').is_visible();oldcost.locator('summary').click()
+    issues=cost.evaluate("async e=>(await axe.run(e,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)");assert not issues,issues
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');assert not errors,errors;assert not outside,outside
+    print('PASS cost/drawdown dedicated',w,l,mode,flush=True)
     print('PASS walk-forward dedicated',w,l,mode,flush=True)
     print('PASS',w,l,mode,flush=True);p.close()
  b.close()
