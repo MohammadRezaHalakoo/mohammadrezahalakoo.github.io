@@ -69,6 +69,9 @@ jobs:
       - name: Verify independent ERP learning demo
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/erp-lab-acceptance.mjs
+      - name: Verify crawlable public ERP chapter guides and existing interactive hashes
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/erp-chapter-guides-acceptance.mjs
       - name: Verify standalone public ERP search route
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/erp-search-acceptance.mjs

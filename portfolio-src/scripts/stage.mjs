@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {chapterSlugs,chapterPath,attachChapterDirectory,renderChapter} from './erp-chapter-guides.mjs';
 const src=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const root=resolve(src,'..');
 const dist=join(src,'dist');
@@ -24,8 +25,11 @@ for(const page of pages){
  // Root-only assets use a relative URL so existing file-based QA stays valid.
  const depth=page.split('/').length-1;
  html=html.replace(assetPattern,(_,asset)=>{referenced.add(asset);return '../'.repeat(depth)+asset});
+ if(page==='projects/erp-learning-lab/index.html')html=attachChapterDirectory(html);
  writeOrVerify(page,Buffer.from(html));
 }
+// Generate public chapter documents from the approved curriculum, independently of interactive islands.
+for(let i=0;i<chapterSlugs.length;i++)writeOrVerify(chapterPath(i),Buffer.from(renderChapter(i)));
 // Stage ERP product brand from canonical Astro public assets.
 const erpBrand="projects/erp-learning-lab/brand-mark.svg";
 writeOrVerify(erpBrand,readFileSync(join(dist,erpBrand)));
@@ -42,4 +46,4 @@ while(pending.length){
  }
 }
 for(const asset of [...referenced].sort())writeOrVerify(asset,readFileSync(join(dist,asset)));
-console.log(`${verify?'VERIFIED':'STAGED'} ${pages.length} pages + ${referenced.size} referenced assets = ${count} files`);
+console.log(`${verify?'VERIFIED':'STAGED'} ${pages.length + chapterSlugs.length} pages + ${referenced.size} referenced assets = ${count} files`);
