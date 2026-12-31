@@ -13,7 +13,7 @@ for(const [page,expected] of Object.entries(baseline))test('static page parity '
  const nav=html.match(/<nav[^>]*data-portfolio-route-nav[^>]*>[\s\S]*?<\/nav>/)?.[0];
  const hrefs=[...(nav?html.replace(nav,''):html).matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]);
  if(page!=='index.html'){assert.ok(nav,'common route nav missing '+page);const depth=page.split('/').length-1;assert.deepEqual([...nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]),['about','work','project-lab','research','method','learning-apps'].map(k=>'../'.repeat(depth)+'#'+k));assert.equal((nav.match(/aria-current="location"/g)||[]).length,1);}
- if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set([...expected.hrefs,'https://mohammadreza-halakoo-halakoo-speech-lab.static.hf.space/index.html','https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-speech-lab','projects/erp-learning-lab/','projects/agent-lab/','projects/mcp-iran-hub/','https://huggingface.co/MohammadReza-Halakoo/persian-whisper-large-v3-10-percent-17-0-one-epoch/blob/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb/README.md'])].sort());assert.equal(hrefs.length,expected.hrefs.length+10);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
+ if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set([...expected.hrefs,'https://mohammadreza-halakoo-halakoo-speech-lab.static.hf.space/index.html','https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-speech-lab','https://huggingface.co/spaces/MohammadReza-Halakoo/TrustOCR-Demo','projects/erp-learning-lab/','projects/agent-lab/','projects/mcp-iran-hub/','https://huggingface.co/MohammadReza-Halakoo/persian-whisper-large-v3-10-percent-17-0-one-epoch/blob/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb/README.md'])].sort());assert.equal(hrefs.length,expected.hrefs.length+11);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
  else if(page==='projects/index.html'){assert.deepEqual(hrefs.filter(h=>h!=='erp-learning-lab/'&&h!=='agent-lab/'&&h!=='mcp-iran-hub/'),expected.hrefs);assert.equal(hrefs.filter(h=>h==='erp-learning-lab/').length,1);assert.equal(hrefs.filter(h=>h==='agent-lab/').length,1);assert.equal(hrefs.filter(h=>h==='mcp-iran-hub/').length,1);}
  else assert.deepEqual(hrefs,expected.hrefs);
  assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1],expected.targetCanonical);
@@ -87,9 +87,9 @@ test('TinyASR versioned public assets match every actual byte and reconstruct or
 
 test('every compact Work card carries a verified project brand or original research emblem',()=>{
  const work=readFileSync(join(src,'src/content/home/work.html'),'utf8'),html=readFileSync(join(root,'index.html'),'utf8');
- const expected=['work-04-ashegh-atlas.svg','work-13-erp-learning-lab.svg','work-05-halakoo-ai-academy.svg','work-06-ashegh-flow-academy.svg','work-09-agent-lab.svg','work-10-mcp-iran-hub.svg','work-11-persian-asr-research.svg','work-12-enterprise-ai-research.svg','work-08-speech-lab.svg','work-06-ashegh-flow-academy.svg'];
+ const expected=['work-04-ashegh-atlas.svg','work-13-erp-learning-lab.svg','work-05-halakoo-ai-academy.svg','work-06-ashegh-flow-academy.svg','work-09-agent-lab.svg','work-10-mcp-iran-hub.svg','work-11-persian-asr-research.svg','work-12-enterprise-ai-research.svg','work-08-speech-lab.svg','work-14-halakoo-ocr.svg','work-06-ashegh-flow-academy.svg'];
  const marks=[...work.matchAll(/<span class="work-logo" aria-hidden="true"><img src="assets\/([^"]+)" alt="" width="32" height="32" data-work-mark="([^"]+)"><\/span>/g)];
- assert.deepEqual(marks.map(m=>m[1]),expected);assert.equal(marks.filter(m=>m[2]==='project-brand').length,7);assert.equal(marks.filter(m=>m[2]==='research-emblem').length,2);assert.equal(marks.filter(m=>m[2]==='research-brand').length,1);
+ assert.deepEqual(marks.map(m=>m[1]),expected);assert.equal(marks.filter(m=>m[2]==='project-brand').length,8);assert.equal(marks.filter(m=>m[2]==='research-emblem').length,2);assert.equal(marks.filter(m=>m[2]==='research-brand').length,1);
  for(const file of expected){assert(existsSync(join(root,'assets',file)));assert(html.includes('assets/'+file));const svg=readFileSync(join(root,'assets',file),'utf8');assert(!/<script|(?:href|src)="https?:/i.test(svg),file)}
  for(const [copy,source,hash] of [
  ['work-09-agent-lab.svg','projects/agent-lab/brand-mark.svg','89043c95dd565afb83a6926170ad9bdd3c24c8b40f6b4183eb8a3b16e9c86b64'],
@@ -98,6 +98,17 @@ test('every compact Work card carries a verified project brand or original resea
  ['work-06-ashegh-flow-academy.svg','ashegh-flow-academy/assets/brand-flow.svg','c339e678b41b7cad698362c6cef26b95e8d27e43633b9be098540207bc50dd07']]){assert.equal(sha(readFileSync(join(root,'assets',copy))),hash);assert.equal(sha(readFileSync(join(root,source))),hash)}
  assert.equal(sha(readFileSync(join(root,'assets/work-11-persian-asr-research.svg'))),'7ea10b56a8b395dc795e9fe80344c1cdc679b745a9afef82ce7b9a19ab256d80');
  assert.equal(sha(readFileSync(join(root,'assets/work-12-enterprise-ai-research.svg'))),'5c93426b9faaa1e317fd889909aed72108152d47ad4bd7c195c661f13280bbc1');
+});
+
+test('one public Halakoo OCR Work card preserves Speech Lab and the actual existing Space link',()=>{
+ const work=readFileSync(join(src,'src/content/home/work.html'),'utf8'),html=readFileSync(join(root,'index.html'),'utf8'),id='id="halakoo-ocr-work"';
+ assert.equal(work.split(id).length,2);assert.equal(html.split(id).length,2);assert.equal(work.split('id="speech-lab-work"').length,2);
+ const card=work.match(/<article\b[^>]*id="halakoo-ocr-work"[\s\S]*?<\/article>/)?.[0];
+ assert.ok(card);assert.ok(html.includes(card));assert.equal((card.match(/<a\b/g)||[]).length,1);
+ assert.ok(card.includes('href="https://huggingface.co/spaces/MohammadReza-Halakoo/TrustOCR-Demo"'));
+ assert.match(card,/<h3><span lang="en">Halakoo OCR<\/span><span lang="fa">تشخیص متن هلاکو<\/span><\/h3>/);
+ assert.doesNotMatch(card.replace('https://huggingface.co/spaces/MohammadReza-Halakoo/TrustOCR-Demo',''),/TRUST|model weights|libfile_|private model|chatgpt\.site/i);
+ assert.equal(sha(readFileSync(join(root,'assets/work-14-halakoo-ocr.svg'))),'53cfbb0e49f1e19e78b51d98b3ee49157fa91f72b33870538e1f4eca73b82721');
 });
 
 test('standalone portfolio search uses a real staged public route, shared source, and noindex query results',()=>{
@@ -113,7 +124,7 @@ test('standalone portfolio search uses a real staged public route, shared source
  assert.match(engine,/slice\(0,160\)/);assert.match(results,/redirect:'error'/);
  assert.doesNotMatch(results,/dangerouslySetInnerHTML|localStorage|api[_-]?key|tinyasr|navigator\.mediaDevices/i);
  assert.doesNotMatch(readFileSync(join(root,'sitemap.xml'),'utf8'),/\/search\//);
- assert.equal((home.match(/<a\b[^>]*\bhref="/g)||[]).length,75);
+ assert.equal((home.match(/<a\b[^>]*\bhref="/g)||[]).length,76);
  for(const path of html.matchAll(/(?:src|href)="([^"]*portfolio-astro-assets\/[^"]+)"/g))assert.ok(existsSync(resolve(dirname(join(root,'search/index.html')),path[1])),path[1]);
 });
 
