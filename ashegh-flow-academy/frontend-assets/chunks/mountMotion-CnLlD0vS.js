@@ -1,5 +1,5 @@
 import { a as e, i as t, n, t as r } from "./jsx-runtime-lYcfFNjY.js";
-// .english-src/motionManifest.ts
+// src/motionManifest.ts
 var i = /* @__PURE__ */ e(t(), 1), a = n(), o = (e, t) => [e, t], s = (e, t, n, r, i) => ({
 	kind: e,
 	series: t,
@@ -262,7 +262,8 @@ function b({ lang: e }) {
 							stroke: "#d0dfeb",
 							strokeDasharray: "5 5"
 						}),
-						/* @__PURE__ */ m.jsx("text", {
+						t < 2 && /* @__PURE__ */ m.jsx("text", {
+							"data-axis-origin": !0,
 							x: "25",
 							y: "107",
 							fill: "#d0dfeb",
@@ -405,7 +406,7 @@ function b({ lang: e }) {
 		]
 	});
 }
-// .english-src/WalkForwardStage.tsx
+// src/WalkForwardStage.tsx
 var x = [
 	["توسعه", "Development"],
 	["قفل قواعد", "Freeze rules"],
@@ -592,7 +593,7 @@ function C({ lang: e }) {
 		]
 	});
 }
-// .english-src/RecallReplayStage.tsx
+// src/RecallReplayStage.tsx
 var w = [
 	["بازیابی", "Recall"],
 	["تطبیق", "Compare"],
@@ -706,7 +707,7 @@ function E({ lang: e }) {
 		]
 	});
 }
-// .english-src/motionData.ts
+// src/motionData.ts
 var D = {
 	meta: {
 		instrument: "XAUUSD OTC quote midpoint",
@@ -2902,7 +2903,7 @@ function re(e) {
 		low: Math.min(...t.map((e) => e[3]))
 	};
 }
-// .english-src/CausalReplayStage.tsx
+// src/CausalReplayStage.tsx
 var P = /* @__PURE__ */ new Set([
 	"4:1",
 	"5:1",
@@ -3731,7 +3732,7 @@ function de({ id: e, lang: t }) {
 		]
 	});
 }
-// .english-src/BosReplayStage.tsx
+// src/BosReplayStage.tsx
 var q = [
 	4,
 	8,
@@ -4769,7 +4770,7 @@ function ut(e) {
 		children: [/* @__PURE__ */ m.jsx("summary", { children: X(e.lang) }), /* @__PURE__ */ m.jsx($, { ...e })]
 	})] }) : /* @__PURE__ */ m.jsx($, { ...e });
 }
-// .english-src/mountMotion.tsx
+// src/mountMotion.tsx
 function dt(e, t, n, r) {
 	let i = a.createRoot(e);
 	return i.render(/* @__PURE__ */ m.jsx(ut, {

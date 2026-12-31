@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');assert not errors,errors;assert not outside,outside
     p.locator('#motionPreviewLesson').select_option('1');cost=p.locator('[data-cost-stage="11:1"]');cost.wait_for()
     assert cost.locator('output').inner_text()=='1 / 3';assert cost.locator('[data-value]').evaluate_all('xs=>xs.map(e=>Number(e.dataset.value))')==[2,-1,1,-1]
-    assert cost.locator('[data-example-total]').inner_text()=='1';assert cost.locator('[data-drawdown]').count()==0
+    assert cost.locator('[data-example-total]').inner_text()=='1';assert cost.locator('[data-drawdown]').count()==0;assert cost.locator('[data-axis-origin]').count()==1
     assert cost.locator('.bos-controls button').evaluate_all('xs=>xs.every(e=>e.getBoundingClientRect().height>=44&&e.getBoundingClientRect().width>=44)')
     shape=cost.locator('.cost-shape').first
     duration=shape.evaluate('e=>getComputedStyle(e).transitionDuration')
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     p.wait_for_function("document.querySelector('[data-cost-stage] .cost-shape').getBBox().height===70")
     cost.locator('.bos-controls button').nth(1).click();assert cost.locator('output').inner_text()=='3 / 3'
     assert cost.locator('[data-cumulative]').evaluate_all('xs=>xs.map(e=>Number(e.dataset.cumulative))')==[0,1.75,.5,1.25,0]
-    assert cost.locator('[data-drawdown]').get_attribute('data-drawdown')=='1.75'
+    assert cost.locator('[data-drawdown]').get_attribute('data-drawdown')=='1.75';assert cost.locator('[data-axis-origin]').count()==0
     assert cost.locator('.cost-metrics b').all_inner_texts()==['0','1.75','3']
     assert cost.locator('.bos-controls button').nth(1).is_disabled()
     cost.locator('.bos-controls button').first.click();assert cost.locator('[data-drawdown]').count()==0

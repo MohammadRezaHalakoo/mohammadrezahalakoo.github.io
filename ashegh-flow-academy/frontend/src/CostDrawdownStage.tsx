@@ -27,7 +27,7 @@ export function CostDrawdownStage({lang}:{lang:Lang}){
  <svg className="bos-candle-scene evidence-graphic" viewBox="0 0 460 205" role="img" aria-label={step===2?t('مسیر تجمعی و افت فرضی','Hypothetical cumulative path and drawdown'):t('چهار نتیجه فرضی مثبت و منفی','Four hypothetical positive and negative outcomes')}>
  <rect width="460" height="205" rx="12" fill="#102536"/>
  <line x1="26" x2="434" y1="115" y2="115" stroke="#d0dfeb" strokeDasharray="5 5"/>
- <text x="25" y="107" fill="#d0dfeb" fontSize="13">0</text>
+ {step<2&&<text data-axis-origin x="25" y="107" fill="#d0dfeb" fontSize="13">0</text>}
  {step<2?values.map((v,i)=><g key={i} data-outcome={i+1} data-value={v}><rect className="cost-shape" x={x(i)} width="65" rx="5" fill={v>=0?'#7ce4c8':'#ffb0ac'} style={{y:Math.min(115,y(v))+'px',height:Math.abs(v)*40+'px'} as CSSProperties}/><text x={x(i)+32.5} y={v>=0?y(v)-9:y(v)+16} fill="#edf5fa" textAnchor="middle" fontSize="15">{v>0?'+':''}{v}</text><text x={x(i)+32.5} y="191" fill="#d0dfeb" textAnchor="middle" fontSize="14">{i+1}</text></g>):
  <g className="bos-enter" data-drawdown={result.drawdown}><path d={result.path.map((v,i)=>(i===0?'M':'L')+lineX(i)+' '+y(v)).join(' ')} fill="none" stroke="#7ce4c8" strokeWidth="3"/>{result.path.map((v,i)=><g key={i} data-cumulative={v}><circle cx={lineX(i)} cy={y(v)} r="5" fill="#ffd27e"/><text x={lineX(i)} y={y(v)-10} fill="#edf5fa" fontSize="13" textAnchor="middle">{v}</text></g>)}<line x1={lineX(1)} x2={lineX(4)} y1={y(1.75)} y2={y(1.75)} stroke="#ffd27e" strokeDasharray="4 4"/><line x1="437" x2="437" y1={y(1.75)} y2={y(0)} stroke="#ffd27e" strokeWidth="3"/><text x="420" y="163" textAnchor="end" fill="#ffd27e" fontSize="14">{t('افت','Drawdown')} 1.75</text></g>}
  </svg>
