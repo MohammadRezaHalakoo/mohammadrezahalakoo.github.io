@@ -1,4 +1,5 @@
 import {chromium} from 'playwright';
+import {runChapterShellAcceptance} from './erp-chapter-shell-acceptance.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {chapters,lessons} from '../src/components/public-erp-curriculum.ts';
@@ -24,6 +25,7 @@ try{
    assert.deepEqual(await page.locator('[data-lesson]').evaluateAll(es=>es.map(e=>e.dataset.lesson)),expected.map(l=>l.id));
    assert.equal(await page.locator('a[href="../../#chapter-'+(i+1)+'"]').count(),1);
    assert.deepEqual(await page.locator('[data-lesson] a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),expected.map(l=>'../../#lesson-'+l.id));
+   assert.equal(await page.locator('.guide-brand img').count(),1);assert.equal(await page.locator('.guide-nav a').count(),5);await hit(page.locator('.guide-nav a'));assert.equal(await page.locator('.guide-settings').isVisible(),false);
    await hit(page.locator('.tap'));await hit(page.locator('summary'));await gutter(page.locator('main'),width);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
    const motion=page.locator('[data-erp-motion="erp-5"]');assert.equal(await motion.count(),i===2?1:0);if(i===2){assert.equal(await motion.locator('[data-part=stock]').count(),5);assert.equal(await motion.locator('[data-part=gap]').count(),7);assert.match(await motion.locator('figcaption').innerText(),/12 needed − 5 available = 7 units/);await motion.scrollIntoViewIfNeeded();const cell=motion.locator('[data-part=stock]').first(),transform=()=>cell.evaluate(e=>getComputedStyle(e,'::after').transform);await page.waitForTimeout(1000);const x=await transform();await page.waitForTimeout(400);assert.notEqual(x,await transform());await hit(motion.locator('label'));await motion.locator('input').focus();await page.keyboard.press('Space');assert(await motion.locator('input').isChecked());assert.equal(await cell.evaluate(e=>getComputedStyle(e,'::after').animationName),'none');await page.keyboard.press('Space');await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await cell.evaluate(e=>getComputedStyle(e,'::after').animationName),'none');await page.emulateMedia({reducedMotion:'no-preference'});console.log('PASS public procurement semantic motion and still-view',width,colorScheme);}
@@ -41,4 +43,5 @@ try{
   const heading=p.locator('.lesson-hero h1');await heading.waitFor({state:'visible'});assert((await heading.innerText()).includes(l.title));assert.equal(new URL(p.url()).hash,'#lesson-'+l.id);
   console.log('PASS existing chapter+lesson interactive hashes',chapterSlugs[i],l.id);await p.close();
  }
+ await runChapterShellAcceptance(browser,root,base);
 }finally{await browser.close();server.kill()}

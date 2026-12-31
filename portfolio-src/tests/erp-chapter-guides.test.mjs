@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {guideBootstrap,guideInteraction} from '../scripts/erp-chapter-shell.mjs';
 import {chapters,lessons} from '../src/components/public-erp-curriculum.ts';
 import {chapterSlugs,chapterPath,chapterCanonical,attachChapterDirectory,renderChapterDirectory,renderChapter} from '../scripts/erp-chapter-guides.mjs';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
@@ -26,7 +27,10 @@ test('11 public chapter pages cover all 61 approved lessons exactly once and onl
   const ids=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(x=>x[1]);
   assert.deepEqual(ids,expected.map(x=>x.id));covered.push(...ids);
   for(const l of expected)assert.ok(html.includes('href="../../#lesson-'+l.id+'"'));
-  assert.doesNotMatch(html,/<script|<iframe|libfile_|AtraPahage|ORCA_TEACHER|chatgpt\.site|api[_-]?key/i);
+  // Static lessons remain crawlable without JS; only exact local display preference scripts are permitted.
+  assert.equal(html.split(guideBootstrap).length,2);assert.equal(html.split(guideInteraction).length,2);
+  assert.doesNotMatch(html.replace(guideBootstrap,'').replace(guideInteraction,''),/<script|<iframe|libfile_|AtraPahage|ORCA_TEACHER|chatgpt\.site|api[_-]?key/i);
+  assert.equal((html.match(/data-erp-guide-shell/g)||[]).length,1);assert.ok(html.includes('src="../../brand-mark.svg"'));assert.ok(html.includes('data-erp-guide-navigation'));assert.ok(html.includes('Public chapter lessons'));
  }
  assert.equal(covered.length,61);assert.deepEqual([...covered].sort(),lessons.map(l=>l.id).sort());
  assert.equal(new Set(covered).size,61);
