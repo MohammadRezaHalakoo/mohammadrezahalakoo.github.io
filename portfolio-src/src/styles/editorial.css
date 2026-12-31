@@ -68,9 +68,8 @@ html[lang=en] .editorial-home [lang=fa],html[lang=en] .editorial-header [lang=fa
 .editorial-header .editorial-masthead > .mark,.editorial-header .editorial-masthead > .controls{grid-area:auto;min-width:0}
 .editorial-header .editorial-masthead > .masthead-caption{grid-area:auto;justify-self:center}
 .editorial-home .editorial-intro h1{max-width:none;overflow-wrap:normal;word-break:normal;font-size:clamp(35px,4.55vw,64px)}
-html[lang=fa] .editorial-home :is(.proof-arrow,.chronicle-icon){font-family:"Portfolio Estedad",system-ui,sans-serif}
-html[lang=en] .editorial-home .proof-arrow{font-size:0;display:block;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;position:relative;margin:4px 1px 0 2px}
-html[lang=en] .editorial-home .proof-arrow:after{content:"";position:absolute;inset:auto 0 0 auto;width:10px;height:2px;background:currentColor;transform:rotate(-45deg);transform-origin:right center}
+html[lang=fa] .editorial-home .chronicle-icon{font-family:"Portfolio Estedad",system-ui,sans-serif}
+.editorial-home .proof-arrow{display:block;width:12px;height:12px;flex:none;margin:4px 0 0}
 html[lang=fa] .editorial-header .editorial-masthead{direction:rtl}
 @media(max-width:580px){.editorial-header .editorial-masthead{grid-template-columns:minmax(0,1fr) auto;gap:6px;min-height:62px}.editorial-header .editorial-masthead > .mark{white-space:nowrap;display:flex;justify-self:start;margin:0}.editorial-header .editorial-masthead > .controls{justify-self:end;gap:4px}.editorial-header .mark small{display:none}.editorial-home .editorial-intro h1{font-size:clamp(31px,8.5vw,47px);overflow-wrap:anywhere}.editorial-tab-shell .ant-tabs-nav{position:fixed;inset:auto 0 0;z-index:20;box-shadow:0 -4px 16px #0002;padding-inline:12px;border-top:1px solid var(--ed-rule)}.editorial-home{padding-bottom:61px}}
 @media(max-width:767px){
