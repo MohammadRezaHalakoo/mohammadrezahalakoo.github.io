@@ -35,8 +35,8 @@ jobs:
           # indexes during rolling Pages deployment; no arbitrary stale files.
           retired={Path(k):v for k,v in json.loads(Path('retired-assets.json').read_text()).items()}
           assert not (generated & set(retired))
-          assert set(retired)=={Path('assets/index-Dexoa7gZ.js'),Path('assets/index-BCSsX9LK.css'),Path('assets/index-B5tHL94H.js'),Path('assets/index-BYgDBoeU.css'),Path('assets/main-BkdzNDvI.css'),Path('assets/main-C1v-knFY.js')}
-          assert len(retired)==6 and sum(p.suffix=='.js' for p in retired)==3 and sum(p.suffix=='.css' for p in retired)==3
+          assert set(retired)=={Path('assets/index-Dexoa7gZ.js'),Path('assets/index-BCSsX9LK.css'),Path('assets/index-B5tHL94H.js'),Path('assets/index-BYgDBoeU.css'),Path('assets/main-BkdzNDvI.css'),Path('assets/main-C1v-knFY.js'),Path('assets/main-CewdiV9-.js'),Path('assets/main-KJgb-Vmv.css')}
+          assert len(retired)==8 and sum(p.suffix=='.js' for p in retired)==4 and sum(p.suffix=='.css' for p in retired)==4
           assert generated | set(retired) == actual, (generated,retired,actual)
           for rel in generated:
               assert (dist/rel).read_bytes() == (parent/rel).read_bytes(), rel
