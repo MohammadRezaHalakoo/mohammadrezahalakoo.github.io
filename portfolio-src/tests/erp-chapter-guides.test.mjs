@@ -15,6 +15,8 @@ test('11 public chapter pages cover all 61 approved lessons exactly once and onl
   const html=renderChapter(i),expected=lessons.filter(l=>l.chapter===i);
   assert.equal(read('../../'+chapterPath(i)),html);
   assert.equal((html.match(/<h1>/g)||[]).length,1);
+  assert.equal((html.match(/data-erp-motion="erp-5"/g)||[]).length,i===2?1:0);
+  if(i===2){assert.equal((html.match(/data-part="stock"/g)||[]).length,5);assert.equal((html.match(/data-part="gap"/g)||[]).length,7);assert.ok(html.includes('12 needed − 5 available = 7 units to supply'));}
   assert.ok(html.includes('href="'+chapterCanonical(i)+'"'));
   assert.ok(root.includes('href="chapters/'+chapterSlugs[i]+'/"'));
   assert.ok(html.includes('href="../../#chapter-'+(i+1)+'"'));
