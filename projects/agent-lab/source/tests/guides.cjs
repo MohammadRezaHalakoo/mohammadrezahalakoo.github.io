@@ -15,6 +15,8 @@ const server=http.createServer((req,res)=>{try{let f=path.join(root,decodeURICom
   for(const id of ids){
    assert.equal((await page.goto(url+'/learn/'+id+'/')).status(),200);
    assert.equal(await page.locator('h1').count(),1);
+   const crumb=page.locator('header .crumbs'),home=crumb.locator('a'),current=crumb.locator('[aria-current=page]');
+   const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());assert.equal(schema['@type'],'BreadcrumbList');assert.equal(await crumb.locator('li').count(),2);assert.equal(await home.getAttribute('href'),'../../');assert.equal(await current.textContent(),await page.locator('h1').textContent());assert.deepEqual(schema.itemListElement,[{'@type':'ListItem',position:1,name:await home.textContent(),item:'https://mohammadrezahalakoo.github.io/projects/agent-lab/'},{'@type':'ListItem',position:2,name:await current.textContent(),item:'https://mohammadrezahalakoo.github.io/projects/agent-lab/learn/'+id+'/'}]);assert(await home.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44}));
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://mohammadrezahalakoo.github.io/projects/agent-lab/learn/'+id+'/');
    assert.equal(await page.locator('a[href="../../#'+id+'/input"]').count(),1);
    assert.equal(await page.locator('.related a').count(),2);
