@@ -1,4 +1,6 @@
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {tabs} from '../src/catalog-search.ts';
+import {directoryCSS,renderDirectory,renderGuide} from './explainer-pages.mjs';
 import {renderPage,renderSearch} from '../.prerender/page.mjs';
 const path=new URL('../dist/index.html',import.meta.url),html=readFileSync(path,'utf8');
 const anchor='<div id="root"></div>';
@@ -7,7 +9,9 @@ const responsiveGuideStyle="<style id=\"agent-lab-responsive-guide-contract\">/*
 if(html.split('</head>').length!==2)throw Error('Missing unique head');
 const markup=renderPage();
 if(!markup.includes('<h1'))throw Error('SSR home is missing content');
-writeFileSync(path,html.replace('</head>',responsiveGuideStyle+'</head>').replace(anchor,'<div id="root" data-prerender="home">'+markup+'</div><noscript><p>برای اجرای آزمایش و کار با ابزارهای تعاملی، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>'));
+if(html.split('</body>').length!==2)throw Error('Missing unique body');
+writeFileSync(path,html.replace('</head>',responsiveGuideStyle+directoryCSS+'</head>').replace(anchor,'<div id="root" data-prerender="home">'+markup+'</div><noscript><p>برای اجرای آزمایش و کار با ابزارهای تعاملی، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>').replace('</body>',renderDirectory()+'</body>'));
+for(const id of tabs){const folder=new URL('../dist/learn/'+id+'/',import.meta.url);mkdirSync(folder,{recursive:true});writeFileSync(new URL('index.html',folder),renderGuide(id));}
 
 const searchPath=new URL('../dist/search/index.html',import.meta.url),searchHtml=readFileSync(searchPath,'utf8');
 if(searchHtml.split(anchor).length!==2)throw Error('Missing unique SSR search root');

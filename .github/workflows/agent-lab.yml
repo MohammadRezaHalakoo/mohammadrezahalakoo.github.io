@@ -40,6 +40,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/agentqa" --no-audit --no-fund --ignore-scripts playwright@1.62.1 axe-core@4.14.1
           CHROME_PATH="$(command -v google-chrome)" node tests/home-graph.cjs
           CHROME_PATH="$(command -v google-chrome)" node tests/search.cjs
+          CHROME_PATH="$(command -v google-chrome)" node tests/guides.cjs
       - name: Shared catalogue voice search and privacy acceptance
         run: |
           python3 -m venv "$RUNNER_TEMP/catalog-voice-browser"
