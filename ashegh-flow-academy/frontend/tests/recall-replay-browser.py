@@ -24,6 +24,18 @@ with sync_playwright() as pw:
     old=s1.locator('xpath=following-sibling::details[1]');assert not old.evaluate('e=>e.open');old.locator('summary').click();assert old.locator('.motion-lab').is_visible();old.locator('summary').click()
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');assert not errors,errors;assert not outside,outside
     p.add_script_tag(path=os.environ['AF_AXE_PATH']);issues=s1.evaluate("async e=>(await axe.run(e,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)");assert not issues,issues
+    p.goto(base+('/' if l=='fa' else '/index.en.html'),wait_until='domcontentloaded');p.locator('[data-open-ch="11"]').click();p.locator('#motionPreviewOpen').click();p.locator('#motionPreviewLesson').select_option('2');wf=p.locator('[data-walk-forward-stage="11:2"]');wf.wait_for()
+    assert wf.locator('output').inner_text()=='1 / 3';assert wf.locator('[data-known="true"]').count()==4;assert wf.locator('[data-rules-frozen]').count()==0
+    assert wf.locator('.bos-controls button').evaluate_all('xs=>xs.every(e=>e.getBoundingClientRect().height>=44&&e.getBoundingClientRect().width>=44)')
+    wf.locator('.bos-controls button').nth(1).focus();p.keyboard.press('Enter');assert wf.locator('output').inner_text()=='2 / 3';assert wf.locator('[data-known="true"]').count()==6;assert wf.locator('[data-rules-frozen="yes"]').count()==1
+    wf.locator('.bos-controls button').nth(1).click();assert wf.locator('output').inner_text()=='3 / 3';assert wf.locator('[data-known="true"]').count()==8
+    cell=wf.locator('[data-phase="2"] .bos-enter').first
+    assert cell.evaluate('e=>getComputedStyle(e).animationName')==('none' if mode=='reduce' else 'bos-appear')
+    wf.locator('.bos-controls button').last.click();assert wf.locator('[data-known="true"]').count()==4;assert wf.locator('[data-rules-frozen]').count()==0
+    oldwf=wf.locator('xpath=following-sibling::details[1]');assert not oldwf.evaluate('e=>e.open');oldwf.locator('summary').click();assert oldwf.locator('.motion-lab').is_visible();oldwf.locator('summary').click()
+    p.add_script_tag(path=os.environ['AF_AXE_PATH']);issues=wf.evaluate("async e=>(await axe.run(e,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)");assert not issues,issues
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');assert not errors,errors;assert not outside,outside
+    print('PASS walk-forward dedicated',w,l,mode,flush=True)
     print('PASS',w,l,mode,flush=True);p.close()
  b.close()
 s.shutdown()
