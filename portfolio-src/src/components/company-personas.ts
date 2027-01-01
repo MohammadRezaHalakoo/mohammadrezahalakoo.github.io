@@ -77,7 +77,7 @@ export const personas:Record<string,Persona>={
     "en": "Morteza Rajabi",
     "style": "lead",
     "accent": "#f5d08d",
-    "group": "trade"
+    "group": "trade-lead"
   },
   "research:risk": {
     "fa": "شایان",
@@ -234,25 +234,25 @@ export const personas:Record<string,Persona>={
     "group": "product"
   },
   "models:benchmark": {
-    "fa": "آرزو",
-    "en": "Arezu",
+    "fa": "امین توحیدی فر",
+    "en": "Amin Tohidifar",
     "style": "soft",
     "accent": "#d8a2d9",
-    "group": "models"
+    "group": "ai-lead"
   },
   "models:data-curator": {
-    "fa": "سروش",
-    "en": "Soroush",
+    "fa": "مهدی رفیعی",
+    "en": "Mahdi Rafiei",
     "style": "neutral",
     "accent": "#f5d08d",
-    "group": "models"
+    "group": "ai"
   },
   "models:experiment": {
-    "fa": "نیکی",
-    "en": "Niki",
+    "fa": "حبیب ابراهیمی",
+    "en": "Habib Ebrahimi",
     "style": "soft",
     "accent": "#82c7da",
-    "group": "models"
+    "group": "ai"
   },
   "frontend:react": {
     "fa": "عماد تقی پور",
@@ -317,7 +317,10 @@ export const personas:Record<string,Persona>={
     "accent": "#9fbaf0",
     "group": "marketing"
   },
-  "courier-0": {
+   "health:psychologist":{"fa":"آزاده","en":"Azadeh","style":"soft","accent":"#71c4b1","group":"health"},
+ "health:medical":{"fa":"حسام","en":"Hesam","style":"visor","accent":"#82c7da","group":"health"},
+ "health:wellness":{"fa":"پرنیان","en":"Parnian","style":"soft","accent":"#e9aa82","group":"health"},
+ "courier-0": {
     "fa": "مانی",
     "en": "Mani",
     "style": "neutral",
@@ -351,6 +354,7 @@ export const courierPersona=(id:string)=>personas[id];
 export const personaName=(p:Persona|undefined,lang:'fa'|'en')=>p?.[lang]??'';
 export const groupLabel=(p:Persona|undefined,lang:'fa'|'en')=>p&&groupLabels[p.group]?.[lang==='fa'?1:0]||'';
 const groupLabels:Record<string,[string,string]>={
+ "ai-lead":["AI team lead","مدیر تیم هوش مصنوعی"],"ai":["AI specialists","متخصصان هوش مصنوعی"],"trade-lead":["Trading team lead","مدیر تیم ترید"],"health":["Health & wellbeing","سلامت و رفاه"],
   "agents": ["Agent coordination","هماهنگی ایجنت‌ها"],
   "engineering": [
     "Engineering lead / C-level",

@@ -223,6 +223,9 @@ jobs:
       - name: Verify adaptive, high and performance WebGL render quality
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-render-quality-qa.mjs
+      - name: Verify AI and trading leads, wellbeing annex and voluntary illustrative visit
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-health-qa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
