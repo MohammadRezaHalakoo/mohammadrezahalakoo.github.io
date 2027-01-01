@@ -168,5 +168,7 @@ test('My Company public Work entry has exactly one route and no live agent claim
  assert.match(home,/id="my-company-work"/);assert.match(page,/name="robots" content="noindex,follow"/);
  assert.match(page,/historical|Historical/);assert.match(page,/AI Operations Office/);
  assert.doesNotMatch(page,/libfile_|chatgpt\.site|Bearer|raw_prompt/i);
- assert.equal((page.match(/class="office-room/g)||[]).length>=12,true);
+ assert.equal((page.match(/class="immersive-room-label/g)||[]).length,15);
+ assert.match(page,/class="immersive-dept-control"/);assert.match(page,/class="office-view-toggle"/);
+ assert.match(page,/office-static-directory|noscript/);assert.match(page,/not live operations/i);
 });
