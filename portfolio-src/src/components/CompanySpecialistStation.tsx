@@ -1,3 +1,4 @@
+import type {Persona} from './company-personas';
 import type {Specialist} from './company-office-specialists';
 function SignalArt({signal}:{signal:Specialist['signal']}){
  switch(signal){
@@ -20,13 +21,13 @@ function SignalArt({signal}:{signal:Specialist['signal']}){
  case 'network':return <g stroke="var(--station-accent)" fill="none"><path d="M35 17 51 27 69 17m-18 10 18 11m-18-11-16 11" strokeDasharray="3 2"/>{[[35,17],[69,17],[35,38],[69,38],[51,27]].map(([x,y],i)=><circle key={i} className={'cue-node d'+i%3} data-motion-cue={i===0?'dependency-routing':undefined} cx={x} cy={y} r={i===4?4:3} fill="var(--station-accent)"/>)}</g>;
  }
 }
-export function SpecialistStation({role,index=0}:{role:Specialist;index?:number}){
- return <svg className="specialist-station" data-signal={role.signal} data-specialist={role.id} viewBox="0 0 90 66" aria-hidden="true" style={{'--station-delay':(-index*0.47)+'s'} as React.CSSProperties}>
+export function SpecialistStation({role,index=0,persona}:{role:Specialist;index?:number;persona?:Persona}){
+ return <svg className="specialist-station" data-signal={role.signal} data-specialist={role.id} data-avatar={persona?.style??"neutral"} viewBox="0 0 90 66" aria-hidden="true" style={{'--station-delay':(-index*0.47)+'s'} as React.CSSProperties}>
  <path d="M3 47 43 29 86 47 45 64Z" fill="var(--office-raised)" stroke="var(--desk-edge)"/>
  <path d="M27 10h49q3 0 3 3v27q0 3-3 3H27q-3 0-3-3V13q0-3 3-3Z" fill="var(--monitor-frame)" stroke="var(--desk-edge)" strokeWidth="1.5"/>
  <SignalArt signal={role.signal}/><path d="M49 43v6m-8 0h18" stroke="var(--desk-edge)" strokeWidth="2" strokeLinecap="round"/>
  <path d="M29 51 48 45 72 51 51 58Z" fill="var(--desk-top)" stroke="var(--desk-edge)"/><path d="M38 52l14-4 10 3-14 4Z" fill="var(--office-paper)" stroke="var(--desk-edge)" strokeWidth=".8"/>
- <g className="station-robot"><ellipse cx="22" cy="58" rx="10" ry="3" fill="var(--desk-edge)" opacity=".6"/><path d="M13 44 31 44 33 56 11 56Z" fill="var(--station-accent)" stroke="var(--desk-edge)"/><path d="M16 56v5m12-5v5" stroke="var(--desk-edge)" strokeWidth="3" strokeLinecap="round"/><path className="cue-arm" d="M31 47l8 2 6 2" stroke="var(--office-paper)" strokeWidth="2.5" strokeLinecap="round"/><rect x="11" y="26" width="22" height="19" rx="5" fill="var(--office-paper)" stroke="var(--desk-edge)" strokeWidth="1.4"/><rect x="14" y="30" width="16" height="10" rx="3" fill="var(--monitor-frame)"/><circle cx="18.5" cy="35" r="1.8" fill="var(--station-accent)"/><circle cx="25.5" cy="35" r="1.8" fill="var(--station-accent)"/><path d="M22 26v-5" stroke="var(--station-accent)" strokeWidth="1.4"/><circle cx="22" cy="20" r="1.6" fill="var(--station-accent)"/></g>
+ <g className="station-robot"><ellipse cx="22" cy="58" rx="10" ry="3" fill="var(--desk-edge)" opacity=".6"/><path d="M13 44 31 44 33 56 11 56Z" fill="var(--station-accent)" stroke="var(--desk-edge)"/><path d="M16 56v5m12-5v5" stroke="var(--desk-edge)" strokeWidth="3" strokeLinecap="round"/><path className="cue-arm" d="M31 47l8 2 6 2" stroke="var(--office-paper)" strokeWidth="2.5" strokeLinecap="round"/><rect x="11" y="26" width="22" height="19" rx={persona?.style==="soft"?9:persona?.style==="lead"?3:5} fill={persona?.accent??"var(--office-paper)"} stroke="var(--desk-edge)" strokeWidth="1.4"/><rect x="14" y="30" width="16" height="10" rx="3" fill="var(--monitor-frame)"/><ellipse cx="18.5" cy="35" rx={persona?.style==="visor"?2.6:1.8} ry={persona?.style==="soft"?2.6:1.8} fill="var(--office-paper)"/><ellipse cx="25.5" cy="35" rx={persona?.style==="visor"?2.6:1.8} ry={persona?.style==="soft"?2.6:1.8} fill="var(--office-paper)"/><path d="M22 26v-5" stroke="var(--station-accent)" strokeWidth="1.4"/><circle cx="22" cy="20" r="1.6" fill="var(--station-accent)"/></g>
  </svg>
 }
 

@@ -12,7 +12,7 @@ export const estateFacilities=[
  {id:'security',en:'Security reception',fa:'حراست و پذیرش',descriptionEn:'Visitor reception and illustrative security monitors.',descriptionFa:'پذیرش مراجع و نمایشگرهای نمایشی حراست.',x:22.5,z:13,color:0x91b3c5},
  {id:'cafeteria',en:'Cafeteria',fa:'غذاخوری',descriptionEn:'Communal dining area with several tables.',descriptionFa:'غذاخوری مشترک با چند میز.',x:-22.5,z:19.5,color:0xe8ac73},
  {id:'infra',en:'Infrastructure lab',fa:'آزمایشگاه زیرساخت',descriptionEn:'Server racks and illustrative operational status.',descriptionFa:'رک‌های سرور و وضعیت نمایشی زیرساخت.',x:22.5,z:19.5,color:0x6ab8c5},
- {id:'management',en:'Management suite',fa:'اتاق مدیریت',descriptionEn:'A quiet office for planning and review.',descriptionFa:'اتاق آرام برای برنامه‌ریزی و بازبینی.',x:0,z:19.5,color:0xe6c16c},
+ {id:'management',en:'Halakoo · management office',fa:'اتاق هلاکو · مدیریت',descriptionEn:'A quiet office for planning and review.',descriptionFa:'اتاق هماهنگ‌کننده طلایی برای گزارش‌های نمایشی و مرور اولویت‌ها.',x:0,z:19.5,color:0xe6c16c},
 ] as const;
 export type EstateFacility=typeof estateFacilities[number];
 export const normalizeDestination=(value:string)=>({reception:'security',workstations:'home',prayer:'reflection',dining:'cafeteria'} as Record<string,string>)[value]||value;
