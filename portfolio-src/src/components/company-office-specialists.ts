@@ -72,10 +72,10 @@ export const roleDesigns: {department:string;roles:Specialist[]}[]=[
       },
       {
         "id": "diarization",
-        "en": "Speaker separation researcher",
-        "fa": "پژوهشگر تفکیک گوینده",
-        "taskEn": "Evaluate anonymous speaker-turn boundaries without identifying people.",
-        "taskFa": "مرز نوبت‌های گویندگی ناشناس را بدون شناسایی فرد ارزیابی می‌کند.",
+        "en": "Speech evaluation & research lead",
+        "fa": "سرپرست پژوهش و ارزیابی گفتار",
+        "taskEn": "Lead the sample speech quality evaluation, including anonymous speaker-turn boundaries.",
+        "taskFa": "ارزیابی نمونه کیفیت گفتار و مرز نوبت‌های گویندگی ناشناس را راهبری می‌کند.",
         "signal": "split"
       },
       {

@@ -35,6 +35,8 @@ const erpBrand="projects/erp-learning-lab/brand-mark.svg";
 writeOrVerify(erpBrand,readFileSync(join(dist,erpBrand)));
 const officeAmbience="projects/my-company/quiet-council.mp3";
 writeOrVerify(officeAmbience,readFileSync(join(dist,officeAmbience)));
+const newAmbience="projects/my-company/the-orchard-couriers.mp3";
+writeOrVerify(newAmbience,readFileSync(join(dist,newAmbience)));
 // Follow relative static-module chunk imports from hydrated islands; do not stage unrelated outputs.
 const chunkPattern=/["'`](?:\.\/|\/portfolio-astro-assets\/)([A-Za-z0-9._-]+\.js)["'`]/g;
 const pending=[...referenced];

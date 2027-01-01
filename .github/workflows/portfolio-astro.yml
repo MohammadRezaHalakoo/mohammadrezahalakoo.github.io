@@ -260,3 +260,63 @@ jobs:
           name: company-office-service-qa
           path: portfolio-src/.qa/company-service/
           if-no-files-found: ignore
+  company-office-life:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install exact frontend dependencies
+        working-directory: portfolio-src
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify canonical source and build
+        working-directory: portfolio-src
+        run: |
+          npm run check
+          npm run build
+          npm run verify
+      - name: Verify privacy cover, rotated reports, diverse visits, day lighting and tour
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-life-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: company-office-life-qa
+          path: portfolio-src/.qa/company-life/
+          if-no-files-found: ignore
+  company-office-command:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install exact frontend dependencies
+        working-directory: portfolio-src
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify canonical source and build
+        working-directory: portfolio-src
+        run: |
+          npm run check
+          npm run build
+          npm run verify
+      - name: Verify public evidence command room and gapless WebAudio playback
+        working-directory: portfolio-src
+        run: |
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-command-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-audio-loop-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: company-office-command-qa
+          path: |
+            portfolio-src/.qa/company-command/
+            portfolio-src/.qa/company-audio-loop/
+          if-no-files-found: ignore
