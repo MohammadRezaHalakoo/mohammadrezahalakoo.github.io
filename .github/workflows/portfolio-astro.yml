@@ -52,6 +52,9 @@ jobs:
       - name: Verify My Company public portfolio office, first paint and accessibility
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/company-office-acceptance.mjs
+      - name: Verify continuous office route movement and pause persistence
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-loop-qa.mjs
       - name: Verify standalone public Portfolio search route
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/portfolio-search-acceptance.mjs
