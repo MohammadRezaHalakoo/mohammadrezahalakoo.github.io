@@ -294,7 +294,7 @@ jobs:
           if-no-files-found: ignore
   company-office-command:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 24
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
@@ -316,6 +316,11 @@ jobs:
         run: |
           CHROME_PATH="$(command -v google-chrome)" node scripts/office-command-qa.mjs
           CHROME_PATH="$(command -v google-chrome)" node scripts/office-audio-loop-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-campus-v6-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-city-native-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-city-state-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-city-enlargement-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-city-perf-qa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -323,4 +328,9 @@ jobs:
           path: |
             portfolio-src/.qa/company-command/
             portfolio-src/.qa/company-audio-loop/
+            portfolio-src/.qa/company-campus-v6/
+            portfolio-src/.qa/company-city-native/
+            portfolio-src/.qa/company-city-state/
+            portfolio-src/.qa/company-city-enlargement/
+            portfolio-src/.qa/company-city-perf/
           if-no-files-found: ignore
