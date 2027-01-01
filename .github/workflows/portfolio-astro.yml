@@ -220,6 +220,9 @@ jobs:
       - name: Verify named personas, actual briefing route, varied dialogue and music
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-personas-qa.mjs
+      - name: Verify adaptive, high and performance WebGL render quality
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-render-quality-qa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

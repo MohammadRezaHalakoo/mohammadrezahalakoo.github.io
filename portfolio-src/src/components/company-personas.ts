@@ -210,7 +210,7 @@ export const personas:Record<string,Persona>={
     "en": "Amirhossein Zamani",
     "style": "visor",
     "accent": "#82c7da",
-    "group": "project"
+    "group": "agents"
   },
   "design:ux": {
     "fa": "علیرضا توزند جانی",
@@ -351,6 +351,7 @@ export const courierPersona=(id:string)=>personas[id];
 export const personaName=(p:Persona|undefined,lang:'fa'|'en')=>p?.[lang]??'';
 export const groupLabel=(p:Persona|undefined,lang:'fa'|'en')=>p&&groupLabels[p.group]?.[lang==='fa'?1:0]||'';
 const groupLabels:Record<string,[string,string]>={
+  "agents": ["Agent coordination","هماهنگی ایجنت‌ها"],
   "engineering": [
     "Engineering lead / C-level",
     "تیم لید فنی / سطح C"

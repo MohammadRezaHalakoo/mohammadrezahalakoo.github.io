@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {personas,groupLabel,personaName} from './company-personas';
 import {specialistsFor} from './company-office-specialists';
-const groups=['project','product','engineering','people','devops','database','trade'];
+const groups=['project','product','engineering','people','devops','database','trade','agents'];
 export function CompanyPersonaDirectory({lang,onSelect}:{lang:'fa'|'en';onSelect:(department:string,index:number)=>void}){
  const [group,setGroup]=useState('project'),tr=(en:string,fa:string)=>lang==='fa'?fa:en;
  const members=Object.entries(personas).filter(([key,p])=>key.includes(':')&&p.group===group);
