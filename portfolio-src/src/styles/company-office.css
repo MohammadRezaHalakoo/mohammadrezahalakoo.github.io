@@ -12,3 +12,29 @@ body{margin:0;background:var(--office-bg);color:var(--office-text)}*{box-sizing:
 
 /* Integrated architectural plan and wall/door geometry. */
 .office-room{--room-floor:var(--office-raised)}.office-hall{display:none}.office-detail{scroll-margin-block-start:12px}.office-desk .office-avatar{transform-origin:center;transform-box:fill-box}.office-map[data-demo=on] .office-avatar{animation:office-desktop 2.8s ease-in-out infinite alternate}@media(min-width:1200px){.office-map{padding:10px 12px}.office-rooms{gap:0;grid-template-columns:repeat(4,minmax(0,1fr));border:3px solid var(--office-line);background:var(--office-line)}.office-room{border:2px solid var(--office-line);border-block-start:4px solid var(--room-line);border-radius:0;box-shadow:none;padding-block-end:13px}.office-room::after{content:'';position:absolute;inset-block-end:-2px;inset-inline-start:calc(50% - 14px);width:28px;height:4px;background:var(--office-raised);border-inline:2px solid var(--office-line)}.office-room[aria-pressed=true]{background:var(--office-raised);outline:2px solid var(--office-accent);outline-offset:-3px}.office-hall{grid-column:1/-1;min-height:26px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--office-raised);border-block:2px solid var(--office-line);color:var(--office-muted);font-size:.66rem}.hall-door{height:2px;flex:1;background:repeating-linear-gradient(90deg,transparent 0 7px,var(--office-line) 7px 12px)}.office-desk{max-height:88px}.office-room .room-title{font-size:.85rem}}@media(max-width:768px){.office-desk{max-height:52px}.office-room{padding-block-end:6px}.room-top{line-height:1}.office-room small{font-size:.63rem}}
+
+/* V2: a continuous, explicitly illustrative office loop, independent of evidence. */
+.office-motion-control{min-inline-size:44px;width:44px;padding:0;display:grid;place-items:center;flex:none;font-size:1.15rem!important}.office-motion-control:disabled{opacity:.55;cursor:default}
+.office-floor{position:relative;padding-inline:24px;background:var(--office-raised);border:2px solid var(--office-line);border-radius:8px;isolation:isolate}
+.office-rooms{gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border:0;background:transparent}
+.office-room{display:flex;flex-direction:column;justify-content:flex-start;background:var(--office-panel);border:2px solid var(--office-line);border-block-start:4px solid var(--room-line);border-radius:0;padding:7px 7px 10px;box-shadow:none}
+.office-room::after{content:'';position:absolute;inset-block-end:-2px;inset-inline-start:calc(50% - 13px);width:26px;height:4px;background:var(--office-raised);border-inline:2px solid var(--office-line);pointer-events:none}
+.office-room[aria-pressed=true]{background:var(--office-raised)}
+.office-room .room-title{min-block-size:0;font-size:clamp(.68rem,.88vw,.86rem);line-height:1.35;margin-block:2px}
+.office-room small{font-size:.64rem;line-height:1.3}
+.office-desk{margin-block-start:auto;max-height:88px}
+.office-hall{display:none;grid-column:1/-1;min-height:28px;align-items:center;justify-content:center;gap:12px;background:var(--office-raised);color:var(--office-muted);border-block:1px dashed var(--office-line);font-size:.61rem}
+.office-hall.hall-three{display:flex}.hall-door{height:1px;flex:1;background:repeating-linear-gradient(90deg,transparent 0 7px,var(--office-line) 7px 12px);opacity:.6}.hall-caption{opacity:1}
+.office-floor::before,.office-floor::after{content:'';position:absolute;top:5px;bottom:5px;width:1px;border-inline-start:1px dashed var(--office-line);pointer-events:none;z-index:0}.office-floor::before{left:7px}.office-floor::after{right:7px}
+.office-walkers{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.office-rover{position:absolute;left:0;top:0;width:25px;height:28px;display:block;offset-position:0 0;offset-anchor:50% 70%;offset-path:var(--walk-path);offset-rotate:0deg;animation:office-route var(--walk-duration) linear var(--walk-delay) infinite;filter:drop-shadow(0 1px 2px #07121645)}
+.office-rover-art{width:100%;height:100%;overflow:visible;display:block}
+.office-map .office-avatar{animation:office-work 3.8s ease-in-out infinite alternate}
+.office-map .office-room:nth-of-type(3n) .office-avatar{animation-delay:-1.6s}
+.office-map[data-motion=paused] .office-rover{animation-play-state:paused}
+.office-map[data-motion=paused] .office-avatar{animation-play-state:paused}
+@keyframes office-route{0%,12%{offset-distance:0%}44%,56%{offset-distance:50%}88%,100%{offset-distance:100%}}
+@keyframes office-work{0%,55%,100%{transform:translateY(0)}70%{transform:translateY(-1.5px)}85%{transform:translateY(0.5px)}}
+@media(min-width:1200px){.office-rooms{grid-template-columns:repeat(4,minmax(0,1fr))}.office-hall.hall-three{display:none}.office-hall.hall-four{display:flex}}
+@media(max-width:768px){.office-floor{padding-inline:20px}.office-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.office-hall.hall-three{display:none}.office-hall.hall-two{display:flex}.office-hall{min-height:22px}.office-room .room-title{font-size:.78rem}.office-room small{font-size:.61rem}.office-desk{max-height:60px}.office-rover{width:21px;height:24px}.office-floor::before{left:5px}.office-floor::after{right:5px}}
+@media(prefers-reduced-motion:reduce){.office-walkers{display:none}.office-map *{animation:none!important;transition:none!important}}
