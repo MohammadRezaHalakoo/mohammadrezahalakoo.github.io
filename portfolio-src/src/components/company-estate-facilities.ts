@@ -8,7 +8,7 @@ export const estateFacilities=[
  {id:'facilities-men',en:'Men’s facilities',fa:'سرویس آقایان',descriptionEn:'Privacy-first amenity; no agent is assigned a gender.',descriptionFa:'امکانات خصوصی؛ هیچ ایجنتی جنسیت‌گذاری نشده است.',x:22.5,z:0,color:0x9ea8c4},
  {id:'rest',en:'Rest lounge',fa:'اتاق استراحت',descriptionEn:'A quiet lounge with seating and greenery.',descriptionFa:'سالن آرام با نشیمن و فضای سبز.',x:-22.5,z:6.5,color:0x8bc4e3},
  {id:'webinar',en:'Webinar theatre',fa:'سالن وبینار',descriptionEn:'Presentation screen, lectern and audience seating.',descriptionFa:'نمایشگر ارائه، جایگاه سخنران و صندلی مخاطبان.',x:22.5,z:6.5,color:0x88a5ee},
- {id:'pantry',en:'Hospitality & pantry',fa:'خدمات و آبدارخانه',descriptionEn:'A small preparation counter and refreshments.',descriptionFa:'محل مسئول خدمات، چرخ پذیرایی و آماده‌سازی دمنوش و میان‌وعده‌های نمونه.',x:-22.5,z:13,color:0xe8c383},
+ {id:'pantry',en:'Hospitality & pantry',fa:'خدمات و آبدارخانه',descriptionEn:'A small preparation counter, vending machine and refreshments.',descriptionFa:'محل مسئول خدمات، چرخ پذیرایی، دستگاه فروش خودکار و آماده‌سازی دمنوش و میان‌وعده‌های نمونه.',x:-22.5,z:13,color:0xe8c383},
  {id:'security',en:'Security reception',fa:'حراست و پذیرش',descriptionEn:'Visitor reception and illustrative security monitors.',descriptionFa:'پذیرش مراجع و نمایشگرهای نمایشی حراست.',x:22.5,z:13,color:0x91b3c5},
  {id:'cafeteria',en:'Cafeteria',fa:'غذاخوری',descriptionEn:'Communal dining area with several tables.',descriptionFa:'غذاخوری مشترک با چند میز.',x:-22.5,z:19.5,color:0xe8ac73},
  {id:'infra',en:'Infrastructure lab',fa:'آزمایشگاه زیرساخت',descriptionEn:'Server racks and illustrative operational status.',descriptionFa:'رک‌های سرور و وضعیت نمایشی زیرساخت.',x:22.5,z:19.5,color:0x6ab8c5},

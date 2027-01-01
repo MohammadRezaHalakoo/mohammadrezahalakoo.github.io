@@ -1,0 +1,10 @@
+import test from'node:test';import assert from'node:assert/strict';import{monthAt,TOUR_DESTINATIONS}from'../src/components/company-tour.ts';
+test('default sample date Jan 21, Isfahan',()=>assert.deepEqual([monthAt().date,monthAt().destination.id],['2027-01-21','isfahan']));
+test('one distinct destination per first six months',()=>assert.equal(new Set(TOUR_DESTINATIONS.map((_,i)=>monthAt('2027-01',i).destination.id)).size,6));
+test('February Mashhad, March Kerman',()=>assert.deepEqual([monthAt('2027-02').destination.id,monthAt('2027-03').destination.id],['mashhad','kerman']));
+test('same month deterministic independent day',()=>assert.deepEqual(monthAt('2027-02-01'),monthAt('2027-02-28')));
+test('December year rollover',()=>assert.equal(monthAt('2026-12',1).date,'2027-01-21'));
+test('previous-month negative cycle',()=>assert.equal(monthAt('2027-01',-1).destination.id,'yazd'));
+test('invalid input defaults and invalid offset ignored',()=>assert.deepEqual(monthAt('invalid',NaN),monthAt()));
+test('rotation repeats every six months',()=>assert.equal(monthAt('2027-07').destination.id,'isfahan'));
+test('preview bounded ±120 months',()=>assert.equal(monthAt('2027-01',10000).date,'2037-01-21'));

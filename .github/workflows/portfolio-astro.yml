@@ -316,6 +316,7 @@ jobs:
         run: |
           CHROME_PATH="$(command -v google-chrome)" node scripts/office-command-qa.mjs
           CHROME_PATH="$(command -v google-chrome)" node scripts/office-audio-loop-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-campus-v6-qa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -323,4 +324,5 @@ jobs:
           path: |
             portfolio-src/.qa/company-command/
             portfolio-src/.qa/company-audio-loop/
+            portfolio-src/.qa/company-campus-v6/
           if-no-files-found: ignore
