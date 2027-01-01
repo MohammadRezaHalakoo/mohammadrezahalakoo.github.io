@@ -320,6 +320,7 @@ jobs:
           CHROME_PATH="$(command -v google-chrome)" node scripts/office-city-native-qa.mjs
           CHROME_PATH="$(command -v google-chrome)" node scripts/office-city-state-qa.mjs
           CHROME_PATH="$(command -v google-chrome)" node scripts/office-city-enlargement-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-city-perf-qa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -331,4 +332,5 @@ jobs:
             portfolio-src/.qa/company-city-native/
             portfolio-src/.qa/company-city-state/
             portfolio-src/.qa/company-city-enlargement/
+            portfolio-src/.qa/company-city-perf/
           if-no-files-found: ignore
