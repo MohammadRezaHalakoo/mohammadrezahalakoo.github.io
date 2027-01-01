@@ -122,8 +122,8 @@ export const personas:Record<string,Persona>={
     "group": "product"
   },
   "quality:release": {
-    "fa": "سامان",
-    "en": "Saman",
+    "fa": "میلاد اسماعیلیان",
+    "en": "Milad Esmaeilian",
     "style": "visor",
     "accent": "#82c7da",
     "group": "quality"
@@ -143,8 +143,8 @@ export const personas:Record<string,Persona>={
     "group": "devops"
   },
   "infra:runtime": {
-    "fa": "سید محمد طباطبایی",
-    "en": "Seyed Mohammad Tabatabaei",
+    "fa": "امیرحسین افتخاری کنزرکی",
+    "en": "Amirhossein Eftekhari Kanzaraki",
     "style": "neutral",
     "accent": "#9fbaf0",
     "group": "devops"
@@ -320,6 +320,7 @@ export const personas:Record<string,Persona>={
    "health:psychologist":{"fa":"آزاده","en":"Azadeh","style":"soft","accent":"#71c4b1","group":"health"},
  "health:medical":{"fa":"حسام","en":"Hesam","style":"visor","accent":"#82c7da","group":"health"},
  "health:wellness":{"fa":"پرنیان","en":"Parnian","style":"soft","accent":"#e9aa82","group":"health"},
+  "service-attendant":{"fa":"هومن","en":"Houman","style":"neutral","accent":"#f5d08d","group":"service"},
  "courier-0": {
     "fa": "مانی",
     "en": "Mani",
@@ -354,6 +355,7 @@ export const courierPersona=(id:string)=>personas[id];
 export const personaName=(p:Persona|undefined,lang:'fa'|'en')=>p?.[lang]??'';
 export const groupLabel=(p:Persona|undefined,lang:'fa'|'en')=>p&&groupLabels[p.group]?.[lang==='fa'?1:0]||'';
 const groupLabels:Record<string,[string,string]>={
+ "service":["Hospitality service","مسئول خدمات"],"quality":["Quality and software delivery","کنترل کیفیت و تحویل نرم‌افزار"],
  "ai-lead":["AI team lead","مدیر تیم هوش مصنوعی"],"ai":["AI specialists","متخصصان هوش مصنوعی"],"trade-lead":["Trading team lead","مدیر تیم ترید"],"health":["Health & wellbeing","سلامت و رفاه"],
   "agents": ["Agent coordination","هماهنگی ایجنت‌ها"],
   "engineering": [

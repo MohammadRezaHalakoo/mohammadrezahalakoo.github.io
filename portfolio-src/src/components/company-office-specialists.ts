@@ -167,8 +167,8 @@ export const roleDesigns: {department:string;roles:Specialist[]}[]=[
       },
       {
         "id": "release",
-        "en": "Release evidence auditor",
-        "fa": "ممیز شواهد انتشار",
+        "en": "Quality & software delivery lead",
+        "fa": "مسئول کنترل کیفیت و تحویل نرم‌افزار",
         "taskEn": "Confirm build receipts and exact public version boundaries.",
         "taskFa": "رسید ساخت و مرز دقیق نسخه عمومی را تأیید می‌کند.",
         "signal": "stamp"
@@ -196,8 +196,8 @@ export const roleDesigns: {department:string;roles:Specialist[]}[]=[
       },
       {
         "id": "runtime",
-        "en": "Runtime optimization engineer",
-        "fa": "مهندس بهینه‌سازی اجرا",
+        "en": "Infrastructure monitoring specialist",
+        "fa": "متخصص پایش و بهینه‌سازی زیرساخت",
         "taskEn": "Measure resource and context budget on correctly scoped tests.",
         "taskFa": "منابع و بودجه کانتکست را در آزمون‌های محدود اندازه می‌گیرد.",
         "signal": "chart"
