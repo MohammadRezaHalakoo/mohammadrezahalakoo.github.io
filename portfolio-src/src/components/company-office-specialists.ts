@@ -101,8 +101,8 @@ export const roleDesigns: {department:string;roles:Specialist[]}[]=[
       },
       {
         "id": "backtest",
-        "en": "Strategy researcher",
-        "fa": "پژوهشگر استراتژی",
+        "en": "Trading research lead",
+        "fa": "مدیر تیم ترید",
         "taskEn": "Compare causal strategies and costs using held-out historical samples.",
         "taskFa": "استراتژی‌ها و هزینه‌ها را روی نمونه‌های تاریخی خارج از آموزش مقایسه می‌کند.",
         "signal": "chart"
@@ -325,8 +325,8 @@ export const roleDesigns: {department:string;roles:Specialist[]}[]=[
     "roles": [
       {
         "id": "benchmark",
-        "en": "Benchmark engineer",
-        "fa": "مهندس بنچمارک",
+        "en": "AI team lead",
+        "fa": "مدیر تیم هوش مصنوعی",
         "taskEn": "Define comparable model cohorts, inputs and metric denominators.",
         "taskFa": "گروه‌های مقایسه‌پذیر مدل، داده ورودی و مخرج متریک را تعریف می‌کند.",
         "signal": "chart"
@@ -435,7 +435,36 @@ export const roleDesigns: {department:string;roles:Specialist[]}[]=[
         "signal": "check"
       }
     ]
-  }
+  },
+  {
+  "department": "health",
+  "roles": [
+    {
+      "id": "psychologist",
+      "en": "Psychology support specialist",
+      "fa": "متخصص روان‌شناسی",
+      "taskEn": "Illustrate a quiet, voluntary support consultation and referral to qualified care.",
+      "taskFa": "گفت‌وگوی حمایتی اختیاری و ارجاع به متخصص واجد صلاحیت را به‌صورت نمونه نمایش می‌دهد.",
+      "signal": "text"
+    },
+    {
+      "id": "medical",
+      "en": "Medical wellbeing specialist",
+      "fa": "متخصص پزشکی و سلامت",
+      "taskEn": "Illustrate appointment coordination and confidential referral, not diagnosis.",
+      "taskFa": "هماهنگی نوبت و ارجاع محرمانه را نمایش می‌دهد؛ نه تشخیص پزشکی.",
+      "signal": "check"
+    },
+    {
+      "id": "wellness",
+      "en": "Employee wellbeing coordinator",
+      "fa": "هماهنگ‌کننده رفاه کارکنان",
+      "taskEn": "Illustrate workplace breaks and voluntary wellbeing resources without personal records.",
+      "taskFa": "استراحت و منابع رفاهی اختیاری را بدون ثبت اطلاعات شخصی نمایش می‌دهد.",
+      "signal": "book"
+    }
+  ]
+}
 ];
 export const specialistsFor=(department:string):Specialist[]=>roleDesigns.find(group=>group.department===department)?.roles??[];
 

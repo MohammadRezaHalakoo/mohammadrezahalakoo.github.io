@@ -33,6 +33,8 @@ for(let i=0;i<chapterSlugs.length;i++)writeOrVerify(chapterPath(i),Buffer.from(r
 // Stage ERP product brand from canonical Astro public assets.
 const erpBrand="projects/erp-learning-lab/brand-mark.svg";
 writeOrVerify(erpBrand,readFileSync(join(dist,erpBrand)));
+const officeAmbience="projects/my-company/quiet-council.mp3";
+writeOrVerify(officeAmbience,readFileSync(join(dist,officeAmbience)));
 // Follow relative static-module chunk imports from hydrated islands; do not stage unrelated outputs.
 const chunkPattern=/["'`](?:\.\/|\/portfolio-astro-assets\/)([A-Za-z0-9._-]+\.js)["'`]/g;
 const pending=[...referenced];
