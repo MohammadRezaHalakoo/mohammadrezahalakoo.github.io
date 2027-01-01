@@ -20,7 +20,7 @@ permissions:
 jobs:
   reproducible:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
@@ -49,18 +49,6 @@ jobs:
         env:
           PORTFOLIO_EDITORIAL_QA_DIR: ${{ runner.temp }}/portfolio-editorial-qa
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/editorial-acceptance.mjs
-      - name: Verify My Company public portfolio office, first paint and accessibility
-        working-directory: portfolio-src
-        run: CHROME_PATH="$(command -v google-chrome)" node scripts/company-office-acceptance.mjs
-      - name: Verify continuous office route movement and pause persistence
-        working-directory: portfolio-src
-        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-loop-qa.mjs
-      - name: Verify robot-specific hover, touch and task bubbles
-        working-directory: portfolio-src
-        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-actor-hover-qa.mjs
-      - name: Verify network robot-specific task bubbles and keyboard controls
-        working-directory: portfolio-src
-        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-network-bubble-qa.mjs
       - name: Verify standalone public Portfolio search route
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/portfolio-search-acceptance.mjs
@@ -125,4 +113,88 @@ jobs:
         with:
           name: portfolio-editorial-qa
           path: ${{ runner.temp }}/portfolio-editorial-qa/
+          if-no-files-found: ignore
+
+  company-office-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install exact frontend dependencies
+        working-directory: portfolio-src
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify canonical source and build for browser acceptance
+        working-directory: portfolio-src
+        run: |
+          npm run check
+          npm run build
+          npm run verify
+      - name: Verify My Company public portfolio office, first paint and accessibility
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/company-office-acceptance.mjs
+      - name: Verify continuous office route movement and pause persistence
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-loop-qa.mjs
+      - name: Verify robot-specific hover, touch and task bubbles
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-actor-hover-qa.mjs
+      - name: Verify network robot-specific task bubbles and keyboard controls
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-network-bubble-qa.mjs
+      - name: Verify direct room entry and controlled camera zoom
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-camera-qa.mjs
+      - name: Verify contextual room footer and back navigation
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-focus-ui-qa.mjs
+      - name: Verify mobile app dock, touch tabs, header and safe areas
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-mobile-app-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: company-office-ui-qa
+          path: portfolio-src/.qa/
+          if-no-files-found: ignore
+  company-office-schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install exact frontend dependencies
+        working-directory: portfolio-src
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify canonical source and build for browser acceptance
+        working-directory: portfolio-src
+        run: |
+          npm run check
+          npm run build
+          npm run verify
+      - name: Verify all 13 physical facilities and specialist desks
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-scene-qa.mjs
+      - name: Verify actual scheduled visitor routing and pause
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-schedule-scene-qa.mjs
+      - name: Verify remaining scheduled rooms and separate arrival slots
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-extra-rooms-qa.mjs
+      - name: Verify integrated day clock, GSAP, Lottie and profile/tool details
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-motion-ui-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: company-office-schedule-qa
+          path: portfolio-src/.qa/
           if-no-files-found: ignore
