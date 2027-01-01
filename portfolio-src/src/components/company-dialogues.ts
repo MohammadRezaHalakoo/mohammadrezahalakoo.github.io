@@ -1,7 +1,7 @@
 export type DialogueKind='briefing'|'meeting';
 export type Dialogue={topic:[string,string];lines:Array<{speaker:[string,string];text:[string,string]}>};
 const n:['Noushin Goodarzi','نوشین گودرزی']=['Noushin Goodarzi','نوشین گودرزی'],h:['Mohammadreza Halakoo','محمدرضا هلاکو']=['Mohammadreza Halakoo','محمدرضا هلاکو'];
-const m1:[string,string]=['Engineering delegate','نماینده مهندسی'],m2:[string,string]=['Speech delegate','نماینده گفتار'],m3:[string,string]=['SEO delegate','نماینده سئو'];
+const m1:[string,string]=['Mohammad Khorsand','محمد خرسند'],m2:[string,string]=['Parsa','پارسا'],m3:[string,string]=['Mahsa','مهسا'];
 export const dialogues:Record<DialogueKind,Dialogue[]>={
  briefing:[
  {topic:['Illustrative Interior Ministry project · progress','نمونه پروژه وزارت کشور · روند کار'],lines:[{speaker:n,text:['I have grouped the sample requirements and marked the open questions.','نیازمندی‌های نمونه را دسته‌بندی و پرسش‌های باز را مشخص کردم.']},{speaker:h,text:['Show the evidence and next acceptance test before closing the item.','شواهد و آزمون پذیرش بعدی را مشخص کن، سپس تسک را ببندیم.']}]},
