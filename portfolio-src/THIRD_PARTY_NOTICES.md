@@ -2579,3 +2579,39 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## My Company V5 — motion runtimes and official brand references
+
+- GSAP 3.15.1 — Standard no-charge license, https://gsap.com/standard-license/ . Used only for a short transition in a regular website UI; not a competing visual animation builder. Exact package integrity `sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==`.
+- Lottie-web 5.13.0 — MIT, https://github.com/airbnb/lottie-web/blob/master/LICENSE.md . Exact package integrity `sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==`. The only Lottie animation used here is an original authored vector pulse with no external assets.
+
+The MIT License (MIT)
+
+Copyright (c) 2015 Bodymovin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+### Official tool marks (nominative identification only)
+All names/marks belong to their respective owners; references do not imply endorsement, partnership, actual runtime, or certification. The project uses its own identity and original glyphs for other tools. Exact official SVG bytes are self-contained in `company-role-logos.ts`, checked for no executable scripts or external references; no public CDN request. Do not alter the logos, recolor or use as project branding.
+
+- Python official logo device / Python Software Foundation: https://www.python.org/community/logos/ ; https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg ; SHA256 `baec8662a1461c2cacc326b54d2727cb2f1ce07ba02d00f5b826d035104f649f`.
+- TypeScript official blue mark, official asset pack ts-logo-128.svg: https://www.typescriptlang.org/branding/ ; SHA256 `25e995fa85ae9ff6b5749f4ffeb21b2fe71d74e9b8d8db8eac4b9732cd9ef287`.
+- Tailwind CSS official mark: https://tailwindcss.com/brand ; SHA256 `7c29d9706e21cb4dec8e2c19f7bcb7814df8c105ce28b684c88a5b3e2e98fb6d`.
+- Hugging Face official project-use asset: https://huggingface.co/brand ; https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg ; SHA256 `942cad1ccda905ac5a659dfd2d78b344fccfb84a8a3ac3721e08f488205638a0`.
+
+Stronghold Crusader inspiration refers only to the general management-simulation design pattern; no third-party game assets, animations, audio, logos, textures, maps, source or other creative content were copied.

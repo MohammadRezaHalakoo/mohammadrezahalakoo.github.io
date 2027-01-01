@@ -61,6 +61,18 @@ jobs:
       - name: Verify network robot-specific task bubbles and keyboard controls
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-network-bubble-qa.mjs
+      - name: Verify all 13 physical facilities and specialist desks
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-scene-qa.mjs
+      - name: Verify actual scheduled visitor routing and pause
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-schedule-scene-qa.mjs
+      - name: Verify remaining scheduled rooms and separate arrival slots
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-extra-rooms-qa.mjs
+      - name: Verify integrated day clock, GSAP, Lottie and profile/tool details
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-motion-ui-qa.mjs
       - name: Verify standalone public Portfolio search route
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/portfolio-search-acceptance.mjs
