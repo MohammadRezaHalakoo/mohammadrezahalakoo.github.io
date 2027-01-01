@@ -55,6 +55,12 @@ jobs:
       - name: Verify continuous office route movement and pause persistence
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-loop-qa.mjs
+      - name: Verify robot-specific hover, touch and task bubbles
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-actor-hover-qa.mjs
+      - name: Verify network robot-specific task bubbles and keyboard controls
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-network-bubble-qa.mjs
       - name: Verify standalone public Portfolio search route
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/portfolio-search-acceptance.mjs
