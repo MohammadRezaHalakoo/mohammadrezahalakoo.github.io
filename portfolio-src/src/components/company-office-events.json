@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "mode": "historical",
+  "asOf": "2027-01-01",
+  "sourceKind": "public_release",
+  "events": [
+    {
+      "id": "ai-18",
+      "department": "learning",
+      "date": "2027-01-01",
+      "sourceKind": "public_release",
+      "ref": "72572fe0021908058720e3c314c26ce2bb781bf6",
+      "title": {
+        "en": "AI Academy route quality update",
+        "fa": "به‌روزرسانی کیفیت مسیرهای آکادمی"
+      },
+      "url": "https://github.com/MohammadRezaHalakoo/trust-intelligence-academy-pages/pull/18",
+      "note": {
+        "en": "A published release milestone, not an active task.",
+        "fa": "نقطه عطف انتشار؛ نه فعالیت لحظه‌ای."
+      },
+      "timestamp": "2027-01-01T16:24:22Z"
+    },
+    {
+      "id": "trade-105",
+      "department": "research",
+      "date": "2027-01-01",
+      "sourceKind": "public_release",
+      "ref": "2191de9fe55d5efb1c8e3f03c0622efefc5302b0",
+      "title": {
+        "en": "Trade Academy compact navigation",
+        "fa": "ناوبری فشرده آکادمی ترید"
+      },
+      "url": "https://github.com/MohammadRezaHalakoo/mohammadrezahalakoo.github.io/pull/105",
+      "note": {
+        "en": "Educational interface update; not a strategy-performance claim.",
+        "fa": "به‌روزرسانی رابط آموزشی؛ نه ادعای عملکرد استراتژی."
+      },
+      "timestamp": "2027-01-01T13:21:39Z"
+    },
+    {
+      "id": "atlas-217",
+      "department": "infra",
+      "date": "2026-12-31",
+      "sourceKind": "public_release",
+      "ref": "b0c84eee3c0855661524b65b217e0936939e950c",
+      "title": {
+        "en": "Atlas mobile discovery",
+        "fa": "کشف ابزار اطلس در موبایل"
+      },
+      "url": "https://github.com/MohammadRezaHalakoo/ashegh-ai-tool-atlas-/pull/217",
+      "note": {
+        "en": "Public interface milestone; no runtime installation claim.",
+        "fa": "نقطه عطف رابط عمومی؛ بدون ادعای نصب ابزار."
+      },
+      "timestamp": "2026-12-31T15:26:19Z"
+    },
+    {
+      "id": "ocr-3b1658c",
+      "department": "vision",
+      "date": "2027-01-01",
+      "sourceKind": "public_release",
+      "ref": "3b1658c9807bc43678d3000193594f9bde56918d",
+      "title": {
+        "en": "Halakoo Vision OCR release",
+        "fa": "انتشار آزمایشگاه OCR هلاکو"
+      },
+      "url": "https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-vision-ocr/commit/3b1658c9807bc43678d3000193594f9bde56918d",
+      "note": {
+        "en": "Release evidence only. Accuracy is measured separately.",
+        "fa": "فقط شاهد انتشار؛ دقت جداگانه اندازه‌گیری می‌شود."
+      },
+      "timestamp": "2027-01-01T16:26:12Z"
+    },
+    {
+      "id": "speech-5647a35",
+      "department": "speech",
+      "date": "2027-01-01",
+      "sourceKind": "public_release",
+      "ref": "5647a35aa29c18cc8eba7e7033cb9e533653f306",
+      "title": {
+        "en": "Halakoo Speech Lab release",
+        "fa": "انتشار آزمایشگاه گفتار هلاکو"
+      },
+      "url": "https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-speech-lab/commit/5647a35aa29c18cc8eba7e7033cb9e533653f306",
+      "note": {
+        "en": "Release evidence only. No live transcription claim.",
+        "fa": "فقط شاهد انتشار؛ بدون ادعای رونویسی زنده."
+      },
+      "timestamp": "2027-01-01T16:28:56Z"
+    },
+    {
+      "id": "quality-18",
+      "department": "quality",
+      "date": "2027-01-01",
+      "sourceKind": "public_release",
+      "ref": "72572fe0021908058720e3c314c26ce2bb781bf6",
+      "title": {
+        "en": "AI Academy public release receipt",
+        "fa": "رسید انتشار عمومی آکادمی هوش مصنوعی"
+      },
+      "url": "https://github.com/MohammadRezaHalakoo/trust-intelligence-academy-pages/pull/18",
+      "note": {
+        "en": "Reviewable release receipt; no open-ticket or workload inference.",
+        "fa": "رسید انتشار قابل بررسی؛ بدون استنباط حجم کار یا تیکت."
+      },
+      "timestamp": "2027-01-01T16:24:22Z"
+    },
+    {
+      "id": "community-20270101",
+      "department": "content",
+      "date": "2027-01-01",
+      "sourceKind": "public_release",
+      "ref": "UgkxePdKoY4lTI6HZZ3cjhYpovTLrlJJWjDH",
+      "title": {
+        "en": "SoulVoyager Community post",
+        "fa": "انتشار پست Community سول‌ویجر"
+      },
+      "url": "https://www.youtube.com/post/UgkxePdKoY4lTI6HZZ3cjhYpovTLrlJJWjDH",
+      "note": {
+        "en": "A public content milestone; no view, retention or activity claim.",
+        "fa": "نقطه عطف محتوای عمومی؛ بدون ادعای بازدید یا فعالیت زنده."
+      }
+    },
+    {
+      "id": "model-bench-v3",
+      "department": "models",
+      "date": "2027-01-01",
+      "sourceKind": "public_release",
+      "ref": "bac528af87c0edb5e71bb534c832595853c3852d",
+      "title": {
+        "en": "Model Bench evaluation dashboard V3",
+        "fa": "نسخه ۳ داشبورد ارزیابی مدل‌ها"
+      },
+      "url": "https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-model-bench/commit/bac528af87c0edb5e71bb534c832595853c3852d",
+      "note": {
+        "en": "Public evidence dashboard with separate evaluation cohorts, not live agent activity.",
+        "fa": "داشبورد شواهد عمومی با مجموعه‌های جداگانه؛ نه فعالیت لحظه‌ای."
+      }
+    },
+    {
+      "id": "portfolio-qc-104",
+      "department": "engineering",
+      "date": "2027-01-01",
+      "sourceKind": "public_release",
+      "ref": "ce7c631ce9e51c9055238436f4883c539c78ea38",
+      "title": {
+        "en": "Portfolio and Agent Lab touch-target update",
+        "fa": "به‌روزرسانی کنترل‌های پورتفولیو و Agent Lab"
+      },
+      "url": "https://github.com/MohammadRezaHalakoo/mohammadrezahalakoo.github.io/pull/104",
+      "note": {
+        "en": "Public merged changes, not a count of active agents.",
+        "fa": "تغییرات عمومی ادغام‌شده؛ نه شمار ایجنت‌های فعال."
+      }
+    }
+  ]
+}

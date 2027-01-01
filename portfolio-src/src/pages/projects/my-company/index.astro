@@ -1,0 +1,8 @@
+---
+import PortfolioPage from '../../../layouts/PortfolioPage.astro';
+import CompanyOffice from '../../../components/CompanyOffice';
+import '../../../styles/company-office.css';
+const head='<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Operations Office | MohammadReza Halakoo</title><meta name="description" content="Historical, evidence-linked view of the AI engineering portfolio"><meta name="robots" content="noindex,follow"><script>(function(){const p=new URLSearchParams(location.search);function r(k){try{return localStorage.getItem("halakoo-portfolio-"+k)}catch{return null}}const l=p.get("lang")||r("language"),t=p.get("theme")||r("theme");document.documentElement.lang=l==="fa"?"fa":"en";document.documentElement.dir=l==="fa"?"rtl":"ltr";document.documentElement.dataset.officeTheme=t==="light"?"light":"dark";if(l==="fa"){document.documentElement.dataset.officePending="true";setTimeout(function(){delete document.documentElement.dataset.officePending},8000)}})();</script>';
+---
+<PortfolioPage head={head}><div class="office-preference-fallback" role="status" aria-live="polite"><p lang="fa" dir="rtl">در حال آماده‌سازی دفتر عملیات…</p><p lang="en" dir="ltr">Preparing the operations office…</p></div><CompanyOffice client:load /></PortfolioPage>
+

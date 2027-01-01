@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "mode": "historical_public_releases",
+  "as_of": "2027-01-01",
+  "agent_presence": "unknown",
+  "releases": [
+    {
+      "department": "learning",
+      "project": "ai-academy",
+      "kind": "release_verified",
+      "date": "2027-01-01",
+      "revision": "72572fe0",
+      "url": "https://github.com/MohammadRezaHalakoo/trust-intelligence-academy-pages/commit/72572fe0021908058720e3c314c26ce2bb781bf6"
+    },
+    {
+      "department": "quality",
+      "project": "ai-academy",
+      "kind": "workflow_passed",
+      "date": "2027-01-01",
+      "revision": "72572fe0",
+      "url": "https://github.com/MohammadRezaHalakoo/trust-intelligence-academy-pages/actions/runs/53165535865"
+    },
+    {
+      "department": "models",
+      "project": "model-bench",
+      "kind": "release_verified",
+      "date": "2027-01-01",
+      "revision": "bac528a",
+      "url": "https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-model-bench/commit/bac528af87c0edb5e71bb534c832595853c3852d"
+    },
+    {
+      "department": "infra",
+      "project": "atlas",
+      "kind": "release_verified",
+      "date": "2027-01-01",
+      "revision": "b0c84eee",
+      "url": "https://mohammadrezahalakoo.github.io/ashegh-ai-tool-atlas-/?release=b0c84eee"
+    },
+    {
+      "department": "research",
+      "project": "trade-academy",
+      "kind": "release_verified",
+      "date": "2027-01-01",
+      "revision": "2191de9f",
+      "url": "https://mohammadrezahalakoo.github.io/ashegh-flow-academy/?v=2191de9f"
+    },
+    {
+      "department": "vision",
+      "project": "ocr",
+      "kind": "release_verified",
+      "date": "2027-01-01",
+      "revision": "3b1658c",
+      "url": "https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-vision-ocr/commit/3b1658c9807bc43678d3000193594f9bde56918d"
+    },
+    {
+      "department": "speech",
+      "project": "speech",
+      "kind": "release_verified",
+      "date": "2027-01-01",
+      "revision": "5647a35",
+      "url": "https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-speech-lab/commit/5647a35aa29c18cc8eba7e7033cb9e533653f306"
+    }
+  ]
+}

@@ -19,7 +19,7 @@ function writeOrVerify(path,bytes){
  }
  count++;
 }
-const pages=[...Object.keys(baseline),"projects/erp-learning-lab/index.html","search/index.html","projects/erp-learning-lab/search/index.html"];
+const pages=[...Object.keys(baseline),"projects/erp-learning-lab/index.html","search/index.html","projects/erp-learning-lab/search/index.html","projects/my-company/index.html"];
 for(const page of pages){
  let html=readFileSync(join(dist,page),'utf8');
  // Root-only assets use a relative URL so existing file-based QA stays valid.
@@ -47,3 +47,4 @@ while(pending.length){
 }
 for(const asset of [...referenced].sort())writeOrVerify(asset,readFileSync(join(dist,asset)));
 console.log(`${verify?'VERIFIED':'STAGED'} ${pages.length + chapterSlugs.length} pages + ${referenced.size} referenced assets = ${count} files`);
+
