@@ -1,0 +1,77 @@
+{
+  "engineering": [
+    "architect",
+    "integrator",
+    "reviewer"
+  ],
+  "vision": [
+    "layout",
+    "recognition",
+    "vision-eval"
+  ],
+  "speech": [
+    "streaming",
+    "diarization",
+    "language"
+  ],
+  "research": [
+    "market-data",
+    "backtest",
+    "risk"
+  ],
+  "learning": [
+    "curriculum",
+    "learning-motion",
+    "assessment"
+  ],
+  "quality": [
+    "browser-qa",
+    "a11y",
+    "release"
+  ],
+  "infra": [
+    "atlas-curator",
+    "ops",
+    "runtime"
+  ],
+  "content": [
+    "story",
+    "motion",
+    "publish"
+  ],
+  "seo": [
+    "crawl",
+    "query",
+    "search-quality"
+  ],
+  "agents": [
+    "planner",
+    "router",
+    "coordinator"
+  ],
+  "design": [
+    "ux",
+    "visual",
+    "interaction"
+  ],
+  "models": [
+    "benchmark",
+    "data-curator",
+    "experiment"
+  ],
+  "frontend": [
+    "react",
+    "frontend-motion",
+    "responsive"
+  ],
+  "backend": [
+    "api-contract",
+    "backend-service",
+    "data-guard"
+  ],
+  "marketing": [
+    "audience",
+    "campaign",
+    "measurement"
+  ]
+}
