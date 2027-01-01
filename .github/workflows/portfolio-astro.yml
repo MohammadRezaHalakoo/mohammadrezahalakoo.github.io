@@ -154,7 +154,9 @@ jobs:
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-focus-ui-qa.mjs
       - name: Verify mobile app dock, touch tabs, header and safe areas
         working-directory: portfolio-src
-        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-mobile-app-qa.mjs
+        run: |
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-mobile-app-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" COMPANY_QA_DIR=.qa/company-mobile-app/focus-safe node scripts/mobile-v59-dom-order-qa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -281,7 +283,9 @@ jobs:
           npm run verify
       - name: Verify privacy cover, rotated reports, diverse visits, day lighting and tour
         working-directory: portfolio-src
-        run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-life-qa.mjs
+        run: |
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-life-qa.mjs
+          CHROME_PATH="$(command -v google-chrome)" node scripts/office-activity-qa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
