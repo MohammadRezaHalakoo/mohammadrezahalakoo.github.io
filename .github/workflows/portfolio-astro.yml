@@ -152,6 +152,9 @@ jobs:
       - name: Verify contextual room footer and back navigation
         working-directory: portfolio-src
         run: CHROME_PATH="$(command -v google-chrome)" node scripts/office-estate-focus-ui-qa.mjs
+      - name: Verify selected-room to role and release evidence handoff
+        working-directory: portfolio-src
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/company-room-team-qa.mjs
       - name: Verify mobile app dock, touch tabs, header and safe areas
         working-directory: portfolio-src
         run: |
