@@ -3,7 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).parent
 p=root.parent.parent/'projects'/'sales-assistant'/'index.html'
-widths=[320,360,390,767,768,769,1280,1440]
+widths=[320,360,390,700,701,767,768,769,1280,1440]
 checks=[]; failures=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(args=['--no-sandbox','--disable-dev-shm-usage'])
@@ -15,6 +15,9 @@ with sync_playwright() as pw:
             checks.append((w,name,bool(cond)))
             if not cond: failures.append((w,name))
         chk('no page overflow',page.evaluate('document.documentElement.scrollWidth===innerWidth'))
+        spacing=page.locator('.card-grid').evaluate("(g)=>{const a=g.children[0].getBoundingClientRect(),b=g.children[1].getBoundingClientRect(),n=g.nextElementSibling.getBoundingClientRect();const d=document.querySelector('#weeklyFrom').parentElement.getBoundingClientRect(),e=document.querySelector('#weeklyTo').parentElement.getBoundingClientRect();const gap=(x,y)=>y.top>x.top+1?y.top-x.bottom:Math.max(x.left-y.right,y.left-x.right);return {cards:gap(a,b),after:n.top-Math.max(a.bottom,b.bottom),dates:gap(d,e)}}")
+        chk('one grid card gap',abs(spacing['cards']-14)<1 and abs(spacing['after']-14)<1)
+        chk('weekly date pair spacing unchanged',abs(spacing['dates']-14)<1)
         g=page.locator('main').evaluate('(el)=>parseFloat(getComputedStyle(el).paddingLeft)');chk('gutter',g==(12 if w<=768 else 24))
         chk('targets',page.locator('button,input,textarea,summary').evaluate_all('(es)=>es.every(e=>e.getBoundingClientRect().height>=44&&e.getBoundingClientRect().width>=44)'))
         chk('weekly baseline',page.locator('#weeklyTotal').inner_text()=='۱۷۷٬۰۰۰ تومان' and page.locator('#weeklyValid').inner_text()=='۳' and page.locator('#weeklyIssues li').count()==1 and page.locator('#weeklyStatus').get_attribute('data-report-state')=='partial' and 'ناقص' in page.locator('#weeklyStatus').inner_text())
