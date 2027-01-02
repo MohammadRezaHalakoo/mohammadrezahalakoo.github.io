@@ -162,7 +162,7 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
       })};
      },which);
      await tab(page,'learning-apps');const learning=await measure('#learning-apps .learning-app');await tab(page,'project-lab');const lab=await measure('#project-lab .grid>.card');const m={...learning,cards:[...learning.cards,...lab.cards]};
-     assert.equal(m.cards.length,12);assert.equal(m.scroll,w);assert.equal(m.dir,lang==='fa'?'rtl':'ltr');
+     assert.equal(learning.cards.length,7);assert.equal(lab.cards.length,6);assert.equal(m.cards.length,13);assert.equal(m.scroll,w);assert.equal(m.dir,lang==='fa'?'rtl':'ltr');
      assert.ok(m.cards.every(c=>c.left>=-1&&c.right<=w+1&&c.height>=44&&c.width>=44&&c.radius==='12px'&&c.contrast>=4.5),'bento bounds/contrast '+w+' '+lang+' '+theme+' '+JSON.stringify(m));
      assert.equal(m.cards.find(c=>c.app==='storygraph').bg,theme==='light'?'rgb(225, 238, 229)':'rgb(37, 61, 54)');
      assert.equal(m.cards.find(c=>c.app==='anki').bg,theme==='light'?'rgb(239, 235, 245)':'rgb(52, 52, 71)');
@@ -170,7 +170,7 @@ const tab=async(p,k)=>{await p.locator('[role="tab"][id$="-tab-'+k+'"]').click()
      if(w>=768)assert.ok(m.cards.find(c=>c.app==='storygraph').width>m.cards.find(c=>c.app==='quera').width,'editorial featured tile must span two columns');
      await tab(page,'learning-apps');const read=page.locator('#learning-apps .learning-app[data-app="storygraph"]');
      await read.focus();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');assert.ok(await read.evaluate(e=>document.activeElement===e&&getComputedStyle(e).outlineStyle!=='none'));
-     await tab(page,'project-lab');const projects=page.locator('#project-lab .card .arrow');assert.equal(await projects.count(),5);
+     await tab(page,'project-lab');const projects=page.locator('#project-lab .card .arrow');assert.equal(await projects.count(),6);const sales=page.locator('#project-lab #sales-assistant-card a[href="projects/sales-assistant/"]');assert.equal(await sales.count(),1);assert.ok(await sales.isVisible());
      assert.ok(await projects.evaluateAll(nodes=>nodes.every(e=>e.getBoundingClientRect().height>=44)));
      if(theme==='light')await (await control(page,'#theme')).click();
      console.log('PASS V30 scoped bento',w,lang,theme,'min contrast',Math.min(...m.cards.map(c=>c.contrast)).toFixed(2));
