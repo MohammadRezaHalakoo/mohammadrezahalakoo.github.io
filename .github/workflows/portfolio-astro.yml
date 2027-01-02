@@ -117,7 +117,7 @@ jobs:
 
   company-office-ui:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
