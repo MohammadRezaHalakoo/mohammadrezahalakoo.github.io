@@ -1,0 +1,7 @@
+# ERP inventory observability candidate (2027-01-02)
+
+**Scope:** existing Agent Lab > Agent loop > Evidence. Source-only DRAFT, not live page. No external API or production ERP data. Uses the existing public ERP chapter 04 inventory link. Actual counts are synthetic: 12 ledger − 10 physical = 2 to investigate; no cause claim.
+
+Four selectable scenarios: complete evidence; missing evidence; denied write (before any fixture call); invalid quantity/schema. Route → Policy → Read → Verify → Report, with trace IDs, parent IDs, one accountable owner, and evidence references. A denied or insufficient-evidence scenario has no variance claim. Real billed tokens, latency and cost remain unknown/null, not zero. The fixture read count is explicitly an educational count, not live calls.
+
+The module's 10 tests executed on Node 24.24.0 by importing the same source through a percent-encoded data URL (read-only host). All 10 passed; first attempt had shell import quoting failure, corrected without module changes. This is bounded engine acceptance only. React/TypeScript build, browser keyboard/mobile/RTL/dark/light, exact generated artifacts, hosted CI and publish: NOT_RUN. Do not merge on this receipt. Next: build with existing lockfile, verify native browser matrix/reduced motion and Pages bytes, then publish only after gates. No external calls, money, live ERP writes, production or model performance claim.
