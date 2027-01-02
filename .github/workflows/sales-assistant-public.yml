@@ -1,0 +1,19 @@
+name: Sales Assistant public fixture QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'projects/sales-assistant/**'
+      - '.github/sales-assistant-tests/**'
+      - '.github/workflows/sales-assistant-public.yml'
+permissions:
+  contents: read
+jobs:
+  public-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: node .github/sales-assistant-tests/logic-test.cjs && node .github/sales-assistant-tests/weekly-test.cjs
+      - run: python -m pip install playwright==1.62.0 && python -m playwright install --with-deps chromium
+      - run: python .github/sales-assistant-tests/browser_check.py
