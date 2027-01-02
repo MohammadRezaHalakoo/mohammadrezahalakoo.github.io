@@ -13,8 +13,8 @@ for(const [page,expected] of Object.entries(baseline))test('static page parity '
  const nav=html.match(/<nav[^>]*data-portfolio-route-nav[^>]*>[\s\S]*?<\/nav>/)?.[0];
  const hrefs=[...(nav?html.replace(nav,''):html).matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]);
  if(page!=='index.html'){assert.ok(nav,'common route nav missing '+page);const depth=page.split('/').length-1;assert.deepEqual([...nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]),['about','work','project-lab','research','method','learning-apps'].map(k=>'../'.repeat(depth)+'#'+k));assert.equal((nav.match(/aria-current="location"/g)||[]).length,1);}
- if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set([...expected.hrefs,'https://mohammadreza-halakoo-halakoo-speech-lab.static.hf.space/index.html','https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-speech-lab','https://huggingface.co/spaces/MohammadReza-Halakoo/TrustOCR-Demo','projects/erp-learning-lab/','projects/agent-lab/','projects/mcp-iran-hub/','projects/my-company/','https://huggingface.co/MohammadReza-Halakoo/persian-whisper-large-v3-10-percent-17-0-one-epoch/blob/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb/README.md'])].sort());assert.equal(hrefs.length,expected.hrefs.length+12);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
- else if(page==='projects/index.html'){assert.deepEqual(hrefs.filter(h=>h!=='erp-learning-lab/'&&h!=='agent-lab/'&&h!=='mcp-iran-hub/'),expected.hrefs);assert.equal(hrefs.filter(h=>h==='erp-learning-lab/').length,1);assert.equal(hrefs.filter(h=>h==='agent-lab/').length,1);assert.equal(hrefs.filter(h=>h==='mcp-iran-hub/').length,1);}
+ if(page==='index.html'){assert.deepEqual([...new Set(hrefs)].sort(),[...new Set([...expected.hrefs,'https://mohammadreza-halakoo-halakoo-speech-lab.static.hf.space/index.html','https://huggingface.co/spaces/MohammadReza-Halakoo/halakoo-speech-lab','https://huggingface.co/spaces/MohammadReza-Halakoo/TrustOCR-Demo','projects/erp-learning-lab/','projects/agent-lab/','projects/mcp-iran-hub/','projects/my-company/','projects/sales-assistant/','https://huggingface.co/MohammadReza-Halakoo/persian-whisper-large-v3-10-percent-17-0-one-epoch/blob/3b32d4db7767a534bc315967e16a5fd6dd9d9cbb/README.md'])].sort());assert.equal(hrefs.length,expected.hrefs.length+14);assert.equal(hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length,expected.hrefs.filter(h=>h==='mailto:halakoo.mohammadreza@gmail.com').length+1);}
+ else if(page==='projects/index.html'){assert.deepEqual(hrefs.filter(h=>h!=='erp-learning-lab/'&&h!=='agent-lab/'&&h!=='mcp-iran-hub/'&&h!=='sales-assistant/'),expected.hrefs);assert.equal(hrefs.filter(h=>h==='erp-learning-lab/').length,1);assert.equal(hrefs.filter(h=>h==='agent-lab/').length,1);assert.equal(hrefs.filter(h=>h==='mcp-iran-hub/').length,1);assert.equal(hrefs.filter(h=>h==='sales-assistant/').length,1);}
  else assert.deepEqual(hrefs,expected.hrefs);
  assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1],expected.targetCanonical);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
@@ -87,9 +87,9 @@ test('TinyASR versioned public assets match every actual byte and reconstruct or
 
 test('every compact Work card carries a verified project brand or original research emblem',()=>{
  const work=readFileSync(join(src,'src/content/home/work.html'),'utf8'),html=readFileSync(join(root,'index.html'),'utf8');
- const expected=['work-15-my-company.svg','work-04-ashegh-atlas.svg','work-13-erp-learning-lab.svg','work-05-halakoo-ai-academy.svg','work-06-ashegh-flow-academy.svg','work-09-agent-lab.svg','work-10-mcp-iran-hub.svg','work-11-persian-asr-research.svg','work-12-enterprise-ai-research.svg','work-08-speech-lab.svg','work-14-halakoo-ocr.svg','work-06-ashegh-flow-academy.svg'];
+ const expected=['work-15-my-company.svg','work-16-sales-assistant.svg','work-04-ashegh-atlas.svg','work-13-erp-learning-lab.svg','work-05-halakoo-ai-academy.svg','work-06-ashegh-flow-academy.svg','work-09-agent-lab.svg','work-10-mcp-iran-hub.svg','work-11-persian-asr-research.svg','work-12-enterprise-ai-research.svg','work-08-speech-lab.svg','work-14-halakoo-ocr.svg','work-06-ashegh-flow-academy.svg'];
  const marks=[...work.matchAll(/<span class="work-logo" aria-hidden="true"><img src="assets\/([^"]+)" alt="" width="32" height="32" data-work-mark="([^"]+)"><\/span>/g)];
- assert.deepEqual(marks.map(m=>m[1]),expected);assert.equal(marks.filter(m=>m[2]==='project-brand').length,8);assert.equal(marks.filter(m=>m[2]==='research-emblem').length,3);assert.equal(marks.filter(m=>m[2]==='research-brand').length,1);
+ assert.deepEqual(marks.map(m=>m[1]),expected);assert.equal(marks.filter(m=>m[2]==='project-brand').length,9);assert.equal(marks.filter(m=>m[2]==='research-emblem').length,3);assert.equal(marks.filter(m=>m[2]==='research-brand').length,1);
  for(const file of expected){assert(existsSync(join(root,'assets',file)));assert(html.includes('assets/'+file));const svg=readFileSync(join(root,'assets',file),'utf8');assert(!/<script|(?:href|src)="https?:/i.test(svg),file)}
  for(const [copy,source,hash] of [
  ['work-09-agent-lab.svg','projects/agent-lab/brand-mark.svg','89043c95dd565afb83a6926170ad9bdd3c24c8b40f6b4183eb8a3b16e9c86b64'],
@@ -124,7 +124,7 @@ test('standalone portfolio search uses a real staged public route, shared source
  assert.match(engine,/slice\(0,160\)/);assert.match(results,/redirect:'error'/);
  assert.doesNotMatch(results,/dangerouslySetInnerHTML|localStorage|api[_-]?key|tinyasr|navigator\.mediaDevices/i);
  assert.doesNotMatch(readFileSync(join(root,'sitemap.xml'),'utf8'),/\/search\//);
- assert.equal((home.match(/<a\b[^>]*\bhref="/g)||[]).length,77);
+ assert.equal((home.match(/<a\b[^>]*\bhref="/g)||[]).length,79);
  for(const path of html.matchAll(/(?:src|href)="([^"]*portfolio-astro-assets\/[^"]+)"/g))assert.ok(existsSync(resolve(dirname(join(root,'search/index.html')),path[1])),path[1]);
 });
 
@@ -173,4 +173,14 @@ test('My Company public Work entry has exactly one route and no live agent claim
  assert.match(page,/office-day-schedule/);
  assert.match(page,/class="immersive-dept-control"/);assert.match(page,/class="office-view-toggle"/);
  assert.match(page,/office-static-directory|noscript/);assert.match(page,/not live operations/i);
+});
+
+test('Persian Sales Assistant entry is explicit, bilingual and does not change indexing',()=>{
+ const work=readFileSync(join(src,'src/content/home/work.html'),'utf8'),lab=readFileSync(join(src,'src/content/home/project-lab.html'),'utf8'),dir=readFileSync(join(src,'src/content/pages/projects/body.html'),'utf8'),html=readFileSync(join(root,'index.html'),'utf8'),demo=readFileSync(join(root,'projects/sales-assistant/index.html'),'utf8');
+ for(const [s,id,href] of [[work,'sales-assistant-work','projects/sales-assistant/'],[lab,'sales-assistant-card','projects/sales-assistant/'],[dir,'sales-assistant-directory','sales-assistant/']]){
+  const card=s.match(new RegExp('<article[^>]*id="'+id+'"[\\s\\S]*?</article>'))?.[0];assert.ok(card);assert.equal(card.split('href="'+href+'"').length,2);assert.match(card,/Local browser demo · Synthetic data/);assert.match(card,/فروش‌یار فارسی/);assert.match(card,/No server, customer data, live ERP or AI integration/);
+ }
+ assert.equal((html.match(/<a class="arrow" href="projects\/sales-assistant\/"/g)||[]).length,2);
+ assert.match(demo,/name="robots" content="noindex,follow"/);assert.match(demo,/connect-src 'none'/);
+ assert.doesNotMatch(readFileSync(join(root,'sitemap.xml'),'utf8'),/sales-assistant/);
 });
