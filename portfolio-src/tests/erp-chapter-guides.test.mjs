@@ -20,6 +20,8 @@ test('11 public chapter pages cover all 61 approved lessons exactly once and onl
   if(i===2){assert.equal((html.match(/data-part="stock"/g)||[]).length,5);assert.equal((html.match(/data-part="gap"/g)||[]).length,7);assert.ok(html.includes('12 needed − 5 available = 7 units to supply'));}
   assert.equal((html.match(/data-erp-motion="erp-8"/g)||[]).length,i===3?1:0);
   if(i===3){assert.equal((html.match(/data-reconcile="ledger"/g)||[]).length,12);assert.equal((html.match(/data-reconcile="physical"/g)||[]).length,10);assert.equal((html.match(/data-reconcile="missing"/g)||[]).length,2);assert.ok(html.includes('12 recorded − 10 counted = 2 units to investigate'));assert.ok(html.includes('not authority to adjust records'));}
+  assert.equal((html.match(/data-erp-motion="erp-9"/g)||[]).length,i===4?1:0);
+  if(i===4){assert.equal((html.match(/data-value="cost"/g)||[]).length,4);assert.equal((html.match(/data-value="gap"/g)||[]).length,2);assert.ok(html.includes('Sale price 6 − unit cost 4 = simple difference 2'));assert.ok(html.includes('difference is not net profit'));assert.ok(html.includes('prefers-reduced-motion:reduce'));}
   assert.ok(html.includes('href="'+chapterCanonical(i)+'"'));
   assert.ok(root.includes('href="chapters/'+chapterSlugs[i]+'/"'));
   assert.ok(html.includes('href="../../#chapter-'+(i+1)+'"'));

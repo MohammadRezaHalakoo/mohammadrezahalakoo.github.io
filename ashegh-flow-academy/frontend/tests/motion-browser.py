@@ -43,6 +43,9 @@ def check_sub(page,c,i,lang,width):
  if kind=='concept':
   assert page.locator('.motion-chart').count()==0
   page.locator('[data-motion-control=next]').click();assert page.locator('.motion-stages li.active').count()==1
+  marker=page.locator('.motion-stages li.active > span');assert marker.evaluate('(e)=>getComputedStyle(e).animationName')=='af-motion-marker-spring'
+  page.emulate_media(reduced_motion='reduce');assert marker.evaluate('(e)=>getComputedStyle(e).animationName')=='none'
+  page.emulate_media(reduced_motion='no-preference')
   seek(page,3);assert page.locator('.motion-stages li.done').count()==2
  else:
   assert page.locator('[data-candle-index]').count()==1
